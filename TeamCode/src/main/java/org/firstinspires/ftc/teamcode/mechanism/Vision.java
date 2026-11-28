@@ -14,20 +14,29 @@ import org.firstinspires.ftc.teamcode.helpers.ClusterGeometry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Vision extends Mechanism {
+    boolean testing = false;
     int TAG_PIPELINE = 0;
     public int RED_PIPELINE = 1;
     public int BLUE_PIPELINE = 2;
-    private final Limelight3A limelight;
+    private Limelight3A limelight;
     private LLResult result;
     private int targetCluster = ClusterGeometry.BLUE_AUDIENCE;
     private double centerTx = Double.NaN;
     private int tagsUsed = 0;
     private final int[] ids = new int[16];
     private final double[] txs = new double[16];
-    private Robot robot;
-    public Vision(HardwareMap hm, Telemetry tele, Robot robot){
-        super(hm, tele);
+    public Vision(Robot robot){
+        super(robot);
         this.robot = robot;
+        initVision(hardwareMap);
+        testing = false;
+    }
+    public Vision(HardwareMap hm, Telemetry tele){
+        super(hm, tele, null);
+        initVision(hm);
+        testing = true;
+    }
+    public void initVision(HardwareMap hm){
         limelight = hm.tryGet(Limelight3A.class, HardwareConstants.LIMELIGHT.getId());
         if(limelight!=null) {
             limelight.setPollRateHz(100);

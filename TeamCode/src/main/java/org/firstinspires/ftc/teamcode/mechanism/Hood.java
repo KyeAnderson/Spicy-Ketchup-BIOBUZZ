@@ -10,7 +10,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Hood extends Mechanism{
-    private Robot robot;
+    boolean testing = false;
     public enum HoodCompression  {
         POLLEN(0.6, 2400), // Changed from 1200 -> 2400. Only 2 pollen would shoot
         NECTAR(0.45, 2400);// Changed from 1200 -> 2400. Only 2 pollen would shoot
@@ -32,15 +32,23 @@ public class Hood extends Mechanism{
 
     Servo compressor;
     HoodCompression setpointCompression;
-    public Hood(HardwareMap hm, Telemetry tele, Robot robot) {
-        super(hm, tele);
+    public Hood(Robot robot) {
+        super(robot);
         this.robot = robot;
+        initHood(hardwareMap);
+        testing = false;
+    }
+    public Hood(HardwareMap hm, Telemetry tele) {
+        super(hm, tele, null);
+        initHood(hm);
+        testing = true;
+    }
+    public void initHood(HardwareMap hm){
         compressor = hm.get(Servo.class, HardwareConstants.SHOOTER_COMPRESSION_SERVO.getId());
         setpointCompression = HoodCompression.POLLEN;
         displayTelemetry("Compression", ()-> setpointCompression);
         displayTelemetry("Angle", compressor::getPosition);
     }
-
     public void setupNectar() {
         setCompression(HoodCompression.NECTAR);
     }

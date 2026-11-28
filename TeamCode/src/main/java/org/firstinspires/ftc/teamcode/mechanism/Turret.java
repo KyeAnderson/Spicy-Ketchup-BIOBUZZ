@@ -14,7 +14,6 @@ import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Turret extends Mechanism {
-    private Robot robot;
     private final double LEFT_LIMIT = 260; // -90deg, -pi/2, etc
     private final double RIGHT_LIMIT = -260; // 90deg, pi/2, etc
     public static double p = 0.012, i = 0, d = 0.0004, f = 0; // Untuned but worked well
@@ -23,6 +22,7 @@ public class Turret extends Mechanism {
     boolean active;
     DcMotorEx tm;
     public PIDController controller;
+    boolean testing = false;
 
     enum hiveTarget {
         LEFT,
@@ -31,17 +31,26 @@ public class Turret extends Mechanism {
     }
 
     hiveTarget hive;
-    public Turret(HardwareMap hm, Telemetry tele, Robot robot) {
-        super(hm, tele);
+    public Turret(Robot robot) {
+        super(robot);
         this.robot = robot;
-        tm = hm.get(DcMotorEx.class, HardwareConstants.TURRET_MOTOR.getId());
+        initTurret();
+        testing = false;
+    }
+    public Turret (HardwareMap hm, Telemetry tele){
+        super (hm, tele, null);
+        initTurret();
+        testing = true;
+    }
+    private void initTurret(){
+        tm = hardwareMap.get(DcMotorEx.class, HardwareConstants.TURRET_MOTOR.getId());
         tm.setDirection(DcMotor.Direction.FORWARD);
         tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         tm.setPower(0);
         tm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         tm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         controller = new PIDController(p, i, d);
-        
+
         target = 0;
         active = true;
 
@@ -49,7 +58,7 @@ public class Turret extends Mechanism {
 
         hive = hiveTarget.ZERO;
 
-        displayTelemetry("Target", ()->target);
+        displayTelemetry("Target", () -> target);
         displayTelemetry("Current", tm::getCurrentPosition);
     }
 
@@ -94,6 +103,8 @@ public class Turret extends Mechanism {
         hive = hiveTarget.ZERO;
     }
     public boolean inTrackingRange() {
+        if (testing)
+            return true;
         double tolerance = 1000;
         return Math.abs(robot.shooter().getSetpointVelocity() - robot.shooter().getVelocity()) <= tolerance;
         // Check if Tick Velocity is within tolerance to start tracking. If not, the turret is deactivated to conserve power

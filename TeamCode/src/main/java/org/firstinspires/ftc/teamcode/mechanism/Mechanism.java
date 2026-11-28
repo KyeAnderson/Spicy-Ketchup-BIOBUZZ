@@ -19,14 +19,29 @@ import java.util.function.Supplier;
 public abstract class Mechanism {
     public HardwareMap hardwareMap;
     public Telemetry telemetry;
+    protected Robot robot;
+
     public static Mechanism INSTANCE;
     private final LinkedHashMap<String, Supplier<String>> selfTelemetry;
-
     public Mechanism(HardwareMap hm, Telemetry tele) {
         this.hardwareMap = hm;
         this.telemetry = tele;
         selfTelemetry = new LinkedHashMap<>();
+        this.robot = (Robot) this;
         INSTANCE = this;
+    }
+    public Mechanism(Robot robot){
+        this.robot = robot;
+        this.hardwareMap = robot.hardwareMap;
+        this.telemetry = robot.telemetry;
+        selfTelemetry = new LinkedHashMap<>();
+        INSTANCE = this;
+    }
+    public Mechanism(HardwareMap hm, Telemetry tele, Robot robot) {
+        this.hardwareMap = hm;
+        this.telemetry = tele;
+        selfTelemetry = new LinkedHashMap<>();
+        this.robot = robot;
     }
 
     public void displayTelemetry(String identifier, Mechanism linkedMechanism) {

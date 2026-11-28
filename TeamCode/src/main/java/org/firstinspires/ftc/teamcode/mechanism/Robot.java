@@ -26,13 +26,13 @@ public class Robot extends Mechanism {
     public Robot(HardwareMap hm, Telemetry tele) {
         super(hm, tele);
         follower = Constants.create(hardwareMap);
-        vision = new Vision(hm, tele, this);
-        intake = new Intake(hm, tele, this);
-        shooter = new Shooter(hm, tele, this);
-        transfer = new Transfer(hm, tele, this);
-        hood = new Hood(hm, tele, this);
-        turret = new Turret(hm, tele, this);
-        flowermabob = new Flowermabob(hm, tele, this);
+        vision = new Vision(this);
+        intake = new Intake(this);
+        shooter = new Shooter(this);
+        transfer = new Transfer(this);
+        hood = new Hood(this);
+        turret = new Turret(this);
+        flowermabob = new Flowermabob(this);
         displayTelemetry("Current Pose", follower::pose);
         displayTelemetry("Vision", vision);
         displayTelemetry("Intake", intake);

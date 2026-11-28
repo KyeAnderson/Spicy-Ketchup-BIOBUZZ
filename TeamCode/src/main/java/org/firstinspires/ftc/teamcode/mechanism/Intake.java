@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Intake extends Mechanism {
-    private Robot robot;
+    boolean testing = false;
     public enum IntakeVelocity {
         OFF(0),
         INTAKE(5000),
@@ -34,9 +34,17 @@ public class Intake extends Mechanism {
         double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
         return ((tps/ ENCODER_PPR) * 60);
     }
-    public Intake(HardwareMap hm, Telemetry tele, Robot robot) {
-        super(hm, tele);
+    public Intake(Robot robot) {
+        super(robot);
         this.robot = robot;
+        testing = false;
+    }
+    public Intake(HardwareMap hm, Telemetry tele){
+        super(hm, tele, null);
+        initIntake(hm);
+        testing = true;
+    }
+    public void initIntake(HardwareMap hm){
         motor = hm.get(DcMotorEx.class, HardwareConstants.INTAKE_MOTOR.getId());
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
         displayTelemetry("TPS", motor::getVelocity);

@@ -10,7 +10,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Flowermabob extends Mechanism {
-    private Robot robot;
+    boolean testing = false;
     public enum FlowermabobMode {
         RETRACT(0.41),
         EXTEND(0.20);
@@ -28,9 +28,18 @@ public class Flowermabob extends Mechanism {
     Servo servoRight;
     FlowermabobMode mode;
 
-    public Flowermabob(HardwareMap hm, Telemetry tele, Robot robot) {
-        super(hm, tele);
+    public Flowermabob(Robot robot) {
+        super(robot);
         this.robot = robot;
+        initFlowermabob(hardwareMap);
+        testing = false;
+    }
+    public Flowermabob(HardwareMap hm, Telemetry tele) {
+        super(hm, tele, null);
+        initFlowermabob(hm);
+        testing = true;
+    }
+    public void initFlowermabob(HardwareMap hm){
         servoLeft = hm.get(Servo.class, HardwareConstants.FLOWER_SERVO_L.getId());
         servoRight = hm.get(Servo.class, HardwareConstants.FLOWER_SERVO_R.getId());
         servoLeft.setDirection(Servo.Direction.REVERSE);

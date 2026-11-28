@@ -17,10 +17,10 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public class Shooter extends Mechanism {
-    private Robot robot;
     public static final int TESTING_SHOOTER_VELO = 2140;
     DcMotorEx flywheel;
     double setpointVelocity;
+    boolean testing = false;
 
     // TODO: retune with new shooter
     double[][] distanceVelocityTable = {
@@ -38,20 +38,30 @@ public class Shooter extends Mechanism {
         double ENCODER_PPR = 28.0; // https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/
         return ((tps/ ENCODER_PPR) * 60);
     }
-    public Shooter(HardwareMap hm, Telemetry tele, Robot robot) {
-        super(hm, tele);
+    public Shooter(Robot robot) {
+        super(robot);
         this.robot = robot;
+        initShooter(hardwareMap);
+        testing = false;
+    }
+    public Shooter (HardwareMap hm, Telemetry tele){
+        super (hm, tele, null);
+        initShooter(hm);
+        testing = true;
+    }
+  //  public Shooter()
+    public void initShooter(HardwareMap hm){
         setupLUT();
 
         flywheel = hm.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR.getId());
         setpointVelocity = 0;
         initializeMotors(flywheel);
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("TPS", flywheel::getVelocity);
-        displayTelemetry("Target RPM", ()->toRPM(setpointVelocity));
-        displayTelemetry("RPM", ()->toRPM(flywheel.getVelocity()));
+        displayTelemetry("Target RPM", ()->toRPM(setpointVelocity * (2.0/3.0)));
+        displayTelemetry("RPM", ()->toRPM(flywheel.getVelocity() * (2.0/3.0)));
     }
 
     void setupLUT() {
@@ -88,11 +98,11 @@ public class Shooter extends Mechanism {
     }
 
     public void setVelocity(double v) {
-        if(setpointVelocity == v) return;
-        setpointVelocity = v;
+        if(setpointVelocity == v * (3.0/2.0)) return;
+        setpointVelocity = v * (3.0/2.0);
     }
     public double getSetpointVelocity(){
-        return setpointVelocity;
+        return setpointVelocity; // Geared Down
     }
 
     public boolean flywheelAtTarget() {
@@ -112,7 +122,7 @@ public class Shooter extends Mechanism {
         return flywheel.getVelocity();
     }
 
-    double testVelocity = 2145;
+    double testVelocity = 1000;
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
         if(g1.dpadUpWasPressed()) {

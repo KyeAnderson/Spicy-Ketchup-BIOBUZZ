@@ -36,12 +36,12 @@ public class SpicyTele extends OpMode {
         boolean shouldDynamicVelocity = gamepad2.right_trigger > 0.7 || gamepad1.right_trigger > 0.7; // Incase 2 disconnects
         boolean shouldStaticVelocity = gamepad2.left_trigger > 0.7 || gamepad1.left_trigger > 0.7; // Incase 2 disconnects
         boolean shouldIntake = gamepad1.right_bumper || gamepad2.right_bumper;
-        boolean shouldReverseTransfer = gamepad2.cross;
-        boolean shouldReverseIntake = gamepad2.square;
-        boolean shouldTransfer = gamepad2.circle || gamepad1.circle;
+        boolean shouldReverseTransfer = gamepad1.left_bumper;
+        boolean shouldReverseIntake = gamepad1.left_bumper;
+        boolean shouldTransfer = gamepad1.right_bumper || gamepad2.right_bumper;
         boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
-        boolean shouldRetractFlowermabob = gamepad1.dpadUpWasPressed();
-        boolean shouldExtendFlowermabob = gamepad1.dpadDownWasPressed();
+        boolean shouldRetractFlowermabob = gamepad1.squareWasPressed();
+        boolean shouldExtendFlowermabob = gamepad1.xWasPressed();
 
         robot.follower().manual(forward, lateral, turn);
 

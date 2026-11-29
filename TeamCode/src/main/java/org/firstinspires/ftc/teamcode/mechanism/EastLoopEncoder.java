@@ -20,7 +20,7 @@ public class EastLoopEncoder extends Mechanism {
     public EastLoopEncoder(HardwareMap hm, Telemetry tele) {
         super(hm, tele);
         encoder = hm.get(AnalogInput.class, HardwareConstants.TURRET_ENCODER.getId());
-        maxVoltage = encoder.getMaxVoltage();
+        maxVoltage = 3.3;
 
         lastDeg = getDegrees();
 
@@ -32,7 +32,7 @@ public class EastLoopEncoder extends Mechanism {
 
     public double getDegrees() {
         double ratio = (encoder.getVoltage() / maxVoltage);
-        ratio = Math.max(0.0, Math.max(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
+//        ratio = Math.max(0.0, Math.max(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
         return (ratio * 360.0);
     }
     public double getContinuousDegrees() {
@@ -52,7 +52,9 @@ public class EastLoopEncoder extends Mechanism {
         } else if (delta < -180.0) {
             delta += 360.0; // Rollover clockwise (e.g., 355° - 5° = 350° -> -10°)
         }
-
+        telemetry.addLine("getDegrees: " + getDegrees());
+        telemetry.addData("Delta", delta);
+        telemetry.addData("lastDeg", lastDeg);
         if (Math.abs(delta) >= NOISE_TOLERANCE) {
             continuousDeg += delta;
             lastDeg = current;

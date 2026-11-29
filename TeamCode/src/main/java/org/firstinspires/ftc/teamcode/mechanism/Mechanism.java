@@ -27,7 +27,7 @@ public abstract class Mechanism {
         this.hardwareMap = hm;
         this.telemetry = tele;
         selfTelemetry = new LinkedHashMap<>();
-        this.robot = (Robot) this;
+//        this.robot = (Robot) this;
         INSTANCE = this;
     }
     public Mechanism(Robot robot){

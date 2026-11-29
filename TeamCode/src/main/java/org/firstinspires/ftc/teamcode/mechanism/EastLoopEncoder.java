@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
-import com.arcrobotics.ftclib.controller.PIDFController;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.AnalogInput;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
@@ -25,18 +22,20 @@ public class EastLoopEncoder extends Mechanism {
         encoder = hm.get(AnalogInput.class, HardwareConstants.TURRET_ENCODER.getId());
         maxVoltage = encoder.getMaxVoltage();
 
-        lastDeg = getContinuousDegrees();
+        lastDeg = getDegrees();
 
         displayTelemetry("Max Voltage", encoder::getMaxVoltage);
         displayTelemetry("Cur Voltage", encoder::getVoltage);
-        displayTelemetry("Total Degrees", this::getDegrees);
-        displayTelemetry("Enc Degrees", this::getContinuousDegrees);
+        displayTelemetry("Total Degrees", this::getContinuousDegrees);
+        displayTelemetry("Enc Degrees", this::getDegrees);
     }
 
-    public double getContinuousDegrees() {
-        return (encoder.getVoltage() / maxVoltage * 360);
-    }
     public double getDegrees() {
+        double ratio = (encoder.getVoltage() / maxVoltage);
+        ratio = Math.max(0.0, Math.max(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
+        return (ratio * 360.0);
+    }
+    public double getContinuousDegrees() {
         return continuousDeg - zeroOffsetDeg;
     }
     public void resetZero() {
@@ -45,7 +44,7 @@ public class EastLoopEncoder extends Mechanism {
 
     @Override
     public void loop() {
-        double current = getContinuousDegrees();
+        double current = getDegrees();
         double delta = current - lastDeg;
 
         if (delta > 180.0) {

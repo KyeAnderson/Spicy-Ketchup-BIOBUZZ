@@ -5,13 +5,14 @@ public enum HardwareConstants {
     TRANSFER_MOTOR("tf"),
     TRANSFER_SERVO("ts"),
     TURRET_MOTOR("tm"),
+    TURRET_ENCODER("te"),
     FLOWER_SERVO_L("fs1"),
     FLOWER_SERVO_R("fs2"),
     SHOOTER_FLYWHEEL_MOTOR("fly"),
     SHOOTER_COMPRESSION_SERVO("ang"),
     LIMELIGHT("limelight"),
-    RPM_LIGHT("rpm light"),
-    CAP_LIGHT("cap light");
+    RPM_LIGHT("rpmlight"),
+    CAP_LIGHT("caplight");
 
     //TEST_MOTOR("mtr");
 

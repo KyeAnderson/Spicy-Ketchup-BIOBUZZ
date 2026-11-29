@@ -9,7 +9,10 @@ public enum HardwareConstants {
     FLOWER_SERVO_R("fs2"),
     SHOOTER_FLYWHEEL_MOTOR("fly"),
     SHOOTER_COMPRESSION_SERVO("ang"),
-    LIMELIGHT("limelight");
+    LIMELIGHT("limelight"),
+    RPM_LIGHT("rpm light"),
+    CAP_LIGHT("cap light");
+
     //TEST_MOTOR("mtr");
 
     private final String id;

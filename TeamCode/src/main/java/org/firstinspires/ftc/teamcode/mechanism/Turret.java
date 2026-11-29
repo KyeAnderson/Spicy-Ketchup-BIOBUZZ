@@ -5,6 +5,7 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -46,7 +47,7 @@ public class Turret extends Mechanism {
     private void initTurret(){
         tm = hardwareMap.get(DcMotorEx.class, HardwareConstants.TURRET_MOTOR.getId());
         encoder = new EastLoopEncoder(hardwareMap, telemetry);
-        tm.setDirection(DcMotor.Direction.FORWARD);
+        tm.setDirection(DcMotor.Direction.REVERSE);
         tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         tm.setPower(0);
         tm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -62,33 +63,36 @@ public class Turret extends Mechanism {
 
         displayTelemetry("Target", () -> target);
 //        displayTelemetry("Current", tm::getCurrentPosition);
-        displayTelemetry("Current", encoder::getDegrees);
+        displayTelemetry("Current", encoder::getContinuousDegrees);
     }
 
     @Override
     public void loop() {
-        switch (hive){
-            case ZERO:
-                target = 0;
-                break;
-            case LEFT:
-                target = calcPosForLeftHive();
-                break;
-            case RIGHT:
-                target = calcPosForRightHive();
-        }
+//        switch (hive){
+//            case ZERO:
+//                target = 0;
+//                break;
+//            case LEFT:
+//                target = calcPosForLeftHive();
+//                break;
+//            case RIGHT:
+//                target = calcPosForRightHive();
+//        }
 
         if (active && inTrackingRange()) {
             tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            double turretPos = encoder.getDegrees(); //TODO: TEST
+            double turretPos = encoder.getContinuousDegrees(); //TODO: TEST
             double turretPID = controller.calculate(turretPos, target);
-            double ff = Math.cos(Math.toRadians(target / this.ticks_in_degrees)) * f;
+            double ff = Math.cos(Math.toRadians(target)) * f;
             double turretPower = turretPID + ff;
+            turretPower = Math.max(-1, Math.min(1.0, turretPower));
+            telemetry.addData("Turret power:", turretPower);
             setPower(turretPower);
         } else {
             tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
             setPower(0);
         }
+        encoder.loop();
     }
     public void stopTurret() {
         active = false;

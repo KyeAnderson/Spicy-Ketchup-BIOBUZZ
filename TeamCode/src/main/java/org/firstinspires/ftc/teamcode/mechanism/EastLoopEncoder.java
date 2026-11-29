@@ -24,6 +24,7 @@ public class EastLoopEncoder extends Mechanism {
         encoder = hm.get(AnalogInput.class, HardwareConstants.TURRET_ENCODER.getId());
 
         lastDeg = getDegrees();
+        continuousDeg = lastDeg;
 
         displayTelemetry("Max Voltage", encoder::getMaxVoltage);
         displayTelemetry("Cur Voltage", encoder::getVoltage);

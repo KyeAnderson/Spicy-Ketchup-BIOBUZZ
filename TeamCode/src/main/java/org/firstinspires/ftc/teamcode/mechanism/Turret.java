@@ -18,6 +18,7 @@ public class Turret extends Mechanism {
     private final double RIGHT_LIMIT = -260; // 90deg, pi/2, etc
     public static double p = 0.012, i = 0, d = 0.0004, f = 0; // Untuned but worked well
     public final double ticks_in_degrees = (751.8 * 2.75) / 360.0;
+    private EastLoopEncoder encoder;
     double target;
     boolean active;
     DcMotorEx tm;
@@ -44,6 +45,7 @@ public class Turret extends Mechanism {
     }
     private void initTurret(){
         tm = hardwareMap.get(DcMotorEx.class, HardwareConstants.TURRET_MOTOR.getId());
+        encoder = new EastLoopEncoder(hardwareMap, telemetry);
         tm.setDirection(DcMotor.Direction.FORWARD);
         tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         tm.setPower(0);
@@ -59,7 +61,8 @@ public class Turret extends Mechanism {
         hive = hiveTarget.ZERO;
 
         displayTelemetry("Target", () -> target);
-        displayTelemetry("Current", tm::getCurrentPosition);
+//        displayTelemetry("Current", tm::getCurrentPosition);
+        displayTelemetry("Current", encoder::getDegrees);
     }
 
     @Override
@@ -77,7 +80,7 @@ public class Turret extends Mechanism {
 
         if (active && inTrackingRange()) {
             tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            int turretPos = tm.getCurrentPosition();
+            double turretPos = encoder.getDegrees(); //TODO: TEST
             double turretPID = controller.calculate(turretPos, target);
             double ff = Math.cos(Math.toRadians(target / this.ticks_in_degrees)) * f;
             double turretPower = turretPID + ff;

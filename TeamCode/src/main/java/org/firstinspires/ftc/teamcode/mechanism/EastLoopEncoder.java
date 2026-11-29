@@ -12,15 +12,16 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 public class EastLoopEncoder extends Mechanism {
     private static final double NOISE_TOLERANCE = 0.05;
     private final AnalogInput encoder;
-    private final double maxVoltage; // Provided by encoder
+    private final double maxVoltage = 3.228; // Provided by encoder
+    private final double minVoltage = 0.017;
 
     private double lastDeg;
     private double continuousDeg = 0.0;
     private double zeroOffsetDeg = 0.0;
+    private double SUBTRACT_THIS_OFFSET = 18;
     public EastLoopEncoder(HardwareMap hm, Telemetry tele) {
         super(hm, tele);
         encoder = hm.get(AnalogInput.class, HardwareConstants.TURRET_ENCODER.getId());
-        maxVoltage = encoder.getMaxVoltage();
 
         lastDeg = getDegrees();
 
@@ -31,9 +32,9 @@ public class EastLoopEncoder extends Mechanism {
     }
 
     public double getDegrees() {
-        double ratio = (encoder.getVoltage() / maxVoltage);
+        double ratio = ((encoder.getVoltage() - minVoltage)  / (maxVoltage - minVoltage));
         ratio = Math.max(0.0, Math.min(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
-        return (ratio * 360.0);
+        return (ratio * 360.0) - SUBTRACT_THIS_OFFSET;
     }
     public double getContinuousDegrees() {
         return continuousDeg - zeroOffsetDeg;
@@ -61,8 +62,18 @@ public class EastLoopEncoder extends Mechanism {
         }
     }
 
+    double lastHighest = 0;
+    double lastLowest = 1;
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
+        if(encoder.getVoltage() > lastHighest) {
+            lastHighest = encoder.getVoltage();
+        }
+        if(encoder.getVoltage() < lastLowest) {
+            lastLowest = encoder.getVoltage();
+        }
+        telemetry.addData("Highest", lastHighest);
+        telemetry.addData("Lowest", lastLowest);
     }
 
 }

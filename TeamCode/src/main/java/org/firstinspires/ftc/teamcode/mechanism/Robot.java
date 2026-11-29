@@ -55,6 +55,7 @@ public class Robot extends Mechanism {
     public Turret turret() {return turret;}
     public Flowermabob flowermabob() {return flowermabob;}
     public Vision vision() {return vision;}
+    public Lights lights() {return lights;}
     public Pose currentPose() {return follower.pose();}
 
     public double shooterVelocityFor(Pose target) {

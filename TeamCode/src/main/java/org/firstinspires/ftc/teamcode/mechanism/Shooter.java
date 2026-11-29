@@ -106,7 +106,7 @@ public class Shooter extends Mechanism {
     }
 
     public boolean flywheelAtTarget() {
-        return setpointVelocity != 0 && Math.abs(flywheel.getVelocity() - setpointVelocity) < 50;
+        return setpointVelocity != 0 && Math.abs(flywheel.getVelocity() - setpointVelocity) < 50.67;
     }
 
     public void stop() {

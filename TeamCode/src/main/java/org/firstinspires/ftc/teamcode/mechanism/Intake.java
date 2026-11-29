@@ -37,6 +37,7 @@ public class Intake extends Mechanism {
     public Intake(Robot robot) {
         super(robot);
         this.robot = robot;
+        initIntake(hardwareMap);
         testing = false;
     }
     public Intake(HardwareMap hm, Telemetry tele){

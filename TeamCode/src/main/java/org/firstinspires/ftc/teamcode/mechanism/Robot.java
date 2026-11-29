@@ -23,7 +23,7 @@ public class Robot extends Mechanism {
     private final Hood hood;
     private final Turret turret;
     private final Vision vision;
-    private final Lights lights;
+    private final Lights lights = null;
 
     public Robot(HardwareMap hm, Telemetry tele) {
         super(hm, tele);
@@ -35,7 +35,7 @@ public class Robot extends Mechanism {
         hood = new Hood(this);
         turret = new Turret(this);
         flowermabob = new Flowermabob(this);
-        lights = new Lights(this);
+//        lights = new Lights(this);
         displayTelemetry("Current Pose", follower::pose);
         displayTelemetry("Vision", vision);
         displayTelemetry("Intake", intake);
@@ -44,7 +44,7 @@ public class Robot extends Mechanism {
         displayTelemetry("Hood", hood);
         displayTelemetry("Turret", turret);
         displayTelemetry("Flowermabob", flowermabob);
-        displayTelemetry("Lights", lights);
+//        displayTelemetry("Lights", lights);
     }
 
     public Follower follower() {return follower;}
@@ -86,6 +86,7 @@ public class Robot extends Mechanism {
         hood.loop();
         turret.loop();
         flowermabob.loop();
+//        lights.loop();
     }
 
     @Override

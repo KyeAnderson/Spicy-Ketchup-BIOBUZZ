@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.internal.opmode.OpModeMeta;
+import org.firstinspires.ftc.teamcode.mechanism.EastLoopEncoder;
 import org.firstinspires.ftc.teamcode.mechanism.Flowermabob;
 import org.firstinspires.ftc.teamcode.mechanism.Hood;
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Turret;
 import org.firstinspires.ftc.teamcode.mechanism.Vision;
 
 import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
 
 public class TestRegistry {
     static class GenericTest extends OpMode {
@@ -40,6 +42,7 @@ public class TestRegistry {
                      NoSuchMethodException e) {
                 telemetryM.addLine("ERROR: Failed to construct " + mechanismClass.getSimpleName());
                 telemetryM.addLine(String.valueOf(e));
+                telemetryM.addLine(Arrays.toString(e.getStackTrace()));
                 telemetryM.update(telemetry);
                 return;
             }
@@ -79,7 +82,8 @@ public class TestRegistry {
                     new GenericTest(Hood.class),
                     new GenericTest(Turret.class),
                     new GenericTest(Flowermabob.class),
-                    new GenericTest(Vision.class)
+                    new GenericTest(Vision.class),
+                    new GenericTest(EastLoopEncoder.class)
             };
 
             for (GenericTest mode : modes) {

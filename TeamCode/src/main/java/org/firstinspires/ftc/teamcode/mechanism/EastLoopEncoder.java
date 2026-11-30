@@ -57,10 +57,10 @@ public class EastLoopEncoder extends Mechanism {
         telemetry.addLine("getDegrees: " + getDegrees());
         telemetry.addData("Delta", delta);
         telemetry.addData("lastDeg", lastDeg);
-        if (Math.abs(delta) >= NOISE_TOLERANCE) {
+  //      if (Math.abs(delta) >= NOISE_TOLERANCE) {
             continuousDeg += delta;
-            lastDeg = current;
-        }
+    //    }
+        lastDeg = current;
     }
 
     double lastHighest = 0;

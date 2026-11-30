@@ -19,6 +19,7 @@ public class Turret extends Mechanism {
     private final double RIGHT_LIMIT = -260; // 90deg, pi/2, etc
     public static double p = 0.012, i = 0, d = 0.0004, f = 0; // Untuned but worked well
     public final double ticks_in_degrees = (751.8 * 2.75) / 360.0;
+    public final double volts_in_degrees = (3.228 * 2.75) / 360;//3.228
     private EastLoopEncoder encoder;
     double target;
     boolean active;
@@ -81,10 +82,10 @@ public class Turret extends Mechanism {
 
         if (active && inTrackingRange()) {
             tm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            double turretPos = encoder.getContinuousDegrees(); //TODO: TEST
+            double turretPos = encoder.getContinuousDegrees() / 2.75; //TODO: TEST
             double turretPID = controller.calculate(turretPos, target);
-            double ff = Math.cos(Math.toRadians(target)) * f;
-            double turretPower = turretPID + ff;
+        //    double ff = Math.cos(Math.toRadians(target)) * f;
+            double turretPower = turretPID;
             turretPower = Math.max(-1, Math.min(1.0, turretPower));
             telemetry.addData("Turret power:", turretPower);
             setPower(turretPower);

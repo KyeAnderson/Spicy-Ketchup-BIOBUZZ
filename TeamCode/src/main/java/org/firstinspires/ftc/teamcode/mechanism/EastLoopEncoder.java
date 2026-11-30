@@ -18,7 +18,7 @@ public class EastLoopEncoder extends Mechanism {
     private double lastDeg;
     private double continuousDeg = 0.0;
     private double zeroOffsetDeg = 0.0;
-    private double SUBTRACT_THIS_OFFSET = 18;
+    private double SUBTRACT_THIS_OFFSET = 66.2597;
     public EastLoopEncoder(HardwareMap hm, Telemetry tele) {
         super(hm, tele);
         encoder = hm.get(AnalogInput.class, HardwareConstants.TURRET_ENCODER.getId());

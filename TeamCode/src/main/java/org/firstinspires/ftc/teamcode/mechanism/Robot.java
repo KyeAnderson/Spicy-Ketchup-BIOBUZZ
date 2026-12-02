@@ -24,7 +24,7 @@ public class Robot extends SelfTelemetryProvider {
     private final Hood hood;
     private final Turret turret;
     private final Vision vision;
-    private final Lights lights = null;
+//    private final Lights lights = null;
     private final HardwareMap hm;
 
     public Robot(HardwareMap hm) {
@@ -58,7 +58,7 @@ public class Robot extends SelfTelemetryProvider {
     public Turret turret() {return turret;}
     public Flowermabob flowermabob() {return flowermabob;}
     public Vision vision() {return vision;}
-    public Lights lights() {return lights;}
+//    public Lights lights() {return lights;} // TODO: Re-enable
     public Pose currentPose() {return follower.pose();}
 
     public double shooterVelocityFor(Pose target) {

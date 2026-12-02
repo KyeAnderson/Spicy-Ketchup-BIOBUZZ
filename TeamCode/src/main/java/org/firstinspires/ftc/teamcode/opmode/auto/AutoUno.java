@@ -86,7 +86,7 @@ public class AutoUno extends OpMode {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
         state = AutoState.BEGIN;
         p = PoseFactory.degrees();
-        robot = new Robot(hardwareMap, telemetry);
+        robot = new Robot(hardwareMap);
 
         flywheelReadyToShoot = false;
         pickedUpSpikeMark = false;

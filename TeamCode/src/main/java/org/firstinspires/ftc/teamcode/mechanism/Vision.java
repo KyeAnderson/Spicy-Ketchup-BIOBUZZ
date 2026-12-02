@@ -13,7 +13,6 @@ import org.firstinspires.ftc.teamcode.helpers.ClusterGeometry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Vision extends Mechanism {
-    boolean testing = false;
     int TAG_PIPELINE = 0;
     public int RED_PIPELINE = 1;
     public int BLUE_PIPELINE = 2;
@@ -26,17 +25,7 @@ public class Vision extends Mechanism {
     private final double[] txs = new double[16];
     public Vision(Robot robot){
         super(robot);
-        this.robot = robot;
-        initVision(hardwareMap);
-        testing = false;
-    }
-    public Vision(HardwareMap hm, Telemetry tele){
-        super(hm, tele, null);
-        initVision(hm);
-        testing = true;
-    }
-    public void initVision(HardwareMap hm){
-        limelight = hm.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
+        limelight = hardwareMap.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
         if(limelight!=null) {
             limelight.setPollRateHz(100);
             limelight.pipelineSwitch(TAG_PIPELINE);

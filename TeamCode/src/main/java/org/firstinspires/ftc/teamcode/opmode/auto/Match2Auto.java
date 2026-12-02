@@ -64,7 +64,7 @@ public class Match2Auto extends OpMode {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
         state = AutoState.BEGIN;
         p = PoseFactory.degrees();
-        robot = new Robot(hardwareMap, telemetry);
+        robot = new Robot(hardwareMap);
         flywheelReadyToShoot = false;
         pickedUpSpikeMark = false;
         start = p.of(58,132,180); // pods of robot is y = 11.5, x = 1 if at corner (0,0)

@@ -68,7 +68,7 @@ public class AutoBuilder extends OpMode {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
         state = AutoState.NEXT_COMMAND;
         p = PoseFactory.degrees();
-        robot = new Robot(hardwareMap, telemetry);
+        robot = new Robot(hardwareMap);
 
         flywheelReadyToShoot = false;
         start = p.of(56,9,0);

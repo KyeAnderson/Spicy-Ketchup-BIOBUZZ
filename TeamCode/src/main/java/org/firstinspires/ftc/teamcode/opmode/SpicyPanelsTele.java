@@ -21,7 +21,7 @@ public class SpicyPanelsTele extends OpMode {
     @Override
     public void init() {
 
-        robot = new Robot(hardwareMap, telemetry);
+        robot = new Robot(hardwareMap);
         robot.follower().setPose(PoseFactory.degrees().of(56,9,0));
         robot.follower().update();
 

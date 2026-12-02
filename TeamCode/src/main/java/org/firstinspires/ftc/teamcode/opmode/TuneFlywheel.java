@@ -30,7 +30,7 @@ public class TuneFlywheel extends OpMode {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
         doubleList = new ArraySet<>();
 
-        robot = new Robot(hardwareMap, telemetry);
+        robot = new Robot(hardwareMap);
         robot.follower().setPose(new Pose(58, 10, Math.toRadians(0)));
 
         telemetryM.update(telemetry);

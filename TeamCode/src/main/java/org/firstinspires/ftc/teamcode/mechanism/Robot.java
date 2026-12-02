@@ -9,12 +9,13 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.Globals;
+import org.firstinspires.ftc.teamcode.helpers.SelfTelemetryProvider;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.Drawing;
 
 import java.util.concurrent.ThreadPoolExecutor;
 
-public class Robot extends Mechanism {
+public class Robot extends SelfTelemetryProvider {
     private final Follower follower;
     private final Intake intake;
     private final Shooter shooter;
@@ -24,10 +25,11 @@ public class Robot extends Mechanism {
     private final Turret turret;
     private final Vision vision;
     private final Lights lights = null;
+    private final HardwareMap hm;
 
-    public Robot(HardwareMap hm, Telemetry tele) {
-        super(hm, tele);
-        follower = Constants.create(hardwareMap);
+    public Robot(HardwareMap hm) {
+        this.hm = hm;
+        follower = Constants.create(hm);
         vision = new Vision(this);
         intake = new Intake(this);
         shooter = new Shooter(this);
@@ -47,6 +49,7 @@ public class Robot extends Mechanism {
 //        displayTelemetry("Lights", lights);
     }
 
+    public HardwareMap hardwareMap() {return hm;}
     public Follower follower() {return follower;}
     public Intake intake() {return intake;}
     public Shooter shooter() {return shooter;}
@@ -74,7 +77,6 @@ public class Robot extends Mechanism {
         telemetryM.getLines().addAll(toStrings());
     }
 
-    @Override
     public void loop() {
         Globals.lastPose = currentPose();
 
@@ -87,10 +89,5 @@ public class Robot extends Mechanism {
         turret.loop();
         flowermabob.loop();
 //        lights.loop();
-    }
-
-    @Override
-    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
-
     }
 }

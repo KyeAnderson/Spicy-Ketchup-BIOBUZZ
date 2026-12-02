@@ -20,7 +20,6 @@ public class Shooter extends Mechanism {
     public static final int TESTING_SHOOTER_VELO = 2140;
     DcMotorEx flywheel;
     double setpointVelocity;
-    boolean testing = false;
 
     // TODO: retune with new shooter
     double[][] distanceVelocityTable = {
@@ -40,20 +39,9 @@ public class Shooter extends Mechanism {
     }
     public Shooter(Robot robot) {
         super(robot);
-        this.robot = robot;
-        initShooter(hardwareMap);
-        testing = false;
-    }
-    public Shooter (HardwareMap hm, Telemetry tele){
-        super (hm, tele, null);
-        initShooter(hm);
-        testing = true;
-    }
-  //  public Shooter()
-    public void initShooter(HardwareMap hm){
         setupLUT();
 
-        flywheel = hm.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR.getId());
+        flywheel = hardwareMap.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR.getId());
         setpointVelocity = 0;
         initializeMotors(flywheel);
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
@@ -124,7 +112,7 @@ public class Shooter extends Mechanism {
 
     double testVelocity = 1000;
     @Override
-    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
+    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.dpadUpWasPressed()) {
             testVelocity += 5;
         }

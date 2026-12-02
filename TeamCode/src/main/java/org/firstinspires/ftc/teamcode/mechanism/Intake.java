@@ -11,7 +11,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Intake extends Mechanism {
-    boolean testing = false;
     public enum IntakeVelocity {
         OFF(0),
         INTAKE(5000),
@@ -36,23 +35,16 @@ public class Intake extends Mechanism {
     }
     public Intake(Robot robot) {
         super(robot);
-        this.robot = robot;
-        initIntake(hardwareMap);
-        testing = false;
-    }
-    public Intake(HardwareMap hm, Telemetry tele){
-        super(hm, tele, null);
-        initIntake(hm);
-        testing = true;
-    }
-    public void initIntake(HardwareMap hm){
-        motor = hm.get(DcMotorEx.class, HardwareConstants.INTAKE_MOTOR.getId());
+        motor = hardwareMap.get(DcMotorEx.class, HardwareConstants.INTAKE_MOTOR.getId());
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        velocity = IntakeVelocity.OFF;
+
+        resetMotor(true, motor);
+
         displayTelemetry("TPS", motor::getVelocity);
         displayTelemetry("Target RPM", ()->toRPM(velocity.getVelocity()));
         displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
-        velocity = IntakeVelocity.OFF;
-        resetMotor(true, motor);
     }
 
     public void setVelocity(IntakeVelocity nextVelocity) {
@@ -73,7 +65,7 @@ public class Intake extends Mechanism {
     }
 
     @Override
-    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
+    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.circleWasPressed()) intake();
         if(g1.crossWasPressed()) slowIntake();
         if(g1.triangleWasPressed()) outtake();

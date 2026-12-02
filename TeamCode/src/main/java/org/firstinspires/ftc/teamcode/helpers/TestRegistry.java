@@ -9,7 +9,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.internal.opmode.OpModeMeta;
-import org.firstinspires.ftc.teamcode.mechanism.EastLoopEncoder;
 import org.firstinspires.ftc.teamcode.mechanism.Flowermabob;
 import org.firstinspires.ftc.teamcode.mechanism.Hood;
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
@@ -37,7 +36,7 @@ public class TestRegistry {
         public void init() {
             telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
             try {
-                mechanism = mechanismClass.getConstructor(HardwareMap.class, Telemetry.class).newInstance(hardwareMap, telemetry);
+                mechanism = mechanismClass.getConstructor(HardwareMap.class).newInstance(hardwareMap);
             } catch (IllegalAccessException | InstantiationException | InvocationTargetException |
                      NoSuchMethodException e) {
                 telemetryM.addLine("ERROR: Failed to construct " + mechanismClass.getSimpleName());
@@ -47,17 +46,15 @@ public class TestRegistry {
                 return;
             }
             telemetryM.update(telemetry);
-            telemetry.update();
         }
 
         @Override
         public void loop() {
             mechanism.loop();
-            mechanism.test(gamepad1, gamepad2, telemetryM, null);
+            mechanism.test(gamepad1, gamepad2, telemetryM);
 
             telemetryM.addLine(mechanism.toString());
             telemetryM.update(telemetry);
-            telemetry.update();
         }
 
         public OpModeMeta meta() {
@@ -82,8 +79,7 @@ public class TestRegistry {
                     new GenericTest(Hood.class),
                     new GenericTest(Turret.class),
                     new GenericTest(Flowermabob.class),
-                    new GenericTest(Vision.class),
-                    new GenericTest(EastLoopEncoder.class)
+                    new GenericTest(Vision.class)
             };
 
             for (GenericTest mode : modes) {

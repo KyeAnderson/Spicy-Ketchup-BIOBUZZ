@@ -13,7 +13,6 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Transfer extends Mechanism {
-    boolean testing = false;
     public enum TransferVelocity {
         OFF(0, 0),
         FRONT_ON(1500, 0),
@@ -46,17 +45,8 @@ public class Transfer extends Mechanism {
     public Transfer(Robot robot){
         super(robot);
         this.robot = robot;
-        initTransfer(hardwareMap);
-        testing = false;
-    }
-    public Transfer(HardwareMap hm, Telemetry tele) {
-        super(hm, tele, null);
-        initTransfer(hm);
-        testing = true;
-    }
-    public void initTransfer(HardwareMap hm){
-        motor = hm.get(DcMotorEx.class, HardwareConstants.TRANSFER_MOTOR.getId());
-        servo = hm.get(CRServo.class, HardwareConstants.TRANSFER_SERVO.getId());
+        motor = hardwareMap.get(DcMotorEx.class, HardwareConstants.TRANSFER_MOTOR.getId());
+        servo = hardwareMap.get(CRServo.class, HardwareConstants.TRANSFER_SERVO.getId());
         setpointVelocity = TransferVelocity.OFF;
         displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
         displayTelemetry("Target RPM", ()-> toRPM(setpointVelocity.getMotorVelocity()));
@@ -92,7 +82,7 @@ public class Transfer extends Mechanism {
     }
 
     @Override
-    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
+    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         telemetryM.addLine("G1 / Square: set velocity to TransferVelocity.ON");
         telemetryM.addLine("G1 / Triangle: set velocity to TransferVelocity.FRONT_ONLY");
         telemetryM.addLine("G1 / Circle: set velocity to TransferVelocity.OFF");

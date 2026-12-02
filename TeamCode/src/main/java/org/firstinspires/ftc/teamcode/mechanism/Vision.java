@@ -91,7 +91,7 @@ public class Vision extends Mechanism {
 
 
     @Override
-    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM, Follower follower) {
+    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(!hasResult() ){
             telemetryM.addLine("No valid result");
             return;

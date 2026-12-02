@@ -1,12 +1,9 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Lights extends Mechanism {
@@ -15,8 +12,8 @@ public class Lights extends Mechanism {
 
     public Lights(Robot robot) {
         super(robot);
-        RPMLight = hardwareMap.get(Servo.class, HardwareConstants.RPM_LIGHT.getId());
-        capacityLight = hardwareMap.get(Servo.class, HardwareConstants.CAP_LIGHT.getId());
+        RPMLight = hardwareMap.get(Servo.class, HardwareConstants.LIGHTS_RPM.getId());
+        capacityLight = hardwareMap.get(Servo.class, HardwareConstants.LIGHTS_CAPACITY.getId());
 
 
         displayTelemetry("RPM Light Num", RPMLight::getPosition);

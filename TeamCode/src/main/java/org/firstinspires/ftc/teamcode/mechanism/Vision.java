@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.mechanism;
 
 
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.follower.Follower;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -37,7 +36,7 @@ public class Vision extends Mechanism {
         testing = true;
     }
     public void initVision(HardwareMap hm){
-        limelight = hm.tryGet(Limelight3A.class, HardwareConstants.LIMELIGHT.getId());
+        limelight = hm.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
         if(limelight!=null) {
             limelight.setPollRateHz(100);
             limelight.pipelineSwitch(TAG_PIPELINE);

@@ -10,9 +10,9 @@ public enum HardwareConstants {
     FLOWER_SERVO_R("fs2"),
     SHOOTER_FLYWHEEL_MOTOR("fly"),
     SHOOTER_COMPRESSION_SERVO("ang"),
-    LIMELIGHT("limelight"),
-    RPM_LIGHT("rpmlight"),
-    CAP_LIGHT("caplight");
+    VISION_LIMELIGHT("limelight"),
+    LIGHTS_RPM("rpmlight"),
+    LIGHTS_CAPACITY("caplight");
 
     //TEST_MOTOR("mtr");
 

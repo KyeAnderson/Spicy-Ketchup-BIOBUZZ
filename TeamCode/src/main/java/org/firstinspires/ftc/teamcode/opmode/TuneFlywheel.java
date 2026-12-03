@@ -96,7 +96,7 @@ public class TuneFlywheel extends OpMode {
         telemetryM.addData("Edit Size", add);
         telemetryM.addData("Distance to goal", robot.currentPose().distance(Globals.redBasketAudienceGoal));
         telemetryM.addData("Velocity", rpm);
-        telemetryM.addData("Current Shooter Velocity", robot.shooter().getVelocity());
+        telemetryM.addData("Current Shooter Velocity", robot.shooter().toRPM(robot.shooter().getVelocity()));
         telemetryM.addLine("G1 Dpad LEFT : -50tps from edit size");
         telemetryM.addLine("G1 Dpad RIGHT : +50tps from edit size");
         telemetryM.addLine("G1 Dpad UP : +" + add+"tps");

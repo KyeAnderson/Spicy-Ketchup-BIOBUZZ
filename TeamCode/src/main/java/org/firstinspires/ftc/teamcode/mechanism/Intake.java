@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Intake extends Mechanism {
@@ -50,6 +51,9 @@ public class Intake extends Mechanism {
     public void setVelocity(IntakeVelocity nextVelocity) {
         if(velocity == nextVelocity) return;
         velocity = nextVelocity;
+    }
+    public double current() {
+        return motor.getCurrent(CurrentUnit.AMPS);
     }
 
     public void slowIntake() {setVelocity(IntakeVelocity.SLOW);}

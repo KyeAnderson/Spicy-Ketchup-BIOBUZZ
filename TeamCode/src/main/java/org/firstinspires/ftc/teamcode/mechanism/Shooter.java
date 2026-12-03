@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 import java.util.Arrays;
@@ -33,7 +34,7 @@ public class Shooter extends Mechanism {
     };
     InterpLUT distanceVelocityLUT;
 
-    double toRPM(double tps) {
+    public double toRPM(double tps) {
         double ENCODER_PPR = 28.0; // https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/
         return ((tps/ ENCODER_PPR) * 60);
     }
@@ -47,9 +48,14 @@ public class Shooter extends Mechanism {
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
 
+        displayTelemetry("Current (A)", this::current);
         displayTelemetry("TPS", flywheel::getVelocity);
         displayTelemetry("Target RPM", ()->toRPM(setpointVelocity * (2.0/3.0)));
         displayTelemetry("RPM", ()->toRPM(flywheel.getVelocity() * (2.0/3.0)));
+    }
+
+    public double current() {
+        return flywheel.getCurrent(CurrentUnit.AMPS);
     }
 
     void setupLUT() {

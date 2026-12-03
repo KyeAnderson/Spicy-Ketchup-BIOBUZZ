@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
@@ -125,7 +126,9 @@ public class Turret extends Mechanism {
     private void setPower(double turretPower){
         turretMotor.setPower(turretPower);
     }
-
+    public double current() {
+        return turretMotor.getCurrent(CurrentUnit.AMPS);
+    }
     public boolean inTrackingRange() {
         if (testMode) return true;
         double tolerance = 1000;

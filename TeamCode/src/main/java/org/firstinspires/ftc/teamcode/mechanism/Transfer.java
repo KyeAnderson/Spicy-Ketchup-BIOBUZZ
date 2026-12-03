@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Transfer extends Mechanism {
@@ -60,7 +61,9 @@ public class Transfer extends Mechanism {
         if(setpointVelocity == velo) return;
         setpointVelocity = velo;
     }
-
+    public double current() {
+        return motor.getCurrent(CurrentUnit.AMPS);
+    }
     public void runFrontOnly() {
         setVelocity(TransferVelocity.FRONT_ON);
     }

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmode;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -10,11 +11,14 @@ import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 
+import java.util.List;
+
 @TeleOp(name="Powell at League Meet 2: Hola")
 public class SpicyTele extends OpMode {
     private Robot robot;
     private boolean showDebugInfo = true;
     private TelemetryManager telemetryM;
+    List<LynxModule> allHubs;
 
     @Override
     public void init() {
@@ -22,11 +26,18 @@ public class SpicyTele extends OpMode {
         robot = new Robot(hardwareMap);
         robot.follower().setPose(new Pose(58,10,0));
 
+        allHubs = hardwareMap.getAll(LynxModule.class);
+        for(LynxModule m : allHubs) {
+            m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
         telemetryM.update(telemetry);
     }
 
     @Override
     public void loop() {
+        for(LynxModule m : allHubs) {
+            m.clearBulkCache();
+        }
         /// DRIVE + CONTROLS
 
         double forward = -gamepad1.left_stick_y;
@@ -83,7 +94,7 @@ public class SpicyTele extends OpMode {
         }
 
         if(showDebugInfo) {
-            robot.showDebugInfoOn(telemetryM);
+//            robot.showDebugInfoOn(telemetryM);
             telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
             telemetryM.addLine("");
         }

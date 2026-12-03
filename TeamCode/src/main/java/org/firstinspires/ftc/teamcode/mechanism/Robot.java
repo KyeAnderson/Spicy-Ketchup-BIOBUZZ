@@ -39,6 +39,7 @@ public class Robot extends SelfTelemetryProvider {
         flowermabob = new Flowermabob(this);
 //        lights = new Lights(this);
         displayTelemetry("Current Pose", follower::pose);
+        displayTelemetry("!!EMPTY-Robot",()->"");
         displayTelemetry("Vision", vision);
         displayTelemetry("Intake", intake);
         displayTelemetry("Shooter", shooter);

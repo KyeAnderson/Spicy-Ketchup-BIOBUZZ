@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Flowermabob;
 import org.firstinspires.ftc.teamcode.mechanism.Hood;
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.Mechanism;
+import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 import org.firstinspires.ftc.teamcode.mechanism.Transfer;
 import org.firstinspires.ftc.teamcode.mechanism.Turret;
@@ -34,9 +35,10 @@ public class TestRegistry {
 
         @Override
         public void init() {
+            Robot rob = new Robot(hardwareMap);
             telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
             try {
-                mechanism = mechanismClass.getConstructor(HardwareMap.class).newInstance(hardwareMap);
+                mechanism = mechanismClass.getConstructor(Robot.class).newInstance(rob);
             } catch (IllegalAccessException | InstantiationException | InvocationTargetException |
                      NoSuchMethodException e) {
                 telemetryM.addLine("ERROR: Failed to construct " + mechanismClass.getSimpleName());

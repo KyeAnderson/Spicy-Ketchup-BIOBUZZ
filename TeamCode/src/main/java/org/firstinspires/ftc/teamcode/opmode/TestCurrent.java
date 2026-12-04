@@ -21,18 +21,13 @@ import java.util.Queue;
 import java.util.concurrent.TimeUnit;
 
 @TeleOp(name="Current Tester")
-public class TestCurrent extends OpMode {
-    private Robot robot;
-    private boolean showDebugInfo = true;
-    private TelemetryManager telemetryM;
+public class TestCurrent extends SpicyTele {
     CachedMotor[] motors;
     double[] currentDraws;
 
     @Override
     public void init() {
-        telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
-        robot = new Robot(hardwareMap);
-        robot.follower().setPose(new Pose(58,10,0));
+        super.init();
 
         motors = new CachedMotor[]{
                 new CachedMotor(hardwareMap.get(DcMotorEx.class, Constants.drivetrainConfig.frontLeftName.get()), Constants.drivetrainConfig.powerThreshold.get()),
@@ -40,7 +35,6 @@ public class TestCurrent extends OpMode {
                 new CachedMotor(hardwareMap.get(DcMotorEx.class, Constants.drivetrainConfig.backLeftName.get()), Constants.drivetrainConfig.powerThreshold.get()),
                 new CachedMotor(hardwareMap.get(DcMotorEx.class, Constants.drivetrainConfig.backRightName.get()), Constants.drivetrainConfig.powerThreshold.get())
         };
-
 
         currentDraws = new double[] {
                 robot.intake().current(),
@@ -52,66 +46,10 @@ public class TestCurrent extends OpMode {
                 motors[2].raw().getCurrent(CurrentUnit.AMPS),
                 motors[3].raw().getCurrent(CurrentUnit.AMPS)
         };
-
-        telemetryM.update(telemetry);
     }
+
     @Override
     public void loop() {
-        /// DRIVE + CONTROLS
-
-        double forward = -gamepad1.left_stick_y;
-        double lateral = -gamepad1.left_stick_x;
-        double turn = -gamepad1.right_stick_x;
-
-        boolean shouldDynamicVelocity = gamepad2.right_trigger > 0.7 || gamepad1.right_trigger > 0.7; // Incase 2 disconnects
-        boolean shouldStaticVelocity = gamepad2.left_trigger > 0.7 || gamepad1.left_trigger > 0.7; // Incase 2 disconnects
-        boolean shouldIntake = gamepad1.right_bumper || gamepad2.right_bumper;
-        boolean shouldReverseTransfer = gamepad1.left_bumper;
-        boolean shouldReverseIntake = gamepad1.left_bumper;
-        boolean shouldTransfer = gamepad1.cross || gamepad2.right_bumper;
-        boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
-        boolean shouldRetractFlowermabob = gamepad1.squareWasPressed();
-        boolean shouldExtendFlowermabob = gamepad1.xWasPressed();
-
-        robot.follower().manual(forward, lateral, turn);
-
-        if(shouldExtendFlowermabob) robot.flowermabob().extend();
-        else if(shouldRetractFlowermabob) robot.flowermabob().retract();
-
-        if(shouldStaticVelocity) {
-            robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
-        } else if (shouldDynamicVelocity){
-            robot.shooter().setVelocity(
-                    robot.shooterVelocityFor(Globals.redBasketAudienceGoal)
-            );
-        }else {
-            robot.shooter().stop();
-        }
-
-        if(shouldIntake) {
-            robot.intake().intake();
-        } else if(shouldReverseIntake){
-            robot.intake().outtake();
-        } else {
-            robot.intake().stop();
-        }
-
-        if(shouldTransfer) {
-            robot.transfer().transfer();
-        } else if(shouldReverseTransfer) {
-            robot.transfer().outtake();
-        } else {
-            robot.transfer().stop();
-        }
-
-        if(shouldToggleDebug) showDebugInfo = !showDebugInfo;
-
-        // telemetryM / LOOP
-
-        if(gamepad1.touchpadWasPressed()) {
-            telemetry.speak("They call me lord verity");
-        }
-
         currentDraws[0]=robot.intake().current();
         currentDraws[1]=robot.shooter().current();
         currentDraws[2]=robot.transfer().current();
@@ -120,24 +58,16 @@ public class TestCurrent extends OpMode {
         currentDraws[5]=motors[1].raw().getCurrent(CurrentUnit.AMPS);
         currentDraws[6]=motors[2].raw().getCurrent(CurrentUnit.AMPS);
         currentDraws[7]=motors[3].raw().getCurrent(CurrentUnit.AMPS);
-        telemetryM.addData("Intake Current Draw ", currentDraws[0]);
-        telemetryM.addData("Shooter Current Draw ", currentDraws[1]);
-        telemetryM.addData("Transfer Current Draw ", currentDraws[2]);
-        telemetryM.addData("Turret Current Draw ", currentDraws[3]);
-        telemetryM.addData("FL Current Draw ", currentDraws[4]);
-        telemetryM.addData("FR Current Draw ", currentDraws[5]);
-        telemetryM.addData("BL Current Draw ", currentDraws[6]);
-        telemetryM.addData("BR Current Draw ", currentDraws[7]);
+        telemetryM.addData("Intake Current Draw", currentDraws[0]);
+        telemetryM.addData("Shooter Current Draw", currentDraws[1]);
+        telemetryM.addData("Transfer Current Draw", currentDraws[2]);
+        telemetryM.addData("Turret Current Draw", currentDraws[3]);
+        telemetryM.addData("FL Current Draw", currentDraws[4]);
+        telemetryM.addData("FR Current Draw", currentDraws[5]);
+        telemetryM.addData("BL Current Draw", currentDraws[6]);
+        telemetryM.addData("BR Current Draw", currentDraws[7]);
         telemetryM.addLine("");
-        telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
-        telemetryM.addLine("G1 OR G2 / RIGHT BUMPER : Intake");
-        telemetryM.addLine("G2 / CROSS : Outtake");
-        telemetryM.addLine("G1 OR G2 / CIRCLE : Transfer");
-        telemetryM.addLine("G2 / SQUARE : Reverse Transfer");
-        telemetryM.addLine("G1 OR G2 / RIGHT TRIGGER : Dynamic Shooter Velocity");
-        telemetryM.addLine("G1 OR G2 / LEFT TRIGGER : Static Shooter Velocity");
-        robot.loop();
-        telemetryM.update(telemetry);
+        super.loop();
     }
 
 }

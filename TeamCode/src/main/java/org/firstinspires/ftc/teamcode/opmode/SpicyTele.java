@@ -18,12 +18,12 @@ import java.util.List;
 
 @TeleOp(name="Powell at League Meet 2: Hola")
 public class SpicyTele extends OpMode {
-    private Robot robot;
+    protected Robot robot;
     private boolean showDebugInfo = true;
     boolean usePanelsGamepad = false; // Powell's Panels LIVES ON
     private GamepadManager gamepadOneM;
     private GamepadManager gamepadTwoM;
-    private TelemetryManager telemetryM;
+    protected TelemetryManager telemetryM;
     List<LynxModule> allHubs;
 
     @Override

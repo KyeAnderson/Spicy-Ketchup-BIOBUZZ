@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
+import com.bylazar.gamepad.Gamepad;
+import com.bylazar.gamepad.GamepadManager;
+import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
@@ -17,12 +20,17 @@ import java.util.List;
 public class SpicyTele extends OpMode {
     private Robot robot;
     private boolean showDebugInfo = true;
+    boolean usePanelsGamepad = false; // Powell's Panels LIVES ON
+    private GamepadManager gamepadOneM;
+    private GamepadManager gamepadTwoM;
     private TelemetryManager telemetryM;
     List<LynxModule> allHubs;
 
     @Override
     public void init() {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
+        gamepadOneM = PanelsGamepad.INSTANCE.getFirstManager();
+        gamepadTwoM = PanelsGamepad.INSTANCE.getSecondManager();
         robot = new Robot(hardwareMap);
         robot.follower().setPose(new Pose(58,10,0));
 
@@ -39,6 +47,10 @@ public class SpicyTele extends OpMode {
             m.clearBulkCache();
         }
         /// DRIVE + CONTROLS
+        if(usePanelsGamepad) {
+            gamepad1 = gamepadOneM.getAsFTCGamepad();
+            gamepad2 = gamepadTwoM.getAsFTCGamepad();
+        }
 
         double forward = -gamepad1.left_stick_y;
         double lateral = -gamepad1.left_stick_x;

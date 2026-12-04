@@ -38,7 +38,7 @@ public class Lights extends Mechanism {
     }
     public boolean inRPMRange(){
         if (testMode) return false;
-        return robot.shooter().flywheelAtTarget();
+        return robot.shooter().flywheelAtTargetVelocity();
     }
 
     @Override

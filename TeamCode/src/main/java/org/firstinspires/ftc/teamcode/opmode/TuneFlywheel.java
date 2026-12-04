@@ -4,17 +4,12 @@ import androidx.collection.ArraySet;
 
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.helpers.Globals;
-import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
-import org.firstinspires.ftc.teamcode.mechanism.Shooter;
-import org.firstinspires.ftc.teamcode.mechanism.Transfer;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "Flywheel Tuner")
 public class TuneFlywheel extends OpMode {
@@ -56,7 +51,7 @@ public class TuneFlywheel extends OpMode {
         boolean shouldIntake = shoulderPressed && !triggerPressed;
 
         if(triggerPressed) {
-            if(robot.shooter().flywheelAtTarget()) robot.transfer().transfer();
+            if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
             else robot.transfer().stop();
         } else {
             robot.transfer().stop();

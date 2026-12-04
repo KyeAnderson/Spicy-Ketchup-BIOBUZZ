@@ -2,15 +2,11 @@ package org.firstinspires.ftc.teamcode.mechanism;
 
 import com.arcrobotics.ftclib.util.InterpLUT;
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
@@ -99,7 +95,7 @@ public class Shooter extends Mechanism {
         return setpointVelocity; // Geared Down
     }
 
-    public boolean flywheelAtTarget() {
+    public boolean flywheelAtTargetVelocity() {
         return setpointVelocity != 0 && Math.abs(flywheel.getVelocity() - setpointVelocity) < 50.67;
     }
 

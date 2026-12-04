@@ -4,7 +4,6 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
@@ -13,13 +12,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.helpers.Globals;
-import org.firstinspires.ftc.teamcode.mechanism.Hood;
-import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
-import org.firstinspires.ftc.teamcode.mechanism.Shooter;
-import org.firstinspires.ftc.teamcode.mechanism.Transfer;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.pedro.Drawing;
 
 import java.util.concurrent.TimeUnit;
 
@@ -99,7 +92,7 @@ public class Match2Auto extends OpMode {
                 }
                 break;
             case BEGIN_SCORING:
-                if(robot.shooter().flywheelAtTarget()) {
+                if(robot.shooter().flywheelAtTargetVelocity()) {
                     if(!flywheelReadyToShoot) {
                         flywheelReadyToShoot = true;
                         scoreTimer.reset();

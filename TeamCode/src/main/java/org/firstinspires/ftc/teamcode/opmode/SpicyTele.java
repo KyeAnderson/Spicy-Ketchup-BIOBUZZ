@@ -23,7 +23,7 @@ public class SpicyTele extends OpMode {
     @Override
     public void init() {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
-        robot = new Robot(hardwareMap, telemetry);
+        robot = new Robot(hardwareMap);
         robot.follower().setPose(new Pose(58,10,0));
 
         allHubs = hardwareMap.getAll(LynxModule.class);

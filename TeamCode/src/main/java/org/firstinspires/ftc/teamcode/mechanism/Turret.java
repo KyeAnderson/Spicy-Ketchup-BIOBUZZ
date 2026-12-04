@@ -57,23 +57,28 @@ public class Turret extends Mechanism {
 
         displayTelemetry("TUR Target", () -> target);
         displayTelemetry("TUR Current Power", () -> turretPower);
+        displayTelemetry("ENC Voltage", encoder::getVoltage);
         displayTelemetry("ENC Integral Angle (deg)", this::getContinuousDegrees);
         displayTelemetry("ENC Angle (deg)", this::getDegrees);
         displayTelemetry("ENC Delta (deg)", ()->delta);
     }
+    private static final double GEAR_RATIO = 2.75;
+    private static final double SCALED_DEG_PER_REV = 360.0 / GEAR_RATIO;
+
     void updateEncoder() {
         double current = getDegrees();
         delta = current - lastDeg;
 
-        if (delta > 180.0) {
-            delta -= 360.0;
-        } else if (delta < -180.0) {
-            delta += 360.0;
+        if (delta > SCALED_DEG_PER_REV / 2.0) {
+            delta -= SCALED_DEG_PER_REV;
+        } else if (delta < -SCALED_DEG_PER_REV / 2.0) {
+            delta += SCALED_DEG_PER_REV;
         }
 
         continuousDeg += delta;
         lastDeg = current;
     }
+
     double turretPower = 0;
     @Override
     public void loop() {
@@ -92,8 +97,8 @@ public class Turret extends Mechanism {
 
         if (turretActive && inTrackingRange()) {
             turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-            double turretPos = getContinuousDegrees() / 2.75; //TODO: TEST
-            //    double ff = Math.cos(Math.toRadians(target)) * f;
+            double turretPos = getContinuousDegrees(); //TODO: TEST
+//            double ff = Math.cos(Math.toRadians(target)) * f;
             turretPower = turretPID.calculate(turretPos, target);
             turretPower = Math.max(-1, Math.min(1.0, turretPower));
             setPower(turretPower);
@@ -118,7 +123,9 @@ public class Turret extends Mechanism {
         hive = HiveTarget.ZERO;
     }
     public void setTargetAngle(double ang) {
-        setTarget(Globals.map(ang, -90, 90, LEFT_LIMIT, RIGHT_LIMIT));
+        setTarget(
+                Math.max(-90, Math.min(90, ang))
+        );
     }
     private void setTarget(double target){
         this.target = target;
@@ -140,11 +147,11 @@ public class Turret extends Mechanism {
         // TODO: ensure these are good values
         double minVoltage = 0.017;
         double maxVoltage = 3.228;
-        double SUBTRACT_THIS_OFFSET = 66.2597;
+        double SUBTRACT_THIS_OFFSET = (66.2597 / 2.75);
         // Provided by encoder
         double ratio = ((encoder.getVoltage() - minVoltage)  / (maxVoltage - minVoltage));
         ratio = Math.max(0.0, Math.min(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
-        return (ratio * 360.0) - SUBTRACT_THIS_OFFSET;
+        return (ratio * (360.0 / GEAR_RATIO)) - SUBTRACT_THIS_OFFSET;
     }
 
     public double getContinuousDegrees() {
@@ -175,7 +182,7 @@ public class Turret extends Mechanism {
             setTargetAngle(testAngles[testAngleIdx++]);
         }
         if(g1.triangle) {
-            setTarget(Globals.map(g1.right_stick_x, -1, 1, LEFT_LIMIT, RIGHT_LIMIT));
+            setTarget(Globals.map(-g1.right_stick_x, -1, 1, LEFT_LIMIT, RIGHT_LIMIT));
         }
 
         telemetryM.addLine("Currently using " + (g1.triangle ? "Preset Angle" : "Joystick"));

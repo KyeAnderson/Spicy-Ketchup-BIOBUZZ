@@ -106,7 +106,7 @@ public class SpicyTele extends OpMode {
         }
 
         if(showDebugInfo) {
-//            robot.showDebugInfoOn(telemetryM);
+            robot.showDebugInfoOn(telemetryM);
             telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
             telemetryM.addLine("");
         }

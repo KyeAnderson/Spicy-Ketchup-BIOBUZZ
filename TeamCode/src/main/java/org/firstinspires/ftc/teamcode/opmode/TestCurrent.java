@@ -26,15 +26,13 @@ public class TestCurrent extends OpMode {
     private boolean showDebugInfo = true;
     private TelemetryManager telemetryM;
     CachedMotor[] motors;
-    Timer averageCapture;
+    double[] currentDraws;
 
     @Override
     public void init() {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
         robot = new Robot(hardwareMap);
         robot.follower().setPose(new Pose(58,10,0));
-        averageCapture = new Timer();
-        averageCapture.reset();
 
         motors = new CachedMotor[]{
                 new CachedMotor(hardwareMap.get(DcMotorEx.class, Constants.drivetrainConfig.frontLeftName.get()), Constants.drivetrainConfig.powerThreshold.get()),
@@ -42,7 +40,6 @@ public class TestCurrent extends OpMode {
                 new CachedMotor(hardwareMap.get(DcMotorEx.class, Constants.drivetrainConfig.backLeftName.get()), Constants.drivetrainConfig.powerThreshold.get()),
                 new CachedMotor(hardwareMap.get(DcMotorEx.class, Constants.drivetrainConfig.backRightName.get()), Constants.drivetrainConfig.powerThreshold.get())
         };
-        drawQueue = new LinkedList<>();
 
 
         currentDraws = new double[] {
@@ -50,33 +47,14 @@ public class TestCurrent extends OpMode {
                 robot.shooter().current(),
                 robot.transfer().current(),
                 robot.turret().current(),
-                drivetrainCurrent()[0],
-                drivetrainCurrent()[1],
-                drivetrainCurrent()[2],
-                drivetrainCurrent()[3]
+                motors[0].raw().getCurrent(CurrentUnit.AMPS),
+                motors[1].raw().getCurrent(CurrentUnit.AMPS),
+                motors[2].raw().getCurrent(CurrentUnit.AMPS),
+                motors[3].raw().getCurrent(CurrentUnit.AMPS)
         };
 
         telemetryM.update(telemetry);
     }
-
-    double[] drivetrainCurrent() {
-        return new double[] {
-                motors[0].raw().getCurrent(CurrentUnit.AMPS),
-                motors[1].raw().getCurrent(CurrentUnit.AMPS),
-                motors[2].raw().getCurrent(CurrentUnit.AMPS),
-                motors[3].raw().getCurrent(CurrentUnit.AMPS),
-        };
-    }
-
-    double[] currentDraws = new double[8];
-    Queue<double[]> drawQueue;
-    int startPruningAfter = 25;
-    int captures = 0;
-    @Override
-    public void start() {
-        averageCapture.reset();
-    }
-
     @Override
     public void loop() {
         /// DRIVE + CONTROLS
@@ -134,19 +112,14 @@ public class TestCurrent extends OpMode {
             telemetry.speak("They call me lord verity");
         }
 
-        if(showDebugInfo) {
-//            robot.showDebugInfoOn(telemetryM);
-            telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
-            telemetryM.addLine("");
-        }
         currentDraws[0]=robot.intake().current();
         currentDraws[1]=robot.shooter().current();
         currentDraws[2]=robot.transfer().current();
         currentDraws[3]=robot.turret().current();
-        currentDraws[4]=drivetrainCurrent()[0];
-        currentDraws[5]=drivetrainCurrent()[1];
-        currentDraws[6]=drivetrainCurrent()[2];
-        currentDraws[7]=drivetrainCurrent()[3];
+        currentDraws[4]=motors[0].raw().getCurrent(CurrentUnit.AMPS);
+        currentDraws[5]=motors[1].raw().getCurrent(CurrentUnit.AMPS);
+        currentDraws[6]=motors[2].raw().getCurrent(CurrentUnit.AMPS);
+        currentDraws[7]=motors[3].raw().getCurrent(CurrentUnit.AMPS);
         telemetryM.addData("Intake Current Draw ", currentDraws[0]);
         telemetryM.addData("Shooter Current Draw ", currentDraws[1]);
         telemetryM.addData("Transfer Current Draw ", currentDraws[2]);
@@ -154,9 +127,8 @@ public class TestCurrent extends OpMode {
         telemetryM.addData("FL Current Draw ", currentDraws[4]);
         telemetryM.addData("FR Current Draw ", currentDraws[5]);
         telemetryM.addData("BL Current Draw ", currentDraws[6]);
-        telemetryM.addData("br Current Draw ", currentDraws[7]);
-
-
+        telemetryM.addData("BR Current Draw ", currentDraws[7]);
+        telemetryM.addLine("");
         telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
         telemetryM.addLine("G1 OR G2 / RIGHT BUMPER : Intake");
         telemetryM.addLine("G2 / CROSS : Outtake");
@@ -164,7 +136,6 @@ public class TestCurrent extends OpMode {
         telemetryM.addLine("G2 / SQUARE : Reverse Transfer");
         telemetryM.addLine("G1 OR G2 / RIGHT TRIGGER : Dynamic Shooter Velocity");
         telemetryM.addLine("G1 OR G2 / LEFT TRIGGER : Static Shooter Velocity");
-        robot.drawRobotOnPanels();
         robot.loop();
         telemetryM.update(telemetry);
     }

@@ -79,7 +79,6 @@ public class SpicyTele extends OpMode {
 
 
         robot.follower().manual(forward, lateral, turn);
-
 //        if (STOPTURRET)
 //            robot.turret().stopTurret();
 //        else if (STARTTURRET)
@@ -90,6 +89,8 @@ public class SpicyTele extends OpMode {
 
         if(staticShoot) {
             robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
+        } else if(gamepad1.triangle) {
+            robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
         } else if (calcShoot){
             robot.shooter().setVelocity(
                     robot.shooterVelocityFor(Globals.redBasketAudienceGoal)

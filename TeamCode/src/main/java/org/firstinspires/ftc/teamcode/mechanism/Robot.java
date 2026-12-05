@@ -20,34 +20,37 @@ public class Robot extends SelfTelemetryProvider {
     private final Intake intake;
     private final Shooter shooter;
     private final Transfer transfer;
-    private final Flowermabob flowermabob;
+//    private final Flowermabob flowermabob;
     private final Hood hood;
-    private final Turret turret;
-    private final Vision vision;
+//    private final Turret turret;
+//    private final Vision vision;
 //    private final Lights lights = null;
     private final HardwareMap hm;
 
     public Robot(HardwareMap hm) {
         this.hm = hm;
         follower = Constants.create(hm);
-        vision = new Vision(this);
+//        vision = new Vision(this);
         intake = new Intake(this);
         shooter = new Shooter(this);
         transfer = new Transfer(this);
         hood = new Hood(this);
-        turret = new Turret(this);
-        flowermabob = new Flowermabob(this);
+//        turret = new Turret(this);
+//        flowermabob = new Flowermabob(this);
 //        lights = new Lights(this);
         displayTelemetry("Current Pose", follower::pose);
         displayTelemetry("!!EMPTY-Robot",()->"");
-        displayTelemetry("Vision", vision);
+//        displayTelemetry("Vision", vision);
         displayTelemetry("Intake", intake);
         displayTelemetry("Shooter", shooter);
         displayTelemetry("Transfer", transfer);
         displayTelemetry("Hood", hood);
-        displayTelemetry("Turret", turret);
-        displayTelemetry("Flowermabob", flowermabob);
+//        displayTelemetry("Turret", turret);
+//        displayTelemetry("Flowermabob", flowermabob);
 //        displayTelemetry("Lights", lights);
+
+//        flowermabob.retract();
+//        flowermabob.loop();
     }
 
     public HardwareMap hardwareMap() {return hm;}
@@ -56,9 +59,9 @@ public class Robot extends SelfTelemetryProvider {
     public Shooter shooter() {return shooter;}
     public Transfer transfer() {return transfer;}
     public Hood hood() {return hood;}
-    public Turret turret() {return turret;}
-    public Flowermabob flowermabob() {return flowermabob;}
-    public Vision vision() {return vision;}
+//    public Turret turret() {return turret;}
+//    public Flowermabob flowermabob() {return flowermabob;}
+//    public Vision vision() {return vision;}
 //    public Lights lights() {return lights;} // TODO: Re-enable
     public Pose currentPose() {return follower.pose();}
 
@@ -82,13 +85,13 @@ public class Robot extends SelfTelemetryProvider {
         Globals.lastPose = currentPose();
 
         follower.update();
-        vision.loop();
+//        vision.loop();
         intake.loop();
         shooter.loop();
         transfer.loop();
         hood.loop();
-        turret.loop();
-        flowermabob.loop();
+//        turret.loop();
+//        flowermabob.loop();
 //        lights.loop();
     }
 }

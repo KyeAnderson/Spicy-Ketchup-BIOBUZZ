@@ -41,7 +41,8 @@ public class TestCurrent extends SpicyTele {
                 0,
 //                robot.shooter().current(),
                 robot.transfer().current(),
-                robot.turret().current(),
+                0,
+//                robot.turret().current(),
                 motors[0].raw().getCurrent(CurrentUnit.AMPS),
                 motors[1].raw().getCurrent(CurrentUnit.AMPS),
                 motors[2].raw().getCurrent(CurrentUnit.AMPS),
@@ -54,7 +55,7 @@ public class TestCurrent extends SpicyTele {
         currentDraws[0]=robot.intake().current();
 //        currentDraws[1]=robot.shooter().current();
         currentDraws[2]=robot.transfer().current();
-        currentDraws[3]=robot.turret().current();
+//        currentDraws[3]=robot.turret().current();
         currentDraws[4]=motors[0].raw().getCurrent(CurrentUnit.AMPS);
         currentDraws[5]=motors[1].raw().getCurrent(CurrentUnit.AMPS);
         currentDraws[6]=motors[2].raw().getCurrent(CurrentUnit.AMPS);

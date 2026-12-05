@@ -16,8 +16,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Robot;
 
 import java.util.concurrent.TimeUnit;
 
-@Disabled
-@Autonomous(name = "LM1 Match 2 AUTO...")
+@Autonomous(name = "Left side tip park")
 public class Match2Auto extends OpMode {
     enum AutoState {
         BEGIN,
@@ -60,12 +59,12 @@ public class Match2Auto extends OpMode {
         robot = new Robot(hardwareMap);
         flywheelReadyToShoot = false;
         pickedUpSpikeMark = false;
-        start = p.of(58,132,180); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
+        start = p.of(59,133,270); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
         robot.follower().setPose(start);
         robot.follower().update();
 
         Globals.lastPose = robot.currentPose();
-        scorePose = p.of(61, 132, 179);
+        scorePose = p.of(59, 133, 270);
 
         loadingZone = p.of(11, 119, 270);
 

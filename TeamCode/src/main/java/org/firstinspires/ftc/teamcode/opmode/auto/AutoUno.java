@@ -100,10 +100,6 @@ public class AutoUno extends OpMode {
         robot.follower().setPose(start);
         robot.follower().update();
 
-        robot.flowermabob().retract();
-        robot.turret().setTargetAngle(0);
-        robot.turret().loop();
-        robot.flowermabob().loop();
         telemetryM.update(telemetry);
     }
     boolean doneOn = false;

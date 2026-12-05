@@ -80,13 +80,13 @@ public class SpicyTele extends OpMode {
 
         robot.follower().manual(forward, lateral, turn);
 
-        if (STOPTURRET)
-            robot.turret().stopTurret();
-        else if (STARTTURRET)
-            robot.turret().startTurret();
+//        if (STOPTURRET)
+//            robot.turret().stopTurret();
+//        else if (STARTTURRET)
+//            robot.turret().startTurret();
 
-        if(shouldExtendFlowermabob) robot.flowermabob().extend();
-        else if(shouldRetractFlowermabob) robot.flowermabob().retract();
+//        if(shouldExtendFlowermabob) robot.flowermabob().extend();
+//        else if(shouldRetractFlowermabob) robot.flowermabob().retract();
 
         if(staticShoot) {
             robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
@@ -98,13 +98,13 @@ public class SpicyTele extends OpMode {
             robot.shooter().stop();
         }
 
-        boolean shouldAim = gamepad2.triangle;
+  /*      boolean shouldAim = gamepad2.triangle;
         if(shouldAim || staticShoot || calcShoot){
             robot.turret().setForceAim(shouldAim);
             robot.turret().targetTags();
         } else {
             robot.turret().targetZero();
-        }
+        }*/
 
         if(shouldIntake) {
             robot.intake().intake();

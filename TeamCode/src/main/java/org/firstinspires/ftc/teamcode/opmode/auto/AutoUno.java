@@ -12,6 +12,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
+import org.firstinspires.ftc.teamcode.mechanism.Shooter;
+import org.firstinspires.ftc.teamcode.mechanism.ShooterPIDF;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.concurrent.TimeUnit;
@@ -40,7 +42,7 @@ public class AutoUno extends OpMode {
     Path startToSpikeMark() {
         return Paths
                 .curve(robot.currentPose(),
-                        p.of(13, 20, 270),
+                        p.of(36, 36, 0),
                         spikeMark)
                 .linear(robot.currentPose(), spikeMark);
     }
@@ -85,12 +87,12 @@ public class AutoUno extends OpMode {
         flywheelReadyToShoot = false;
         pickedUpSpikeMark = false;
 
-        start = p.of(58,10,0); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
+        start = p.of(56,8,90); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
 
-        scorePose = p.of(58,12, 6.7);
+        scorePose = p.of(56,8, 90);
 
-        spikeMark = p.of(6, 25, 270);
-        spikeMarkPickup = p.of(6, 12, 270);
+        spikeMark = p.of(9, 25, 270);
+        spikeMarkPickup = p.of(9, 12, 270);
 
         scorePostPickup = p.of(58, 125, 180);
         loadingZone = p.of(12, 92, 270);
@@ -98,9 +100,15 @@ public class AutoUno extends OpMode {
         robot.follower().setPose(start);
         robot.follower().update();
 
+        robot.flowermabob().retract();
+        robot.turret().setTargetAngle(0);
+        robot.turret().loop();
+        robot.flowermabob().loop();
         telemetryM.update(telemetry);
     }
-
+    boolean doneOn = false;
+    Timer shoeTimer = new Timer();
+    int Test=0;
     public void fsmRoutine() {
         switch(state) {
             case BEGIN:
@@ -110,9 +118,11 @@ public class AutoUno extends OpMode {
             case MOVE_TO_SCORE:
                 robot.hood().setupPollen();
                 robot.shooter().setVelocity(
-                        robot.shooterVelocityFor(Globals.redBasketAudienceGoal)
+                        Shooter.TESTING_SHOOTER_VELO
                 );
                 if(!robot.follower().isBusy()) {
+                    shoeTimer.reset();
+                    doneOn = false;
                     setState(AutoState.BEGIN_SCORING);
                 }
                 break;
@@ -122,7 +132,23 @@ public class AutoUno extends OpMode {
                         flywheelReadyToShoot = true;
                         scoreTimer.reset();
                     }
-                    robot.transfer().transfer();
+                    if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
+                        long cycleTime = (long) shoeTimer.get(TimeUnit.MILLISECONDS) % 550;
+                        robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
+                        if(robot.shooter().current() > 4) {
+                            Test++;
+                        }
+                        if (cycleTime <= 500) {
+                            robot.intake().intake();
+                            robot.transfer().transfer();
+                        } else {
+                            robot.intake().outtake();
+                            robot.transfer().outtake();
+                        }
+                    } else {
+                        if(robot.shooter().flywheelAtTargetVelocity()) robot.intake().intake();
+                        if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
+                    }
                 } else {
                     robot.transfer().stop();
                 }
@@ -141,7 +167,7 @@ public class AutoUno extends OpMode {
                 }
                 break;
             case MOVE_TO_SPIKE_MARK:
-                robot.intake().slowIntake();
+                robot.intake().outtake();
                 if(!robot.follower().isBusy()) {
                     robot.follower().follow(pickupFromSpikeMark());
                     setState(AutoState.PICKUP_FROM_SPIKE_MARK);
@@ -172,10 +198,12 @@ public class AutoUno extends OpMode {
     }
 
     void debugRoutine() {
+        telemetryM.addData("Flywheel current", robot.shooter().current());
+        telemetryM.addData("Test", Test);
         telemetryM.addData("State", state.name());
         telemetryM.addData("Time in current state", stateTimer.get(TimeUnit.MILLISECONDS));
         telemetryM.addData("Score Timer", scoreTimer.get(TimeUnit.MILLISECONDS));
-        robot.showDebugInfoOn(telemetryM);
+//        robot.showDebugInfoOn(telemetryM);
         robot.drawRobotOnPanels();
 
         telemetryM.update(telemetry);

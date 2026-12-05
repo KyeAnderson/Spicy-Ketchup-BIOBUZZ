@@ -29,15 +29,15 @@ public class Hood extends Mechanism{
         }
     }
 
-    Servo compressor;
+//    Servo compressor;
     HoodCompression setpointCompression;
     public Hood(Robot robot) {
         super(robot);
 
-        compressor = hardwareMap.get(Servo.class, HardwareConstants.SHOOTER_COMPRESSION_SERVO.getId());
+//        compressor = hardwareMap.get(Servo.class, HardwareConstants.SHOOTER_COMPRESSION_SERVO.getId());
         setpointCompression = HoodCompression.POLLEN;
         displayTelemetry("Compression", ()-> setpointCompression);
-        displayTelemetry("Angle", compressor::getPosition);
+//        displayTelemetry("Angle", compressor::getPosition);
     }
     public void setupNectar() {
         setCompression(HoodCompression.NECTAR);
@@ -58,7 +58,7 @@ public class Hood extends Mechanism{
 
     @Override
     public void loop() {
-        compressor.setPosition(setpointCompression.getPosition());
+//        compressor.setPosition(setpointCompression.getPosition());
     }
 
     @Override

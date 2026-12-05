@@ -15,11 +15,12 @@ import java.util.Comparator;
 @Configurable
 
 public class ShooterPIDF extends Mechanism {
-    public static final int TESTING_SHOOTER_VELO = 2140;
+    public static final int TESTING_SHOOTER_VELO = 1750;
     DcMotorEx flywheel;
     double setpointVelocity;
     public static double SHOOTER_TPR = 28 * (3.0/2.0);
-    public static double SHOOTER_P = 0.002;
+//    public static double SHOOTER_P = 0.002;
+        public static double SHOOTER_P = 0.0185;
     public static double SHOOTER_F = 0.0004; // 1 / 2400
     private PIDFController shooterWheelsPID_1;
 
@@ -46,8 +47,8 @@ public class ShooterPIDF extends Mechanism {
         flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         shooterWheelsPID_1 = new PIDFController(SHOOTER_P, 0, 0, SHOOTER_F);
 
-        displayTelemetry("Target RPM", this::getSetpointVelocity);
-        displayTelemetry("RPM", this::getVelocity);
+        displayTelemetry("sTarget RPM", this::getSetpointVelocity);
+        displayTelemetry("sRPM", this::getVelocity);
     }
 
     void setupLUT() {
@@ -95,12 +96,12 @@ public class ShooterPIDF extends Mechanism {
     }
 
     public void stop() {
+        setpointVelocity = 0;
         flywheel.setPower(0);
     }
 
     @Override
     public void loop() {
-        shooterWheelsPID_1 = new PIDFController(SHOOTER_P, 0, 0, SHOOTER_F);
         double wheel1RPM = (60 * (flywheel.getVelocity() / SHOOTER_TPR));
         double output1 = shooterWheelsPID_1.calculate(wheel1RPM, setpointVelocity);
         flywheel.setPower(output1);

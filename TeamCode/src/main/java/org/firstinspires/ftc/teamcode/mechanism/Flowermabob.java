@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 public class Flowermabob extends Mechanism {
     public enum FlowermabobMode {
         RETRACT(0),
-        EXTEND(0.5);
+        EXTEND(0.3);
         final double position;
         FlowermabobMode(double i) {
             position = i;
@@ -31,6 +31,7 @@ public class Flowermabob extends Mechanism {
         super(robot);
         servoLeft = hardwareMap.get(Servo.class, HardwareConstants.FLOWER_SERVO_L.getId());
         servoRight = hardwareMap.get(Servo.class, HardwareConstants.FLOWER_SERVO_R.getId());
+        servoRight.setDirection(Servo.Direction.REVERSE);
         mode = FlowermabobMode.RETRACT;
         displayTelemetry("Setpoint Pos", mode::getPosition);
         displayTelemetry("Servo L Pos", ()->servoLeft.getPosition());

@@ -20,7 +20,7 @@ public class ShooterPIDF extends Mechanism {
     double setpointVelocity;
     public static double SHOOTER_TPR = 28 * (3.0/2.0);
     public static double SHOOTER_P = 0.002;
-    public static double SHOOTER_F = 1.0 / 2400.0;
+    public static double SHOOTER_F = 0.0004; // 1 / 2400
     private PIDFController shooterWheelsPID_1;
 
 

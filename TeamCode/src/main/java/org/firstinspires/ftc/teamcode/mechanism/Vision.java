@@ -10,6 +10,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.ClusterGeometry;
+import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Vision extends Mechanism {
@@ -18,11 +19,13 @@ public class Vision extends Mechanism {
     public int BLUE_PIPELINE = 2;
     private Limelight3A limelight;
     private LLResult result;
-    private int targetCluster = ClusterGeometry.BLUE_AUDIENCE;
+    private int targetCluster;
     private double centerTx = Double.NaN;
     private int tagsUsed = 0;
     private final int[] ids = new int[16];
     private final double[] txs = new double[16];
+    private boolean newFrame = false;
+    private double lastFrame = -1;
     public Vision(Robot robot){
         super(robot);
         limelight = hardwareMap.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
@@ -46,21 +49,32 @@ public class Vision extends Mechanism {
         //establish center asnothing, establish no tags used
         centerTx = Double.NaN;
         tagsUsed = 0;
-        if(limelight==null) return;
+        newFrame = false;
         result = limelight.getLatestResult();
-        if(!hasResult()){ return; }
-        /*if((result.getStaleness() + result.getCaptureLatency() + result.getTargetingLatency()) > 100){
-            displayTelemetry("Frame too old (>100ms latency):", ()->(result.getStaleness() + result.getCaptureLatency() + result.getTargetingLatency()));
-            return;
-        }*/
+        if(limelight==null) return;
+        if(!hasResult()) return;
 
 
         //fetch latest result
-         //if no result, continue
 
+         //if no result, continue
+        double curr = result.getTimestamp();
+        newFrame = curr != lastFrame;
+        lastFrame = curr;
+
+        //get assigned clusters (cluster ids, listed above)
+        int clusterA = Globals.redAlliance ? ClusterGeometry.RED_FAR : ClusterGeometry.BLUE_AUDIENCE;
+        int clusterB = clusterA + 1;
+        int countA = 0 , countB = 0; //number of tags per identified cluster seen
         //loop through each tag in seen results
         for(LLResultTypes.FiducialResult tag : result.getFiducialResults()){
-
+            int c = ClusterGeometry.clusterOf(tag.getFiducialId());
+            if(c==clusterA) countA++;
+            else if(c==clusterB) countB++;
+        }
+        targetCluster = (countA >= countB)? clusterA : clusterB; //sets the target cluster based on the highest tags located
+        //placing allowed ids and txs in indexes
+        for(LLResultTypes.FiducialResult tag : result.getFiducialResults()){
             int id = tag.getFiducialId(); //get ids per tag
             if(ClusterGeometry.clusterOf(id) != targetCluster) continue; //if id is not in the targetted cluster, ignore it
             if(tagsUsed == ids.length) break; //if more tags are seen than allowed, stop
@@ -69,15 +83,32 @@ public class Vision extends Mechanism {
             txs[tagsUsed] = tag.getTargetXDegrees(); //assign its tx in index
             tagsUsed++;
         }
-        /*if(tagsUsed < 2){
 
-            return;
-        }*/
         centerTx = ClusterGeometry.centerTx(ids, txs, tagsUsed); //calculate centerTx based on given tags (min 2)
 
     }
+    /** Fetches the center angle (tx) value of the currently seen cluster
+        @return centerTx
+     */
+    public double centerTx(){
+        return centerTx;
+    }
 
+    /** Fetches if the Limelight has a target
+     *
+     * @return centerTx is NaN
+     */
+    public boolean hasTarget(){
+        return !Double.isNaN(centerTx);
+    }
 
+    /** Fetches if the current frame is new when looping
+     *
+     * @return newFrame
+     */
+    public boolean isNewFrame(){
+        return newFrame;
+    }
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(!hasResult() ){

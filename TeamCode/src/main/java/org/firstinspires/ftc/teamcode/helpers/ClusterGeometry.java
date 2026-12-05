@@ -4,13 +4,31 @@ public class ClusterGeometry {
     public static final int RED_FAR = 0, RED_AUDIENCE = 1, BLUE_AUDIENCE = 2, BLUE_FAR = 3;
     public static final double[] PER_TAG_OFFSETS_IN = {-6.5, -2.75, 2.75, 6.5};
 
+    /**
+     * Fetches cluster ID for a specific April Tag.
+     * @param tag the ID of the provided tag.
+     * @return Cluster ID
+     */
     public static int clusterOf(int tag){
         return (tag-30)/4;
-    } //returns cluster of a tag id
+    }
+
+    /**
+     * Fetches relative offset of a tag in its cluster.
+     * @param tag the ID of the provided tag.
+     * @return Tag offset (in.)
+     */
     public static double offsetOf(int tag){
         return PER_TAG_OFFSETS_IN[(tag - 30)%4];
     }
 
+    /**
+     * Uses linear regression to estimate the center point of a list of tags.
+     * @param tags List of tag IDs
+     * @param txs List of tag tx values
+     * @param n Number of tags used
+     * @return centerTx
+     */
     public static double centerTx(int[] tags, double[] txs, int n){
         if(n < 2) return Double.NaN;
         double offsetSum = 0,txSum = 0, sxy = 0, sxx = 0;

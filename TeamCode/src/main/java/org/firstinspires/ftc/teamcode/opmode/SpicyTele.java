@@ -19,7 +19,7 @@ import java.util.List;
 @TeleOp(name="Powell at League Meet 2: Hola")
 public class SpicyTele extends OpMode {
     protected Robot robot;
-    private boolean showDebugInfo = true;
+  //  private boolean showDebugInfo = true;
     boolean usePanelsGamepad = false; // Powell's Panels LIVES ON
     private GamepadManager gamepadOneM;
     private GamepadManager gamepadTwoM;
@@ -56,24 +56,45 @@ public class SpicyTele extends OpMode {
         double lateral = -gamepad1.left_stick_x;
         double turn = -gamepad1.right_stick_x;
 
-        boolean shouldDynamicVelocity = gamepad2.right_trigger > 0.7 || gamepad1.right_trigger > 0.7; // Incase 2 disconnects
-        boolean shouldStaticVelocity = gamepad2.left_trigger > 0.7 || gamepad1.left_trigger > 0.7; // Incase 2 disconnects
         boolean shouldIntake = gamepad1.right_bumper || gamepad2.right_bumper;
         boolean shouldReverseTransfer = gamepad1.left_bumper;
         boolean shouldReverseIntake = gamepad1.left_bumper;
         boolean shouldTransfer = gamepad1.right_bumper || gamepad2.right_bumper;
-        boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
+      //  boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
         boolean shouldRetractFlowermabob = gamepad1.squareWasPressed();
         boolean shouldExtendFlowermabob = gamepad1.xWasPressed();
 
+        boolean staticShoot = gamepad1.left_trigger > 0.8 || gamepad2.left_trigger > 0.8;
+        boolean calcShoot = gamepad1.right_trigger > 0.8 || gamepad2.right_trigger > 0.8;
+
+        boolean turretZero = gamepad1.triangleWasPressed();
+        boolean turretLeft = gamepad2.squareWasPressed();
+        boolean turretRight = gamepad2.circleWasPressed();
+        boolean STOPTURRET = gamepad1.shareWasPressed();
+        boolean STARTTURRET = gamepad1.optionsWasPressed();
+
+
+
         robot.follower().manual(forward, lateral, turn);
+
+        if (STOPTURRET)
+            robot.turret().stopTurret();
+        else if (STARTTURRET)
+            robot.turret().startTurret();
+
+        if (turretZero)
+            robot.turret().targetZero();
+        else if (turretLeft)
+            robot.turret().targetLeftHive();
+        else if (turretRight)
+            robot.turret().targetRightHive();
 
         if(shouldExtendFlowermabob) robot.flowermabob().extend();
         else if(shouldRetractFlowermabob) robot.flowermabob().retract();
 
-        if(shouldStaticVelocity) {
+        if(staticShoot) {
             robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
-        } else if (shouldDynamicVelocity){
+        } else if (calcShoot){
             robot.shooter().setVelocity(
                     robot.shooterVelocityFor(Globals.redBasketAudienceGoal)
             );
@@ -97,20 +118,20 @@ public class SpicyTele extends OpMode {
             robot.transfer().stop();
         }
 
-        if(shouldToggleDebug) showDebugInfo = !showDebugInfo;
+  //      if(shouldToggleDebug) showDebugInfo = !showDebugInfo;
 
         // telemetryM / LOOP
 
-        if(gamepad1.touchpadWasPressed()) {
-            telemetry.speak("They call me lord verity");
-        }
+//        if(gamepad1.touchpadWasPressed()) {
+//            telemetry.speak("They call me lord verity");
+//        }
 
-        if(showDebugInfo) {
-            robot.showDebugInfoOn(telemetryM);
-            telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
-            telemetryM.addLine("");
-        }
-        telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
+//        if(showDebugInfo) {
+//            robot.showDebugInfoOn(telemetryM);
+//            telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
+//            telemetryM.addLine("");
+//        }
+  //      telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
         telemetryM.addLine("G1 OR G2 / RIGHT BUMPER : Intake");
         telemetryM.addLine("G2 / CROSS : Outtake");
         telemetryM.addLine("G1 OR G2 / CIRCLE : Transfer");

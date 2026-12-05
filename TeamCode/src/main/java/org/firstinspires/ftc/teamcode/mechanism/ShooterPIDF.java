@@ -2,16 +2,17 @@ package org.firstinspires.ftc.teamcode.mechanism;
 
 import com.arcrobotics.ftclib.controller.PIDFController;
 import com.arcrobotics.ftclib.util.InterpLUT;
+import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
-
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 import java.util.Arrays;
 import java.util.Comparator;
+@Configurable
 
 public class ShooterPIDF extends Mechanism {
     public static final int TESTING_SHOOTER_VELO = 2140;

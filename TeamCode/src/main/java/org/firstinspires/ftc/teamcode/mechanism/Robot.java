@@ -18,7 +18,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 public class Robot extends SelfTelemetryProvider {
     private final Follower follower;
     private final Intake intake;
-    private final Shooter shooter;
+    private final ShooterPIDF shooter;
     private final Transfer transfer;
     private final Flowermabob flowermabob;
     private final Hood hood;
@@ -32,7 +32,7 @@ public class Robot extends SelfTelemetryProvider {
         follower = Constants.create(hm);
         vision = new Vision(this);
         intake = new Intake(this);
-        shooter = new Shooter(this);
+        shooter = new ShooterPIDF(this);
         transfer = new Transfer(this);
         hood = new Hood(this);
         turret = new Turret(this);
@@ -53,7 +53,7 @@ public class Robot extends SelfTelemetryProvider {
     public HardwareMap hardwareMap() {return hm;}
     public Follower follower() {return follower;}
     public Intake intake() {return intake;}
-    public Shooter shooter() {return shooter;}
+    public ShooterPIDF shooter() {return shooter;}
     public Transfer transfer() {return transfer;}
     public Hood hood() {return hood;}
     public Turret turret() {return turret;}

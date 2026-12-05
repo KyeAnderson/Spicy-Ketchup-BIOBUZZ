@@ -38,7 +38,8 @@ public class TestCurrent extends SpicyTele {
 
         currentDraws = new double[] {
                 robot.intake().current(),
-                robot.shooter().current(),
+                0,
+//                robot.shooter().current(),
                 robot.transfer().current(),
                 robot.turret().current(),
                 motors[0].raw().getCurrent(CurrentUnit.AMPS),
@@ -51,7 +52,7 @@ public class TestCurrent extends SpicyTele {
     @Override
     public void loop() {
         currentDraws[0]=robot.intake().current();
-        currentDraws[1]=robot.shooter().current();
+//        currentDraws[1]=robot.shooter().current();
         currentDraws[2]=robot.transfer().current();
         currentDraws[3]=robot.turret().current();
         currentDraws[4]=motors[0].raw().getCurrent(CurrentUnit.AMPS);

@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.Mechanism;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
+import org.firstinspires.ftc.teamcode.mechanism.ShooterPIDF;
 import org.firstinspires.ftc.teamcode.mechanism.Transfer;
 import org.firstinspires.ftc.teamcode.mechanism.Turret;
 import org.firstinspires.ftc.teamcode.mechanism.Vision;
@@ -81,7 +82,8 @@ public class TestRegistry {
                     new GenericTest(Hood.class),
                     new GenericTest(Turret.class),
                     new GenericTest(Flowermabob.class),
-                    new GenericTest(Vision.class)
+                    new GenericTest(Vision.class),
+                    new GenericTest(ShooterPIDF.class)
             };
 
             for (GenericTest mode : modes) {

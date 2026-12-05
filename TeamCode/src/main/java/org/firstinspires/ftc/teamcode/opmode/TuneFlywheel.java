@@ -88,14 +88,14 @@ public class TuneFlywheel extends OpMode {
 
         // TELEMETRY / LOOP
 
-        telemetryM.addData("Edit Size", robot.shooter().toRPM(add));
-        telemetryM.addLine("G1 Dpad LEFT : -"+robot.shooter().toRPM(50)+"RPM from edit size");
-        telemetryM.addLine("G1 Dpad RIGHT : +"+robot.shooter().toRPM(50)+"RPM from edit size");
-        telemetryM.addData("Distance to goal", robot.currentPose().distance(Globals.redBasketAudienceGoal));
-        telemetryM.addData("Setpoint RPM", robot.shooter().toRPM(rpm));
-        telemetryM.addData("Current RPM", robot.shooter().toRPM(robot.shooter().getVelocity()));
-        telemetryM.addLine("G1 Dpad UP : +" + robot.shooter().toRPM(add)+"RPM");
-        telemetryM.addLine("G1 Dpad DOWN : -" + robot.shooter().toRPM(add) +"RPM");
+//        telemetryM.addData("Edit Size", robot.shooter().toRPM(add));
+//        telemetryM.addLine("G1 Dpad LEFT : -"+robot.shooter().toRPM(50)+"RPM from edit size");
+//        telemetryM.addLine("G1 Dpad RIGHT : +"+robot.shooter().toRPM(50)+"RPM from edit size");
+//        telemetryM.addData("Distance to goal", robot.currentPose().distance(Globals.redBasketAudienceGoal));
+//        telemetryM.addData("Setpoint RPM", robot.shooter().toRPM(rpm));
+//        telemetryM.addData("Current RPM", robot.shooter().toRPM(robot.shooter().getVelocity()));
+//        telemetryM.addLine("G1 Dpad UP : +" + robot.shooter().toRPM(add)+"RPM");
+//        telemetryM.addLine("G1 Dpad DOWN : -" + robot.shooter().toRPM(add) +"RPM");
         for(double[] i : doubleList) {
             telemetryM.addLine("{" + i[0] + ", " + i[1]+"},");
         }

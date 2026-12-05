@@ -90,7 +90,7 @@ public class ShooterPIDF extends Mechanism {
         return setpointVelocity; // Geared Down
     }
 
-    public boolean flywheelAtTarget() {
+    public boolean flywheelAtTargetVelocity() {
         return setpointVelocity != 0 && Math.abs(flywheel.getVelocity() - setpointVelocity) < 50.67;
     }
 

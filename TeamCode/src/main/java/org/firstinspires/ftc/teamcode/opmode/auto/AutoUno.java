@@ -25,7 +25,7 @@ public class AutoUno extends OpMode {
         MOVE_TO_SPIKE_MARK,
         PICKUP_FROM_SPIKE_MARK,
         MOVE_TO_END,
-        EXIT_OPMODE
+        EXIT_OPMODE 
     }
     AutoState state;
 

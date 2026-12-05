@@ -17,6 +17,7 @@ public class Shooter extends Mechanism {
     public static final int TESTING_SHOOTER_VELO = 875;
     DcMotorEx flywheel;
     double setpointVelocity;
+    private boolean coast = false;
 
     // TODO: retune with new shooter
     double[][] distanceVelocityTable = {
@@ -105,8 +106,27 @@ public class Shooter extends Mechanism {
 
     @Override
     public void loop() {
-        if(setpointVelocity == 0) flywheel.setPower(0);
-        else flywheel.setVelocity(setpointVelocity);
+        //if setpointvelocity ==0
+            //if not coasting
+                //run w/o., coast
+            //setpower
+        //else
+            //if coasting
+                //runw/, uncoast
+            //setvelocity
+        if(setpointVelocity == 0){
+            if(!coast){
+                flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                coast = true;
+            }
+            flywheel.setPower(0);
+        } else {
+            if(coast){
+                flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                coast = false;
+            }
+            flywheel.setVelocity(setpointVelocity);
+        }
     }
 
     public double getVelocity() {

@@ -8,7 +8,6 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.helpers.Globals;
@@ -17,7 +16,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import java.util.concurrent.TimeUnit;
 
 @Autonomous(name = "Left side tip park")
-public class Match2Auto extends OpMode {
+public class LeftSideTipPark extends OpMode {
     enum AutoState {
         BEGIN,
         MOVE_TO_SCORE,

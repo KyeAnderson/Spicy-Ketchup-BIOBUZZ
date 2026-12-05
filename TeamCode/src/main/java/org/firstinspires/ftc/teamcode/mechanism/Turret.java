@@ -124,13 +124,13 @@ public class Turret extends Mechanism {
      * Attempts to minimize tx using setTargetAngle
      */
     private void aimAtTags(){
-        if(!robot.shooter().aimReady()  && !forceAim) return;
-        Vision vision = robot.vision();
-        if(!vision.hasTarget()) return;
-        if(!vision.isNewFrame()) return;
-        double tx = vision.centerTx();
-        if(Math.abs(tx) < 0.75) return;
-        setTargetAngle(getContinuousDegrees() + .9 * tx);
+//        if(!robot.shooter().aimReady()  && !forceAim) return;
+//        Vision vision = robot.vision();
+//        if(!vision.hasTarget()) return;
+//        if(!vision.isNewFrame()) return;
+//        double tx = vision.centerTx();
+//        if(Math.abs(tx) < 0.75) return;
+//        setTargetAngle(getContinuousDegrees() + .9 * tx);
 
     }
     public void setTargetAngle(double ang) {
@@ -217,7 +217,7 @@ public class Turret extends Mechanism {
     //vision-based turret
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
-        robot.vision().loop();   // TEST OpModes don't run Vision's loop
+//        robot.vision().loop();   // TEST OpModes don't run Vision's loop
         if (g1.triangleWasPressed()) {       // hold triangle to track
             forceAim = true;
             targetTags();
@@ -226,10 +226,10 @@ public class Turret extends Mechanism {
             targetZero();
         }
 
-        Vision vision = robot.vision();
+//        Vision vision = robot.vision();
         telemetryM.addData("Tracking", hive);
-        telemetryM.addData("Has target", vision.hasTarget());
-        telemetryM.addData("Center tx", vision.centerTx());
+//        telemetryM.addData("Has target", vision.hasTarget());
+//        telemetryM.addData("Center tx", vision.centerTx());
         telemetryM.addData("Target angle", target);
         telemetryM.addData("Turret angle", getContinuousDegrees());
         telemetryM.addLine("G1 / TRIANGLE (hold) : Track tags)");

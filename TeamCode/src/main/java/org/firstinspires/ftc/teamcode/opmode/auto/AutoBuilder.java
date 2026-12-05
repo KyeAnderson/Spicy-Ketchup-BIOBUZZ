@@ -9,6 +9,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
@@ -19,6 +20,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.ArrayList;
 
+@Disabled
 @Autonomous(name = "Auto Builder")
 public class AutoBuilder extends OpMode {
     enum AutoState {

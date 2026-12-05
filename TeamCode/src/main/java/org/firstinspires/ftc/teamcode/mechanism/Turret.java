@@ -30,9 +30,9 @@ public class Turret extends Mechanism {
     private double VOLT_MAX_MEASURED = 1;
     private double lastDeg;
     private double target;
+    private boolean forceAim = false;
     enum HiveTarget {
-        LEFT,
-        RIGHT,
+        TAGS,
         ZERO  // Zero means just stay forward / Position 0;
     }
 
@@ -84,16 +84,7 @@ public class Turret extends Mechanism {
     public void loop() {
         updateEncoder();
 
-//        switch (hive){
-//            case ZERO:
-//                target = 0;
-//                break;
-//            case LEFT:
-//                target = calcPosForLeftHive();
-//                break;
-//            case RIGHT:
-//                target = calcPosForRightHive();
-//        }
+        if(hive == HiveTarget.TAGS) aimAtTags();
 
         if (turretActive && inTrackingRange()) {
 //            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -113,20 +104,41 @@ public class Turret extends Mechanism {
     public void startTurret() {
         turretActive = true;
     }
-    public void targetLeftHive(){
-        hive = HiveTarget.LEFT;
+
+    /**
+     * Sets sought target to tracking tags
+     */
+    public void targetTags(){
+        hive = HiveTarget.TAGS;
     }
-    public void targetRightHive(){
-        hive = HiveTarget.RIGHT;
-    }
+
+    /**
+     * Sets sought target to 0 degrees (tracking off)
+     */
     public void targetZero(){
+        if(hive != HiveTarget.ZERO) setTargetAngle(0);
         hive = HiveTarget.ZERO;
+    }
+
+    /**
+     * Attempts to minimize tx using setTargetAngle
+     */
+    private void aimAtTags(){
+        if(!robot.shooter().aimReady()  && !forceAim) return;
+        Vision vision = robot.vision();
+        if(!vision.hasTarget()) return;
+        if(!vision.isNewFrame()) return;
+        double tx = vision.centerTx();
+        if(Math.abs(tx) < 0.75) return;
+        setTargetAngle(getContinuousDegrees() + .9 * tx);
+
     }
     public void setTargetAngle(double ang) {
         setTarget(
                 Math.max(-90, Math.min(90, ang))
         );
     }
+    public void setForceAim(boolean b) { forceAim = b; }
     private void setTarget(double target){
         this.target = target;
     }
@@ -175,7 +187,7 @@ public class Turret extends Mechanism {
     int testAngleIdx = 0;
     double[] testAngles = {-90, -45, -35, -15, 0, 15, 35, 45, 90};
 
-    @Override
+    /*@Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.crossWasPressed()) {
             if(testAngleIdx >= testAngles.length) testAngleIdx = 0;
@@ -200,5 +212,26 @@ public class Turret extends Mechanism {
         telemetryM.addLine("--> To tune, turn turret slowly to get full range (~0 -> 3.3v)");
         telemetryM.addData("PWM Volt Max", VOLT_MAX_MEASURED);
         telemetryM.addData("PWM Volt Min", VOLT_MIN_MEASURED);
+    }*/
+
+    //vision-based turret
+    @Override
+    public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
+        robot.vision().loop();   // TEST OpModes don't run Vision's loop
+        if (g1.triangleWasPressed()) {       // hold triangle to track
+            forceAim = true;
+            targetTags();
+        } else if (g1.squareWasPressed()){
+            forceAim = false;
+            targetZero();
+        }
+
+        Vision vision = robot.vision();
+        telemetryM.addData("Tracking", hive);
+        telemetryM.addData("Has target", vision.hasTarget());
+        telemetryM.addData("Center tx", vision.centerTx());
+        telemetryM.addData("Target angle", target);
+        telemetryM.addData("Turret angle", getContinuousDegrees());
+        telemetryM.addLine("G1 / TRIANGLE (hold) : Track tags)");
     }
 }

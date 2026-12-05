@@ -111,7 +111,9 @@ public class Shooter extends Mechanism {
     public double getVelocity() {
         return flywheel.getVelocity();
     }
-
+    public boolean aimReady(){
+        return setpointVelocity > 0 && getVelocity() >= setpointVelocity * 0.9;
+    }
     double testVelocity = 1000;
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {

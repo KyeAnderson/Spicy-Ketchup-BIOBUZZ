@@ -10,15 +10,13 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
-import org.firstinspires.ftc.teamcode.mechanism.ShooterPIDF;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.concurrent.TimeUnit;
 
-@Autonomous(name = "AUTO 1...")
+@Autonomous(name = "Einstein's two tip auto")
 public class AutoUno extends OpMode {
     enum AutoState {
         BEGIN,
@@ -56,8 +54,8 @@ public class AutoUno extends OpMode {
     }
     Path spikeMarkToScore() {
         return Paths
-                .line(robot.currentPose(), scorePose)
-                .linear(robot.currentPose(), scorePose);
+                .curve(robot.currentPose(), new Pose(29, 116), scorePostPickup)
+                .linear(robot.currentPose(), scorePostPickup);
     }
     Path startToScore() {
         return Paths
@@ -91,10 +89,10 @@ public class AutoUno extends OpMode {
 
         scorePose = p.of(56,8, 90);
 
-        spikeMark = p.of(9, 25, 270);
-        spikeMarkPickup = p.of(9, 12, 270);
+        spikeMark = p.of(10, 25, 270);
+        spikeMarkPickup = p.of(10, 10, 270);
 
-        scorePostPickup = p.of(58, 125, 180);
+        scorePostPickup = p.of(58, 130, 180);
         loadingZone = p.of(12, 92, 270);
 
         robot.follower().setPose(start);
@@ -102,9 +100,7 @@ public class AutoUno extends OpMode {
 
         telemetryM.update(telemetry);
     }
-    boolean doneOn = false;
-    Timer shoeTimer = new Timer();
-    int Test=0;
+    Timer shootCycleTimer = new Timer();
     public void fsmRoutine() {
         switch(state) {
             case BEGIN:
@@ -117,35 +113,30 @@ public class AutoUno extends OpMode {
                         Shooter.TESTING_SHOOTER_VELO
                 );
                 if(!robot.follower().isBusy()) {
-                    shoeTimer.reset();
-                    doneOn = false;
+                    shootCycleTimer.reset();
                     setState(AutoState.BEGIN_SCORING);
                 }
                 break;
             case BEGIN_SCORING:
-                if(robot.shooter().flywheelAtTargetVelocity()) {
-                    if(!flywheelReadyToShoot) {
-                        flywheelReadyToShoot = true;
-                        scoreTimer.reset();
-                    }
-                    if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
-                        long cycleTime = (long) shoeTimer.get(TimeUnit.MILLISECONDS) % 550;
-                        robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
-                        if(robot.shooter().current() > 4) {
-                            Test++;
-                        }
-                        if (cycleTime <= 500) {
-                            robot.intake().intake();
-                            robot.transfer().transfer();
-                        } else {
-                            robot.intake().outtake();
-                            robot.transfer().outtake();
-                        }
+                if(!flywheelReadyToShoot) {
+                    flywheelReadyToShoot = true;
+                    scoreTimer.reset();
+                }
+                if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
+                    long cycleTime = (long) shootCycleTimer.get(TimeUnit.MILLISECONDS) % 550;
+                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
+                    if (cycleTime <= 500){
+                        robot.intake().intake();
+                        robot.transfer().transfer();
                     } else {
-                        if(robot.shooter().flywheelAtTargetVelocity()) robot.intake().intake();
-                        if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
+                        robot.intake().outtake();
+                        robot.transfer().outtake();
                     }
+                } else if(robot.shooter().flywheelAtTargetVelocity()) {
+                    robot.intake().intake();
+                    robot.transfer().transfer();
                 } else {
+                    robot.intake().stop();
                     robot.transfer().stop();
                 }
                 if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= robot.hood().getCompression().getTimeToScore() * 4) {
@@ -194,8 +185,6 @@ public class AutoUno extends OpMode {
     }
 
     void debugRoutine() {
-        telemetryM.addData("Flywheel current", robot.shooter().current());
-        telemetryM.addData("Test", Test);
         telemetryM.addData("State", state.name());
         telemetryM.addData("Time in current state", stateTimer.get(TimeUnit.MILLISECONDS));
         telemetryM.addData("Score Timer", scoreTimer.get(TimeUnit.MILLISECONDS));

@@ -7,7 +7,7 @@
             <goBILDA5202SeriesMotor name="tf" port="1" /> <!--Transfer Motor-->
             <goBILDA5202SeriesMotor name="spin" port="2" /> <!--Intake-->
             <goBILDA5202SeriesMotor name="tm" port="3" /> <!--Turret-->
-            <Servo name="ang" port="0" /> <!--Compression Servo (unused)-->
+            <Servo name="fs2" port="0" /> <!--Flower Right-->
             <ContinuousRotationServo name="ts" port="1" /> <!--Transfer Servo-->
         </LynxModule>
         <LynxModule name="Control Hub" port="173">
@@ -19,7 +19,6 @@
             <goBILDAPinpoint name="pin" port="1" bus="1" />
             <Servo name="fs1" port="0" /> <!--Flower Left-->
             <AnalogInput name="te" port="0" /> <!--Absolute Turret Encoder-->
-            <Servo name="fs2" port="1" /> <!--Flower Right-->
         </LynxModule>
     </LynxUsbDevice>
 </Robot>

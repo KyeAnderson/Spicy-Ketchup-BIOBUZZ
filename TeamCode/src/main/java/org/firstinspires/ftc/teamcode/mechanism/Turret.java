@@ -52,7 +52,7 @@ public class Turret extends Mechanism {
         turretPID.setPID(p, i, d);
 
         turretMotor.setDirection(DcMotor.Direction.REVERSE);
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         Mechanism.resetMotor(false, turretMotor);
 
         displayTelemetry("TUR Target", () -> target);
@@ -96,14 +96,14 @@ public class Turret extends Mechanism {
 //        }
 
         if (turretActive && inTrackingRange()) {
-            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
             double turretPos = getContinuousDegrees(); //TODO: TEST
 //            double ff = Math.cos(Math.toRadians(target)) * f;
             turretPower = turretPID.calculate(turretPos, target);
             turretPower = Math.max(-1, Math.min(1.0, turretPower));
             setPower(turretPower);
         } else {
-            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+//            turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
             setPower(0);
         }
     }

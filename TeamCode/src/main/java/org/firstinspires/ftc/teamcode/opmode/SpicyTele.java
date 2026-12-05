@@ -59,10 +59,10 @@ public class SpicyTele extends OpMode {
         boolean shouldIntake = gamepad1.right_bumper || gamepad2.right_bumper;
         boolean shouldReverseTransfer = gamepad1.left_bumper;
         boolean shouldReverseIntake = gamepad1.left_bumper;
-        boolean shouldTransfer = gamepad1.right_bumper || gamepad2.right_bumper;
+        boolean shouldTransfer = gamepad1.circle || gamepad2.circle;
       //  boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
         boolean shouldRetractFlowermabob = gamepad1.squareWasPressed();
-        boolean shouldExtendFlowermabob = gamepad1.xWasPressed();
+        boolean shouldExtendFlowermabob = gamepad1.crossWasPressed();
 
         boolean staticShoot = gamepad1.left_trigger > 0.8 || gamepad2.left_trigger > 0.8;
         boolean calcShoot = gamepad1.right_trigger > 0.8 || gamepad2.right_trigger > 0.8;

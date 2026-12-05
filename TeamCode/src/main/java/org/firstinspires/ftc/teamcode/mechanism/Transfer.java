@@ -16,8 +16,8 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 public class Transfer extends Mechanism {
     public enum TransferVelocity {
         OFF(0, 0),
-        FRONT_ON(1500, 0),
-        OUTTAKE(-1500, -1),
+        FRONT_ON(5000, 0),
+        OUTTAKE(-5000, -1),
 //        ON(1500, 1);
         ON(750, 1);
         final int motorVelocity;

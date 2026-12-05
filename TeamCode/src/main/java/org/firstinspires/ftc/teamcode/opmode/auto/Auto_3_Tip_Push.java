@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.concurrent.TimeUnit;
 
-@Autonomous(name = "AUTO 1...")
+@Autonomous(name = "AUTO 1 3 tip push...")
 public class Auto_3_Tip_Push extends OpMode {
     enum AutoState {
         BEGIN,

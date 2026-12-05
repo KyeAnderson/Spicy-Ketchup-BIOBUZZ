@@ -42,6 +42,12 @@ public class SpicyTele extends OpMode {
     }
 
     @Override
+    public void init_loop(){
+        if(gamepad1.circleWasPressed()) Globals.redAlliance = !Globals.redAlliance;
+        telemetry.addLine("G1 / CIRCLE : Change Alliance Color");
+        telemetry.addData("Alliance color:", Globals.redAlliance? "RED" : "BLUE");
+    }
+    @Override
     public void loop() {
         for(LynxModule m : allHubs) {
             m.clearBulkCache();
@@ -67,9 +73,6 @@ public class SpicyTele extends OpMode {
         boolean staticShoot = gamepad1.left_trigger > 0.8 || gamepad2.left_trigger > 0.8;
         boolean calcShoot = gamepad1.right_trigger > 0.8 || gamepad2.right_trigger > 0.8;
 
-        boolean turretZero = gamepad1.triangleWasPressed();
-        boolean turretLeft = gamepad2.squareWasPressed();
-        boolean turretRight = gamepad2.circleWasPressed();
         boolean STOPTURRET = gamepad1.shareWasPressed();
         boolean STARTTURRET = gamepad1.optionsWasPressed();
 
@@ -82,13 +85,6 @@ public class SpicyTele extends OpMode {
         else if (STARTTURRET)
             robot.turret().startTurret();
 
-        if (turretZero)
-            robot.turret().targetZero();
-        else if (turretLeft)
-            robot.turret().targetLeftHive();
-        else if (turretRight)
-            robot.turret().targetRightHive();
-
         if(shouldExtendFlowermabob) robot.flowermabob().extend();
         else if(shouldRetractFlowermabob) robot.flowermabob().retract();
 
@@ -100,6 +96,14 @@ public class SpicyTele extends OpMode {
             );
         }else {
             robot.shooter().stop();
+        }
+
+        boolean shouldAim = gamepad2.triangle;
+        if(shouldAim || staticShoot || calcShoot){
+            robot.turret().setForceAim(shouldAim);
+            robot.turret().targetTags();
+        } else {
+            robot.turret().targetZero();
         }
 
         if(shouldIntake) {
@@ -138,7 +142,6 @@ public class SpicyTele extends OpMode {
         telemetryM.addLine("G2 / SQUARE : Reverse Transfer");
         telemetryM.addLine("G1 OR G2 / RIGHT TRIGGER : Dynamic Shooter Velocity");
         telemetryM.addLine("G1 OR G2 / LEFT TRIGGER : Static Shooter Velocity");
-
         robot.drawRobotOnPanels();
         robot.loop();
         telemetryM.update(telemetry);

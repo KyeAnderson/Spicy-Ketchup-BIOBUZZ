@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import java.util.concurrent.TimeUnit;
 
 @Autonomous(name = "Einstein's two tip auto")
-public class AutoUno extends OpMode {
+public class EinsteinTwoTip extends OpMode {
     enum AutoState {
         BEGIN,
         MOVE_TO_SCORE,
@@ -25,7 +25,7 @@ public class AutoUno extends OpMode {
         MOVE_TO_SPIKE_MARK,
         PICKUP_FROM_SPIKE_MARK,
         MOVE_TO_END,
-        EXIT_OPMODE 
+        EXIT_OPMODE
     }
     AutoState state;
 

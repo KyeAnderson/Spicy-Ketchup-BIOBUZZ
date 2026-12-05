@@ -14,7 +14,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public class Shooter extends Mechanism {
-    public static final int TESTING_SHOOTER_VELO = 875;
+    public static final int TESTING_SHOOTER_VELO = 845;
     DcMotorEx flywheel;
     double setpointVelocity;
     private boolean coast = false;

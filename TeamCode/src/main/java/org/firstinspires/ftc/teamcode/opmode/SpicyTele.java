@@ -70,9 +70,9 @@ public class SpicyTele extends OpMode {
         boolean shouldRetractFlowermabob = gamepad1.squareWasPressed();
         boolean shouldExtendFlowermabob = gamepad1.crossWasPressed();
 
-        boolean staticShoot = gamepad1.left_trigger > 0.8 || gamepad2.left_trigger > 0.8;
-        boolean calcShoot = gamepad1.right_trigger > 0.8 || gamepad2.right_trigger > 0.8;
-
+        boolean staticShoot = gamepad1.right_trigger > 0.8 || gamepad2.right_trigger > 0.8;
+//        boolean calcShoot = gamepad1.right_trigger > 0.8 || gamepad2.right_trigger > 0.8;
+        boolean reverseShoot = gamepad1.left_trigger > 0.8 || gamepad2.left_trigger > 0.8;
         boolean STOPTURRET = gamepad1.shareWasPressed();
         boolean STARTTURRET = gamepad1.optionsWasPressed();
 
@@ -89,13 +89,9 @@ public class SpicyTele extends OpMode {
 
         if(staticShoot) {
             robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
-        } else if(gamepad1.triangle) {
+        } else if(reverseShoot) {
             robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
-        } else if (calcShoot){
-            robot.shooter().setVelocity(
-                    robot.shooterVelocityFor(Globals.redBasketAudienceGoal)
-            );
-        }else {
+        } else {
             robot.shooter().stop();
         }
 

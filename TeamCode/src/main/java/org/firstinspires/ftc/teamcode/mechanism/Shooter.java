@@ -105,7 +105,8 @@ public class Shooter extends Mechanism {
 
     @Override
     public void loop() {
-        flywheel.setVelocity(setpointVelocity);
+        if(setpointVelocity == 0) flywheel.setPower(0);
+        else flywheel.setVelocity(setpointVelocity);
     }
 
     public double getVelocity() {

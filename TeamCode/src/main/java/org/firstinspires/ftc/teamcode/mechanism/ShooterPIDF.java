@@ -19,8 +19,8 @@ public class ShooterPIDF extends Mechanism {
     DcMotorEx flywheel;
     double setpointVelocity;
     public static double SHOOTER_TPR = 28 * (3.0/2.0);
-    public static double SHOOTER_P = 0.005;
-    public static double SHOOTER_F = 1.0 / 2700.0;
+    public static double SHOOTER_P = 0.002;
+    public static double SHOOTER_F = 1.0 / 2400.0;
     private PIDFController shooterWheelsPID_1;
 
 
@@ -100,6 +100,7 @@ public class ShooterPIDF extends Mechanism {
 
     @Override
     public void loop() {
+        shooterWheelsPID_1 = new PIDFController(SHOOTER_P, 0, 0, SHOOTER_F);
         double wheel1RPM = (60 * (flywheel.getVelocity() / SHOOTER_TPR));
         double output1 = shooterWheelsPID_1.calculate(wheel1RPM, setpointVelocity);
         flywheel.setPower(output1);
@@ -109,7 +110,7 @@ public class ShooterPIDF extends Mechanism {
         return (int) ((60 * (flywheel.getVelocity() / SHOOTER_TPR)));
     }
 
-    double testVelocity = 1000;
+    public static double testVelocity = 1000;
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.dpadUpWasPressed()) {

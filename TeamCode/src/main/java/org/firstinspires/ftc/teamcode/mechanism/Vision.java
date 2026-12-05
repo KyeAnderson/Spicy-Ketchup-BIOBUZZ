@@ -46,12 +46,12 @@ public class Vision extends Mechanism {
     }
     @Override
     public void loop() {
-        //establish center asnothing, establish no tags used
+        //establish center as nothing, establish no tags used
         centerTx = Double.NaN;
         tagsUsed = 0;
         newFrame = false;
-        result = limelight.getLatestResult();
         if(limelight==null) return;
+        result = limelight.getLatestResult();
         if(!hasResult()) return;
 
 

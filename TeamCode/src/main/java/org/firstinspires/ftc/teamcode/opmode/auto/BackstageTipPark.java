@@ -9,8 +9,7 @@ public class BackstageTipPark extends AudienceTipPark {
     public void init() {
         super.init();
         start = p.of(59,133,270); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
-        scorePose = p.of(59, 133, 270);
-        scoreToParkControl = p.of(62, 119, 0);
+        moveToLoadingZoneControl = p.of(62, 119, 0);
         loadingZone = p.of(11, 119, 270);
 
         delayMs = 18000; // Wait 18s before spinning flywheel

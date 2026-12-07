@@ -10,7 +10,6 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
-import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 
@@ -18,6 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 @Autonomous(name = "AUDIENCE 1 Tip + park")
 public class AudienceTipPark extends OpMode {
+    TelemetryManager telemetryM;
     enum AutoState {
         BEGIN,
         MOVE_TO_SCORE,
@@ -29,27 +29,20 @@ public class AudienceTipPark extends OpMode {
 
     PoseFactory p;
     Robot robot;
-    Pose start;
-    Pose scorePose;
-    Pose scoreToParkControl;
-    Pose loadingZone;
-    Path startToScore() {
+    Pose start, moveToLoadingZoneControl, loadingZone;
+    Path moveToLoadingZone() {
         return Paths
-                .line(robot.currentPose(), scorePose)
-                .linear(robot.currentPose(), scorePose);
-    }
-    Path finalScoreToLoadingZone() {
-        return Paths
-                .curve(robot.currentPose(), scoreToParkControl, loadingZone)
+                .curve(robot.currentPose(), moveToLoadingZoneControl, loadingZone)
                 .linear(robot.currentPose(), loadingZone);
     }
-    boolean pickedUpSpikeMark = false;
     boolean flywheelReadyToShoot = false;
     boolean DEBUG_MODE = true;
+    int delayMs = 0;
+    int spinUpDelayMs = 0;
     Timer scoreTimer = new Timer();
     Timer stateTimer = new Timer();
-
-    TelemetryManager telemetryM;
+    Timer cycleTimer = new Timer();
+    Timer waitTimer = new Timer();
 
     @Override
     public void init() {
@@ -59,11 +52,9 @@ public class AudienceTipPark extends OpMode {
         robot = new Robot(hardwareMap);
 
         flywheelReadyToShoot = false;
-        pickedUpSpikeMark = false;
 
         start = p.of(56,8,90); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
-        scorePose = p.of(56,8, 90);
-        scoreToParkControl = p.of(12,62,270);
+        moveToLoadingZoneControl = p.of(12,62,270);
         loadingZone = p.of(12, 92, 90);
 
         // Compatibility layer so AudienceTipPark can easily extend this same logic
@@ -75,35 +66,19 @@ public class AudienceTipPark extends OpMode {
 
         telemetryM.update(telemetry);
     }
-    boolean doneOn = false;
-    Timer shoeTimer = new Timer();
-    Timer waitTimer = new Timer();
-    int Test=0;
-    int delayMs = 0;
-    int spinUpDelayMs = 0;
-
-    @Override
-    public void start() {
-        waitTimer.reset();
-    }
-
     public void fsmRoutine() {
         switch(state) {
             case BEGIN:
-                robot.follower().follow(startToScore());
+                waitTimer.reset();
                 setState(AutoState.MOVE_TO_SCORE);
                 break;
             case MOVE_TO_SCORE:
                 robot.hood().setupPollen();
-                if(waitTimer.get(TimeUnit.MILLISECONDS) >=delayMs) {
-                    robot.shooter().setVelocity(robot.shooterVelocityFor(Globals.redBasketAudienceGoal));
+                if(waitTimer.get(TimeUnit.MILLISECONDS) >= delayMs) {
+                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
                 }
-                robot.shooter().setVelocity(
-                        Shooter.TESTING_SHOOTER_VELO
-                );
-                if(!robot.follower().isBusy() && waitTimer.get(TimeUnit.MILLISECONDS) >=(delayMs + spinUpDelayMs)) {
-                    shoeTimer.reset();
-                    doneOn = false;
+                if(!robot.follower().isBusy() && waitTimer.get(TimeUnit.MILLISECONDS) >= (delayMs + spinUpDelayMs)) {
+                    cycleTimer.reset();
                     setState(AutoState.BEGIN_SCORING);
                 }
                 break;
@@ -114,11 +89,9 @@ public class AudienceTipPark extends OpMode {
                         scoreTimer.reset();
                     }
                     if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
-                        long cycleTime = (long) shoeTimer.get(TimeUnit.MILLISECONDS) % 550;
+                        long cycleTime = (long) cycleTimer.get(TimeUnit.MILLISECONDS) % 550;
                         robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
-                        if(robot.shooter().current() > 4) {
-                            Test++;
-                        }
+
                         if (cycleTime <= 500) {
                             robot.intake().intake();
                             robot.transfer().transfer();
@@ -126,9 +99,9 @@ public class AudienceTipPark extends OpMode {
                             robot.intake().outtake();
                             robot.transfer().outtake();
                         }
-                    } else {
-                        if(robot.shooter().flywheelAtTargetVelocity()) robot.intake().intake();
-                        if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
+                    } else if(robot.shooter().flywheelAtTargetVelocity())  {
+                            robot.intake().intake();
+                            robot.transfer().transfer();
                     }
                 } else {
                     robot.transfer().stop();
@@ -138,7 +111,7 @@ public class AudienceTipPark extends OpMode {
                     robot.transfer().stop();
                     robot.shooter().stop();
                     flywheelReadyToShoot = false;
-                    robot.follower().follow(finalScoreToLoadingZone());
+                    robot.follower().follow(moveToLoadingZone());
                     setState(AutoState.MOVE_TO_END);
                 }
                 break;
@@ -160,7 +133,6 @@ public class AudienceTipPark extends OpMode {
 
     void debugRoutine() {
         telemetryM.addData("Flywheel current", robot.shooter().current());
-        telemetryM.addData("Test", Test);
         telemetryM.addData("State", state.name());
         telemetryM.addData("Time in current state", stateTimer.get(TimeUnit.MILLISECONDS));
         telemetryM.addData("Score Timer", scoreTimer.get(TimeUnit.MILLISECONDS));

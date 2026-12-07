@@ -19,8 +19,9 @@ public class TuneFlywheel extends OpMode {
     TelemetryManager telemetryM;
     ArraySet<double[]> doubleList;
 
+    int addNToEditSize = 50;
     float rpm = 1000;
-    float add = 100;
+    float editSize = 100;
 
     @Override
     public void init() {
@@ -38,49 +39,44 @@ public class TuneFlywheel extends OpMode {
     public void loop() {
         /// DRIVE
 
-        Globals.lastPose = robot.follower().pose();
-
         double forward = -gamepad1.left_stick_y;
         double lateral = -gamepad1.left_stick_x;
         double turn = -gamepad1.right_stick_x;
+        boolean runIntake = gamepad1.right_bumper || gamepad2.right_bumper;
+        boolean outtake = gamepad1.left_bumper;
+        boolean runTransfer = gamepad1.right_trigger > 0.7;
+        boolean reverseTransfer = gamepad1.left_bumper;
 
+        Globals.lastPose = robot.follower().pose();
         robot.follower().manual(forward,lateral,turn);
 
-        /// CONTROLS
+        if(runIntake) {
+            robot.intake().intake();
+        } else if(outtake) {
+            robot.intake().outtake();
+        } else {
+            robot.intake().stop();
+        }
 
-        boolean triggerPressed = gamepad1.right_trigger > 0.7;
-        boolean shoulderPressed = gamepad1.right_bumper;
-        boolean shouldIntake = shoulderPressed && !triggerPressed;
-
-        if(triggerPressed) {
-            if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
-            else robot.transfer().stop();
+        if(runTransfer) {
+            robot.transfer().transfer();
+        } else if(reverseTransfer) {
+            robot.transfer().outtake();
         } else {
             robot.transfer().stop();
         }
 
-        if(shouldIntake) {
-            robot.intake().intake();
-            robot.transfer().runFrontOnly();
-        } else if(gamepad1.left_bumper) {
-            robot.transfer().outtake();
-        } else {
-            robot.intake().stop();
-            if(!triggerPressed) robot.transfer().stop();
-        }
-
-
         if(gamepad1.dpadRightWasPressed()) {
-            add += 50;
+            editSize += 50;
         }
         if(gamepad1.dpadLeftWasPressed()) {
-            add -= 50;
+            editSize -= 50;
         }
         if(gamepad1.dpadUpWasPressed()) {
-            rpm += add;
+            rpm += editSize;
         }
         if(gamepad1.dpadDownWasPressed()) {
-            rpm -= add;
+            rpm -= editSize;
         }
 
         if(gamepad1.crossWasPressed()) {
@@ -90,20 +86,20 @@ public class TuneFlywheel extends OpMode {
 
         // TELEMETRY / LOOP
 
-//        telemetryM.addData("Edit Size", robot.shooter().toRPM(add));
-//        telemetryM.addLine("G1 Dpad LEFT : -"+robot.shooter().toRPM(50)+"RPM from edit size");
-//        telemetryM.addLine("G1 Dpad RIGHT : +"+robot.shooter().toRPM(50)+"RPM from edit size");
-//        telemetryM.addData("Distance to goal", robot.currentPose().distance(Globals.redBasketAudienceGoal));
-//        telemetryM.addData("Setpoint RPM", robot.shooter().toRPM(rpm));
-//        telemetryM.addData("Current RPM", robot.shooter().toRPM(robot.shooter().getVelocity()));
-//        telemetryM.addLine("G1 Dpad UP : +" + robot.shooter().toRPM(add)+"RPM");
-//        telemetryM.addLine("G1 Dpad DOWN : -" + robot.shooter().toRPM(add) +"RPM");
+        telemetryM.addData("Edit Size", robot.shooter().toRPM(editSize));
+        telemetryM.addData("Distance to goal", robot.currentPose().distance(Globals.redBasketAudienceGoal));
+        telemetryM.addData("Setpoint RPM", robot.shooter().toRPM(rpm));
+        telemetryM.addData("Current RPM", robot.shooter().toRPM(robot.shooter().getVelocity()));
+        telemetryM.addLine("G1 Dpad LEFT : -"+robot.shooter().toRPM(addNToEditSize)+"RPM from edit size");
+        telemetryM.addLine("G1 Dpad RIGHT : +"+robot.shooter().toRPM(addNToEditSize)+"RPM from edit size");
+        telemetryM.addLine("G1 Dpad UP : +" + robot.shooter().toRPM(editSize)+"RPM");
+        telemetryM.addLine("G1 Dpad DOWN : -" + robot.shooter().toRPM(editSize) +"RPM");
         for(double[] i : doubleList) {
             telemetryM.addLine("{" + i[0] + ", " + i[1]+"},");
         }
 
-        robot.loop();
         robot.showDebugInfoOn(telemetryM);
+        robot.loop();
         telemetryM.update(telemetry);
     }
 }

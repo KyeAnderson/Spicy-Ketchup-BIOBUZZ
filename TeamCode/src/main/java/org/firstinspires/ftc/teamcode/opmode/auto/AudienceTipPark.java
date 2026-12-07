@@ -19,8 +19,7 @@ import java.util.concurrent.TimeUnit;
 public class AudienceTipPark extends OpMode {
     TelemetryManager telemetryM;
     enum AutoState {
-        BEGIN,
-        MOVE_TO_SCORE,
+        WAIT_TO_SCORE,
         BEGIN_SCORING,
         MOVE_TO_END,
         EXIT_OPMODE
@@ -38,7 +37,6 @@ public class AudienceTipPark extends OpMode {
     boolean flywheelReadyToShoot = false;
     boolean DEBUG_MODE = true;
     int delayMs = 0;
-    int spinUpDelayMs = 0;
     Timer scoreTimer = new Timer();
     Timer stateTimer = new Timer();
     Timer cycleTimer = new Timer();
@@ -47,7 +45,7 @@ public class AudienceTipPark extends OpMode {
     @Override
     public void init() {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
-        state = AutoState.BEGIN;
+        state = AutoState.WAIT_TO_SCORE;
         p = PoseFactory.degrees();
         robot = new Robot(hardwareMap);
 
@@ -59,27 +57,29 @@ public class AudienceTipPark extends OpMode {
 
         // Compatibility layer so AudienceTipPark can easily extend this same logic
         delayMs = 0;
-        spinUpDelayMs = 0;
 
         robot.follower().setPose(start);
         robot.follower().update();
 
         telemetryM.update(telemetry);
     }
+
+    @Override
+    public void start() {
+        stateTimer.reset();
+        waitTimer.reset();
+        robot.hood().setupPollen();
+    }
+
     public void fsmRoutine() {
         switch(state) {
-            case BEGIN:
-                waitTimer.reset();
-                setState(AutoState.MOVE_TO_SCORE);
-                break;
-            case MOVE_TO_SCORE:
-                robot.hood().setupPollen();
+            case WAIT_TO_SCORE:
                 if(waitTimer.get(TimeUnit.MILLISECONDS) >= delayMs) {
                     robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
-                }
-                if(!robot.follower().isBusy() && waitTimer.get(TimeUnit.MILLISECONDS) >= (delayMs + spinUpDelayMs)) {
-                    cycleTimer.reset();
-                    setState(AutoState.BEGIN_SCORING);
+                    if(!robot.follower().isBusy()) {
+                        cycleTimer.reset();
+                        setState(AutoState.BEGIN_SCORING);
+                    }
                 }
                 break;
             case BEGIN_SCORING:
@@ -88,7 +88,7 @@ public class AudienceTipPark extends OpMode {
                         flywheelReadyToShoot = true;
                         scoreTimer.reset();
                     }
-                    if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
+                    if(scoreTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
                         long cycleTime = (long) cycleTimer.get(TimeUnit.MILLISECONDS) % 550;
                         robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
 
@@ -108,9 +108,9 @@ public class AudienceTipPark extends OpMode {
                 }
                 if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= robot.hood().getCompression().getTimeToScore() * 4) {
                     // If we've scored (3 pollen, estimated score time)
+                    robot.intake().stop();
                     robot.transfer().stop();
                     robot.shooter().stop();
-                    flywheelReadyToShoot = false;
                     robot.follower().follow(moveToLoadingZone());
                     setState(AutoState.MOVE_TO_END);
                 }
@@ -140,7 +140,6 @@ public class AudienceTipPark extends OpMode {
         robot.drawRobotOnPanels();
 
         telemetryM.update(telemetry);
-        telemetry.update();
     }
 
     @Override

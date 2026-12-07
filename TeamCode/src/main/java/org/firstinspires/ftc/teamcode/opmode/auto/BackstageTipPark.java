@@ -13,7 +13,6 @@ public class BackstageTipPark extends AudienceTipPark {
         loadingZone = p.of(11, 119, 270);
 
         delayMs = 18000; // Wait 18s before spinning flywheel
-        spinUpDelayMs = 4000; // Wait 4 seconds after flywheel begins spinning
 
         robot.follower().setPose(start);
         robot.follower().update();

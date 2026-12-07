@@ -20,17 +20,12 @@ import java.util.List;
 public class SpicyTele extends OpMode {
     protected Robot robot;
   //  private boolean showDebugInfo = true;
-    boolean usePanelsGamepad = false; // Powell's Panels LIVES ON
-    private GamepadManager gamepadOneM;
-    private GamepadManager gamepadTwoM;
     protected TelemetryManager telemetryM;
     List<LynxModule> allHubs;
 
     @Override
     public void init() {
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
-        gamepadOneM = PanelsGamepad.INSTANCE.getFirstManager();
-        gamepadTwoM = PanelsGamepad.INSTANCE.getSecondManager();
         robot = new Robot(hardwareMap);
         robot.follower().setPose(new Pose(58,10,0));
 
@@ -53,10 +48,7 @@ public class SpicyTele extends OpMode {
             m.clearBulkCache();
         }
         /// DRIVE + CONTROLS
-        if(usePanelsGamepad) {
-            gamepad1 = gamepadOneM.getAsFTCGamepad();
-            gamepad2 = gamepadTwoM.getAsFTCGamepad();
-        }
+
 
         double forward = -gamepad1.left_stick_y;
         double lateral = -gamepad1.left_stick_x;

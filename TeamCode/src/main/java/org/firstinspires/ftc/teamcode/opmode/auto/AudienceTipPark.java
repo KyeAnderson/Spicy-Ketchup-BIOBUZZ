@@ -12,11 +12,12 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
+import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 
 import java.util.concurrent.TimeUnit;
 
-@Autonomous(name = "Left side tip park")
-public class LeftSideTipPark extends OpMode {
+@Autonomous(name = "AUDIENCE 1 Tip + park")
+public class AudienceTipPark extends OpMode {
     enum AutoState {
         BEGIN,
         MOVE_TO_SCORE,
@@ -30,6 +31,7 @@ public class LeftSideTipPark extends OpMode {
     Robot robot;
     Pose start;
     Pose scorePose;
+    Pose scoreToParkControl;
     Pose loadingZone;
     Path startToScore() {
         return Paths
@@ -38,7 +40,7 @@ public class LeftSideTipPark extends OpMode {
     }
     Path finalScoreToLoadingZone() {
         return Paths
-                .curve(robot.currentPose(), new Pose(62, 119, 0), loadingZone)
+                .curve(robot.currentPose(), scoreToParkControl, loadingZone)
                 .linear(robot.currentPose(), loadingZone);
     }
     boolean pickedUpSpikeMark = false;
@@ -46,7 +48,6 @@ public class LeftSideTipPark extends OpMode {
     boolean DEBUG_MODE = true;
     Timer scoreTimer = new Timer();
     Timer stateTimer = new Timer();
-    Timer waitTimer = new Timer();
 
     TelemetryManager telemetryM;
 
@@ -56,20 +57,32 @@ public class LeftSideTipPark extends OpMode {
         state = AutoState.BEGIN;
         p = PoseFactory.degrees();
         robot = new Robot(hardwareMap);
+
         flywheelReadyToShoot = false;
         pickedUpSpikeMark = false;
-        start = p.of(59,133,270); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
+
+        start = p.of(56,8,90); // pods of robot is y = 11.5, x = 1 if at corner (0,0)
+        scorePose = p.of(56,8, 90);
+        scoreToParkControl = p.of(12,62,270);
+        loadingZone = p.of(12, 92, 90);
+
+        // Compatibility layer so AudienceTipPark can easily extend this same logic
+        delayMs = 0;
+        spinUpDelayMs = 0;
+
         robot.follower().setPose(start);
         robot.follower().update();
 
-        Globals.lastPose = robot.currentPose();
-        scorePose = p.of(59, 133, 270);
-
-        loadingZone = p.of(11, 119, 270);
-
         telemetryM.update(telemetry);
     }
+    boolean doneOn = false;
+    Timer shoeTimer = new Timer();
+    Timer waitTimer = new Timer();
+    int Test=0;
+    int delayMs = 0;
+    int spinUpDelayMs = 0;
 
+    @Override
     public void start() {
         waitTimer.reset();
     }
@@ -82,10 +95,15 @@ public class LeftSideTipPark extends OpMode {
                 break;
             case MOVE_TO_SCORE:
                 robot.hood().setupPollen();
-                if(waitTimer.get(TimeUnit.SECONDS) >=18) {
+                if(waitTimer.get(TimeUnit.MILLISECONDS) >=delayMs) {
                     robot.shooter().setVelocity(robot.shooterVelocityFor(Globals.redBasketAudienceGoal));
                 }
-                if(!robot.follower().isBusy() && waitTimer.get(TimeUnit.SECONDS) >= 21) {
+                robot.shooter().setVelocity(
+                        Shooter.TESTING_SHOOTER_VELO
+                );
+                if(!robot.follower().isBusy() && waitTimer.get(TimeUnit.MILLISECONDS) >=(delayMs + spinUpDelayMs)) {
+                    shoeTimer.reset();
+                    doneOn = false;
                     setState(AutoState.BEGIN_SCORING);
                 }
                 break;
@@ -95,7 +113,23 @@ public class LeftSideTipPark extends OpMode {
                         flywheelReadyToShoot = true;
                         scoreTimer.reset();
                     }
-                    robot.transfer().transfer();
+                    if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
+                        long cycleTime = (long) shoeTimer.get(TimeUnit.MILLISECONDS) % 550;
+                        robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
+                        if(robot.shooter().current() > 4) {
+                            Test++;
+                        }
+                        if (cycleTime <= 500) {
+                            robot.intake().intake();
+                            robot.transfer().transfer();
+                        } else {
+                            robot.intake().outtake();
+                            robot.transfer().outtake();
+                        }
+                    } else {
+                        if(robot.shooter().flywheelAtTargetVelocity()) robot.intake().intake();
+                        if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
+                    }
                 } else {
                     robot.transfer().stop();
                 }
@@ -125,12 +159,12 @@ public class LeftSideTipPark extends OpMode {
     }
 
     void debugRoutine() {
+        telemetryM.addData("Flywheel current", robot.shooter().current());
+        telemetryM.addData("Test", Test);
         telemetryM.addData("State", state.name());
         telemetryM.addData("Time in current state", stateTimer.get(TimeUnit.MILLISECONDS));
         telemetryM.addData("Score Timer", scoreTimer.get(TimeUnit.MILLISECONDS));
-        telemetryM.addData("Pose", robot.currentPose());
-        robot.showDebugInfoOn(telemetryM);
-
+//        robot.showDebugInfoOn(telemetryM);
         robot.drawRobotOnPanels();
 
         telemetryM.update(telemetry);

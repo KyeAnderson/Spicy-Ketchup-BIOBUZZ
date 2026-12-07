@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 
 import java.util.concurrent.TimeUnit;
 
-@Autonomous(name = "AUDIENCE 1 Tip + park")
+@Autonomous(name = "BASKET UP 1 Tip + park")
 public class AudienceTipPark extends OpMode {
     TelemetryManager telemetryM;
     enum AutoState {

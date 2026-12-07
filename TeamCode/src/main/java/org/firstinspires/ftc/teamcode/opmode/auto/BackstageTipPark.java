@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode.auto;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-@Autonomous(name = "BACKSTAGE 1 Tip + Park")
+@Autonomous(name = "BASKET DOWN 1 Tip + Park")
 public class BackstageTipPark extends AudienceTipPark {
 
     @Override

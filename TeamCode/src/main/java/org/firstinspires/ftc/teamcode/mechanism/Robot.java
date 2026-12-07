@@ -4,7 +4,6 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -12,8 +11,6 @@ import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.SelfTelemetryProvider;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.pedro.Drawing;
-
-import java.util.concurrent.ThreadPoolExecutor;
 
 public class Robot extends SelfTelemetryProvider {
     private final Follower follower;
@@ -39,7 +36,7 @@ public class Robot extends SelfTelemetryProvider {
 //        flowermabob = new Flowermabob(this);
 //        lights = new Lights(this);
         displayTelemetry("Current Pose", follower::pose);
-        displayTelemetry("!!EMPTY-Robot",()->"");
+        telemetryNewLine();
 //        displayTelemetry("Vision", vision);
         displayTelemetry("Intake", intake);
         displayTelemetry("Shooter", shooter);

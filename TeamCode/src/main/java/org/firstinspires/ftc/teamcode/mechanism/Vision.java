@@ -14,6 +14,10 @@ import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Vision extends Mechanism {
+    public enum HiveTipState {
+        UPWARDS, // can score
+        DOWNWARDS // no score
+    }
     int TAG_PIPELINE = 0;
     public int RED_PIPELINE = 1;
     public int BLUE_PIPELINE = 2;
@@ -86,6 +90,10 @@ public class Vision extends Mechanism {
 
         centerTx = ClusterGeometry.centerTx(ids, txs, tagsUsed); //calculate centerTx based on given tags (min 2)
 
+    }
+    public HiveTipState getHiveState() {
+        // TODO: Evan Aiden Powell this is your job but i just want this function here
+        return HiveTipState.DOWNWARDS;
     }
     /** Fetches the center angle (tx) value of the currently seen cluster
         @return centerTx

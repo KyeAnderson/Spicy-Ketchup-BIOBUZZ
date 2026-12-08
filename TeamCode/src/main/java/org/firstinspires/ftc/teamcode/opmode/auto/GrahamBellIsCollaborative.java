@@ -116,6 +116,10 @@ public class GrahamBellIsCollaborative extends OpMode {
 //                if(robot.vision().getHiveState() == Vision.HiveTipState.UPWARDS) {
 //                    setState(AutoState.MOVE_TO_SCORE);
 //                }
+                // TODO: Should be replaced, but this will just wait while we don't have the vision/ll plugged in
+                if(stateTimer.get(TimeUnit.MILLISECONDS) >= 18000) {
+                    setState(AutoState.MOVE_TO_SCORE);
+                }
                 break;
             case MOVE_TO_SCORE:
                 if(!robot.follower().isBusy()) {

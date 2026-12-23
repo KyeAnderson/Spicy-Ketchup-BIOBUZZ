@@ -1,34 +1,35 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.follower.Follower;
-import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.CRServoImpl;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Transfer extends Mechanism {
-    public enum TransferVelocity {
-        OFF(0, 0),
-        FRONT_ON(5000, 0),
-        OUTTAKE(-5000, -1),
-//        ON(1500, 1);
-        ON(750, 1);
-        final int motorVelocity;
-        final double servoPower;
-        TransferVelocity(int i, double c) {
-            motorVelocity = i;
-            servoPower = c;
+    public enum LollipopState {
+        ISAAC_BINDING(1),
+        ISAAC(0);
+        final double p;
+        LollipopState(double p) {
+            this.p = p;
         }
 
-        public double getServoPower() {
-            return servoPower;
+        public double getPosition() {
+            return p;
+        }
+    }
+    public enum TransferVelocity {
+        OFF(0),
+        FRONT_ON(5000),
+        OUTTAKE(-5000),
+        ON(750);
+        final int motorVelocity;
+        TransferVelocity(int i) {
+            motorVelocity = i;
         }
 
         public int getMotorVelocity() {
@@ -36,27 +37,35 @@ public class Transfer extends Mechanism {
         }
     }
 
+    LollipopState lollipopState;
     TransferVelocity setpointVelocity;
     DcMotorEx motor;
-    CRServo servo;
+    Servo lollipop;
     double toRPM(double tps) {
         double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder
-        return ((tps/ ENCODER_PPR) * 60);
+        return ((tps / ENCODER_PPR) * 60);
     }
     public Transfer(Robot robot){
         super(robot);
-        this.robot = robot;
         motor = hardwareMap.get(DcMotorEx.class, HardwareConstants.TRANSFER_MOTOR.getId());
-        servo = hardwareMap.get(CRServo.class, HardwareConstants.TRANSFER_SERVO.getId());
+        lollipop = hardwareMap.get(Servo.class, HardwareConstants.LOLLIPOP_SERVO.getId());
+
         setpointVelocity = TransferVelocity.OFF;
-        displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
-        displayTelemetry("Target RPM", ()-> toRPM(setpointVelocity.getMotorVelocity()));
-        displayTelemetry("Current Servo Power", servo::getPower);
-        displayTelemetry("Target Servo Power", setpointVelocity::getServoPower);
+        lollipopState = LollipopState.ISAAC_BINDING;
+
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         initializeMotors(motor);
+
+        displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
+        displayTelemetry("Target RPM", ()-> toRPM(setpointVelocity.getMotorVelocity()));
+        displayTelemetry("Current Lollipos", lollipop::getPosition);
+        displayTelemetry("Target Lollipos", lollipopState::getPosition);
     }
 
+    public void setLollipopState(LollipopState ls) {
+        if(lollipopState == ls) return;
+        lollipopState = ls;
+    }
     public void setVelocity(TransferVelocity velo) {
         if(setpointVelocity == velo) return;
         setpointVelocity = velo;
@@ -73,7 +82,12 @@ public class Transfer extends Mechanism {
     public void transfer() {
         setVelocity(TransferVelocity.ON);
     }
-
+    public void block() {
+        setLollipopState(LollipopState.ISAAC_BINDING);
+    }
+    public void unblock() {
+        setLollipopState(LollipopState.ISAAC);
+    }
     public void stop() {
         setVelocity(TransferVelocity.OFF);
     }
@@ -81,7 +95,7 @@ public class Transfer extends Mechanism {
     @Override
     public void loop() {
         motor.setVelocity(setpointVelocity.getMotorVelocity());
-        servo.setPower(setpointVelocity.getServoPower());
+        lollipop.setPosition(lollipopState.getPosition());
     }
 
     @Override

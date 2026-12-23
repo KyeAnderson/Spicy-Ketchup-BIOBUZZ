@@ -2,10 +2,6 @@ package org.firstinspires.ftc.teamcode.opmode.auto;
 
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
-import com.pedropathing.api.Paths;
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
@@ -13,7 +9,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.concurrent.TimeUnit;
 
@@ -59,7 +54,7 @@ public class Auto_3_Tip_Push extends OpMode {
                 setState(AutoState.MOVE_TO_SCORE);
                 break;
             case MOVE_TO_SCORE:
-                robot.hood().setupPollen();
+                robot.hood().angleClose();
                 robot.shooter().setVelocity(
                         robot.shooterVelocityFor(Globals.redBasketAudienceGoal)
                 );
@@ -77,7 +72,7 @@ public class Auto_3_Tip_Push extends OpMode {
                 } else {
                     robot.transfer().stop();
                 }
-//                if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= robot.hood().getCompression().getTimeToScore() * 4) {
+//                if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= Globals.EST_TIME_TO_SCORE_ONE_POLLEN * 4) {
 //                    // If we've scored (3 pollen, estimated score time)
 //                    robot.transfer().stop();
 //                    robot.shooter().stop();

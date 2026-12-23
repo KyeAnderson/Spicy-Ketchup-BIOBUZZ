@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.helpers;
 import com.pedropathing.math.Pose;
 
 public class Globals {
+    public static final double EST_TIME_TO_SCORE_ONE_POLLEN = 2400; //ms
     public static Pose lastPose;
     public static Pose redBasketAudienceGoal = new Pose(58, 54);
     public static final boolean hideTests = true;

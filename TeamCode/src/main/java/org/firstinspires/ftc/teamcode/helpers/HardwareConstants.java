@@ -7,7 +7,7 @@ public enum HardwareConstants {
     TURRET_MOTOR("tm"),
     TURRET_ENCODER("te"),
     FLOWER_SERVO_L("fs1"),
-    FLOWER_SERVO_R("fs2"),
+//    FLOWER_SERVO_R("fs2"), // Removed? in mk3
     BIRDIE_SERVO_L("bsl"),
     BIRDIE_SERVO_R("bsr"),
     SHOOTER_FLYWHEEL_MOTOR("fly"),

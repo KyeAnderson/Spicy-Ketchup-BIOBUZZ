@@ -24,18 +24,14 @@ public class Flowermabob extends Mechanism {
     }
 
     Servo servoLeft;
-    Servo servoRight;
     FlowermabobMode mode;
 
     public Flowermabob(Robot robot) {
         super(robot);
         servoLeft = hardwareMap.get(Servo.class, HardwareConstants.FLOWER_SERVO_L.getId());
-        servoRight = hardwareMap.get(Servo.class, HardwareConstants.FLOWER_SERVO_R.getId());
-        servoRight.setDirection(Servo.Direction.REVERSE);
         mode = FlowermabobMode.RETRACT;
         displayTelemetry("Setpoint Pos", mode::getPosition);
-        displayTelemetry("Servo L Pos", ()->servoLeft.getPosition());
-        displayTelemetry("Servo R Pos", ()->servoRight.getPosition());
+        displayTelemetry("Servo Pos", ()->servoLeft.getPosition());
     }
 
     public void setMode(FlowermabobMode nextVelocity) {
@@ -53,7 +49,6 @@ public class Flowermabob extends Mechanism {
     @Override
     public void loop() {
         servoLeft.setPosition(mode.getPosition());
-        servoRight.setPosition(mode.getPosition());
     }
 
     @Override

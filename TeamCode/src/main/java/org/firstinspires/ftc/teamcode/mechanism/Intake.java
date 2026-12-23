@@ -6,12 +6,25 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Intake extends Mechanism {
+    public enum IntakeLift {
+        INTAKE(0),
+        STOP(1);
+        final double pos;
+        IntakeLift(double p) {
+            pos = p;
+        }
+
+        public double getPos() {
+            return pos;
+        }
+    }
     public enum IntakeVelocity {
         OFF(0),
         INTAKE(5000),
@@ -27,27 +40,35 @@ public class Intake extends Mechanism {
         }
     }
 
+    Servo lift;
     DcMotorEx motor;
     IntakeVelocity velocity;
-
+    IntakeLift liftState;
     double toRPM(double tps) {
         double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
         return ((tps/ ENCODER_PPR) * 60);
     }
     public Intake(Robot robot) {
         super(robot);
+        lift = hardwareMap.get(Servo.class, HardwareConstants.INTAKE_LIFT_SERVO.getId());
         motor = hardwareMap.get(DcMotorEx.class, HardwareConstants.INTAKE_MOTOR.getId());
         motor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         velocity = IntakeVelocity.OFF;
+        liftState = IntakeLift.INTAKE;
 
         resetMotor(true, motor);
 
         displayTelemetry("TPS", motor::getVelocity);
         displayTelemetry("Target RPM", ()->toRPM(velocity.getVelocity()));
         displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
+        displayTelemetry("Lift Target", ()->liftState);
+        displayTelemetry("Lift", lift::getPosition);
     }
-
+    public void setLift(IntakeLift nextLS) {
+        if(liftState == nextLS) return;
+        liftState = nextLS;
+    }
     public void setVelocity(IntakeVelocity nextVelocity) {
         if(velocity == nextVelocity) return;
         velocity = nextVelocity;
@@ -55,16 +76,16 @@ public class Intake extends Mechanism {
     public double current() {
         return motor.getCurrent(CurrentUnit.AMPS);
     }
-
-    public void slowIntake() {setVelocity(IntakeVelocity.SLOW);}
-    public void intake() {setVelocity(IntakeVelocity.INTAKE);}
-    public void outtake() {setVelocity(IntakeVelocity.OUTTAKE);}
+    public void slowIntake() {setLift(IntakeLift.INTAKE); setVelocity(IntakeVelocity.SLOW);}
+    public void intake() {setLift(IntakeLift.INTAKE); setVelocity(IntakeVelocity.INTAKE);}
+    public void outtake() {setLift(IntakeLift.INTAKE); setVelocity(IntakeVelocity.OUTTAKE);}
     public void stop() {
-        setVelocity(IntakeVelocity.OFF);
+        setLift(IntakeLift.STOP); setVelocity(IntakeVelocity.OFF);
     }
 
     @Override
     public void loop() {
+        lift.setPosition(liftState.getPos());
         motor.setVelocity(velocity.getVelocity());
     }
 

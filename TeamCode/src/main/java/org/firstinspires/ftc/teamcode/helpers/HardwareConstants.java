@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.helpers;
 
 public enum HardwareConstants {
     INTAKE_MOTOR("spin"),
+    INTAKE_LIFT_SERVO("ils"),
     TRANSFER_MOTOR("tf"),
     TRANSFER_SERVO("ts"),
     TURRET_MOTOR("tm"),

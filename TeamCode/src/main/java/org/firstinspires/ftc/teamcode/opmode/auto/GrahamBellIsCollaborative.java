@@ -10,9 +10,9 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
-import org.firstinspires.ftc.teamcode.mechanism.Vision;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.concurrent.TimeUnit;
@@ -105,7 +105,7 @@ public class GrahamBellIsCollaborative extends OpMode {
     public void fsmRoutine() {
         switch(state) {
             case WAIT_UNTIL_HIVE_AVAILABLE:
-                robot.hood().setupPollen();
+                robot.hood().angleClose();
                 robot.shooter().setVelocity(
                         (double) Shooter.TESTING_SHOOTER_VELO / 2
                 ); // Just rev the fryers and get ready
@@ -149,7 +149,7 @@ public class GrahamBellIsCollaborative extends OpMode {
                     robot.intake().stop();
                     robot.transfer().stop();
                 }
-                if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= robot.hood().getCompression().getTimeToScore() * 4) {
+                if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= Globals.EST_TIME_TO_SCORE_ONE_POLLEN * 4) {
                     // If we've scored (3 pollen, estimated score time)
                     robot.transfer().stop();
                     robot.shooter().stop();

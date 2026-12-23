@@ -10,6 +10,7 @@ import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 
@@ -68,7 +69,7 @@ public class AudienceTipPark extends OpMode {
     public void start() {
         stateTimer.reset();
         waitTimer.reset();
-        robot.hood().setupPollen();
+        robot.hood().angleClose();
     }
 
     public void fsmRoutine() {
@@ -106,7 +107,7 @@ public class AudienceTipPark extends OpMode {
                 } else {
                     robot.transfer().stop();
                 }
-                if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= robot.hood().getCompression().getTimeToScore() * 4) {
+                if(flywheelReadyToShoot && scoreTimer.get(TimeUnit.MILLISECONDS) >= Globals.EST_TIME_TO_SCORE_ONE_POLLEN * 4) {
                     // If we've scored (3 pollen, estimated score time)
                     robot.intake().stop();
                     robot.transfer().stop();

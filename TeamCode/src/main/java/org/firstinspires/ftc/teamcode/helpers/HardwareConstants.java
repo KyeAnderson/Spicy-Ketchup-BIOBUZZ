@@ -11,7 +11,7 @@ public enum HardwareConstants {
     BIRDIE_SERVO_L("bsl"),
     BIRDIE_SERVO_R("bsr"),
     SHOOTER_FLYWHEEL_MOTOR("fly"),
-    SHOOTER_COMPRESSION_SERVO("ang"),
+    HOOD_ANGLE_SERVO("ang"),
     VISION_LIMELIGHT("limelight"),
     LIGHTS_RPM("rpmlight"),
     LIGHTS_CAPACITY("caplight");

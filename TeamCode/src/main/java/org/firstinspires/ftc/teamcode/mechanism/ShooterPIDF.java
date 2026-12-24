@@ -15,12 +15,12 @@ import java.util.Comparator;
 @Configurable
 
 public class ShooterPIDF extends Mechanism {
-    public static final int TESTING_SHOOTER_VELO = 1750;
+    public static final int TESTING_SHOOTER_VELO = 2140;
     DcMotorEx flywheel;
     double setpointVelocity;
-    public static double SHOOTER_TPR = 28 * (3.0/2.0);
-//    public static double SHOOTER_P = 0.002;
-        public static double SHOOTER_P = 0.0185;
+    public static final double ratio = (40.0/20.0);
+    public static double SHOOTER_TPR = 28 * ratio;
+    public static double SHOOTER_P = 0.002;
     public static double SHOOTER_F = 0.0004; // 1 / 2400
     private PIDFController shooterWheelsPID_1;
 
@@ -47,9 +47,18 @@ public class ShooterPIDF extends Mechanism {
         flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         shooterWheelsPID_1 = new PIDFController(SHOOTER_P, 0, 0, SHOOTER_F);
 
-        displayTelemetry("sTarget RPM", this::getSetpointVelocity);
-        displayTelemetry("sRPM", this::getVelocity);
+        displayTelemetry("Target RPM", this::getSetpointVelocity);
+        displayTelemetry("RPM", this::getVelocity);
     }
+
+    // <editor-fold desc="Don't Look">
+    // <editor-fold desc="Trust me dont look">
+    // <editor-fold desc="DONT DO IT>
+    // colton was here
+
+    // </editor-fold>
+    // </editor-fold>
+    // </editor-fold>
 
     void setupLUT() {
         // Add each dist->velo pair so FTCLib can generate LUT
@@ -96,26 +105,26 @@ public class ShooterPIDF extends Mechanism {
     }
 
     public void stop() {
-        setpointVelocity = 0;
         flywheel.setPower(0);
     }
 
     @Override
     public void loop() {
+        shooterWheelsPID_1 = new PIDFController(SHOOTER_P, 0, 0, SHOOTER_F);
         double wheel1RPM = (60 * (flywheel.getVelocity() / SHOOTER_TPR));
         double output1 = shooterWheelsPID_1.calculate(wheel1RPM, setpointVelocity);
         flywheel.setPower(output1);
     }
 
     public double getVelocity() {
-        return (int) ((60 * (flywheel.getVelocity() / SHOOTER_TPR)));
+        return (int) ((60 * (flywheel.getVelocity() / SHOOTER_TPR)) / ratio);
     }
 
     public static double testVelocity = 1000;
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.dpadUpWasPressed()) {
-            testVelocity += 5;
+            testVelocity += 50;
         }
         if(g1.dpadDownWasPressed()) {
             testVelocity -= 5;
@@ -123,9 +132,10 @@ public class ShooterPIDF extends Mechanism {
         if(g1.cross) {
             flywheel.setPower(1);
         } else {
-
         setVelocity(testVelocity);
         }
+
+        loop();
 
         telemetryM.addLine("Currently using " + (g1.cross ? "MAX POWER" : "Velocity"));
         telemetryM.addLine("G1 / CROSS (HOLD) : Maximum power (1.0)");

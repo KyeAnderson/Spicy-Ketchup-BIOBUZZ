@@ -3,12 +3,14 @@
     <EthernetDevice name="limelight" serialNumber="EthernetOverUsb:eth0:172.29.0.27" port="0" ipAddress="172.29.0.1" />
     <LynxUsbDevice name="Control Hub Portal" serialNumber="(embedded)" parentModuleAddress="173">
         <LynxModule name="Expansion Hub 2" port="2">
-            <goBILDA5202SeriesMotor name="fly" port="0" /> <!--Flywheel-->
-            <goBILDA5202SeriesMotor name="tf" port="1" /> <!--Transfer Motor-->
-            <goBILDA5202SeriesMotor name="spin" port="2" /> <!--Intake-->
-            <goBILDA5202SeriesMotor name="tm" port="3" /> <!--Turret-->
-            <Servo name="fs2" port="0" /> <!--Flower Right-->
-            <ContinuousRotationServo name="ts" port="1" /> <!--Transfer Servo-->
+            <goBILDA5202SeriesMotor name="intake" port="0" />
+            <goBILDA5202SeriesMotor name="transfer" port="1" />
+            <goBILDA5202SeriesMotor name="fly1" port="2" />
+            <goBILDA5202SeriesMotor name="fly2" port="3" />
+            <Servo name="intakeLift" port="0" />
+            <Servo name="lollipop" port="1" />
+            <Servo name="turretL" port="2" />
+            <Servo name="turretR" port="3" />
         </LynxModule>
         <LynxModule name="Control Hub" port="173">
             <goBILDA5202SeriesMotor name="rf" port="0" />
@@ -17,8 +19,8 @@
             <goBILDA5202SeriesMotor name="rb" port="3" />
             <LynxEmbeddedIMU name="imu" port="0" bus="0" />
             <goBILDAPinpoint name="pin" port="1" bus="1" />
-            <Servo name="fs1" port="0" /> <!--Flower Left-->
-            <AnalogInput name="te" port="0" /> <!--Absolute Turret Encoder-->
+            <AnalogInput name="turretLE" port="0" /> <!--Absolute Turret Encoder-->
+            <AnalogInput name="turretRE" port="1" /> <!--Absolute Turret Encoder-->
         </LynxModule>
     </LynxUsbDevice>
 </Robot>

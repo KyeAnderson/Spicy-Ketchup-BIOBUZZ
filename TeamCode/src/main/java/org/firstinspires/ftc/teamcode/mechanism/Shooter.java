@@ -15,7 +15,8 @@ import java.util.Comparator;
 
 public class Shooter extends Mechanism {
     public static final int TESTING_SHOOTER_VELO = 845;
-    DcMotorEx flywheel;
+    DcMotorEx flywheelTop;
+    DcMotorEx flywheelBottom;
     double setpointVelocity;
     private boolean coast = false;
 
@@ -39,10 +40,11 @@ public class Shooter extends Mechanism {
         super(robot);
         setupLUT();
 
-        flywheel = hardwareMap.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR.getId());
+        flywheelTop = hardwareMap.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR_1.getId());
+        flywheelBottom = hardwareMap.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR_2.getId());
         setpointVelocity = 0;
         initializeMotors(flywheel);
-        flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        flywheelTop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("Current (A)", this::current);

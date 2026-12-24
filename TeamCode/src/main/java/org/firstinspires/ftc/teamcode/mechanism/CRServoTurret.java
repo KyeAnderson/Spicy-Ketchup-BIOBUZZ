@@ -19,7 +19,7 @@ public class CRServoTurret extends Mechanism {
     private final PIDController turretPID;
     public static double p = 0.012, i = 0, d = 0.0004, f = 0; // Untuned but worked well
     private boolean turretActive;
-    private final AnalogInput encoder;
+    private final AnalogInput encoderL, encoderR;
     private double continuousDeg = 0.0;
     private double delta = 0;
     private double VOLT_MIN_MEASURED = 0;
@@ -40,7 +40,8 @@ public class CRServoTurret extends Mechanism {
         super(robot);
         actuatorL = hardwareMap.get(CRServo.class, HardwareConstants.TURRET_SERVO_L.getId());
         actuatorR = hardwareMap.get(CRServo.class, HardwareConstants.TURRET_SERVO_R.getId());
-        encoder = hardwareMap.get(AnalogInput.class, HardwareConstants.TURRET_SERVO_L_ENCODER.getId());
+        encoderL = hardwareMap.get(AnalogInput.class, HardwareConstants.TURRET_SERVO_L_ENCODER.getId());
+        encoderR = hardwareMap.get(AnalogInput.class, HardwareConstants.TURRET_SERVO_R_ENCODER.getId());
         turretPID = new PIDController(p, i, d);
 
         lastDeg = getDegrees();
@@ -144,7 +145,7 @@ public class CRServoTurret extends Mechanism {
         // Check if Tick Velocity is within tolerance to start tracking. If not, the turret is deactivated to conserve power
     }
 
-    public double getDegrees() {
+    public double getDegrees(AnalogInput encoder) {
         // TODO: ensure these are good values
         double minVoltage = 0.017;
         double maxVoltage = 3.228;
@@ -152,6 +153,23 @@ public class CRServoTurret extends Mechanism {
         double ratio = ((encoder.getVoltage() - minVoltage)  / (maxVoltage - minVoltage));
         ratio = Math.max(0.0, Math.min(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
         return (ratio * (360.0 / GEAR_RATIO)) - (SUBTRACT_THIS_OFFSET / GEAR_RATIO);
+    }
+
+    public double getDegrees() {
+        double degL = getDegrees(encoderL);
+        double degR = getDegrees(encoderR);
+
+        double span = 360.0 / GEAR_RATIO;
+        double diff = degR - degL;
+
+        // Handle wrap-around discontinuity if one encoder is just above 0 and the other just below max
+        if (diff > span / 2.0) {
+            degR -= span;
+        } else if (diff < -span / 2.0) {
+            degR += span;
+        }
+
+        return (degL + degR) / 2.0;
     }
 
     public double getContinuousDegrees() {

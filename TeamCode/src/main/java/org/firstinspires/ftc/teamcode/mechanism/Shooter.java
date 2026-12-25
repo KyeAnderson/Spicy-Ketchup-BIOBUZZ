@@ -43,18 +43,19 @@ public class Shooter extends Mechanism {
         flywheelTop = hardwareMap.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR_1.getId());
         flywheelBottom = hardwareMap.get(DcMotorEx.class, HardwareConstants.SHOOTER_FLYWHEEL_MOTOR_2.getId());
         setpointVelocity = 0;
-        initializeMotors(flywheel);
+        initializeMotors(flywheelTop, flywheelBottom);
         flywheelTop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheelTop.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheelBottom.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("Current (A)", this::current);
-        displayTelemetry("sTPS", flywheel::getVelocity);
+        displayTelemetry("sTPS", this::getVelocity);
         displayTelemetry("sTarget RPM", ()->toRPM(setpointVelocity * (2.0/3.0)));
-        displayTelemetry("sRPM", ()->toRPM(flywheel.getVelocity() * (2.0/3.0)));
+        displayTelemetry("sRPM", ()->toRPM(this.getVelocity() * (2.0/3.0)));
     }
 
     public double current() {
-        return flywheel.getCurrent(CurrentUnit.AMPS);
+        return (flywheelTop.getCurrent(CurrentUnit.AMPS) + flywheelBottom.getCurrent(CurrentUnit.AMPS)) / 2.0;
     }
 
     void setupLUT() {
@@ -99,7 +100,7 @@ public class Shooter extends Mechanism {
     }
 
     public boolean flywheelAtTargetVelocity() {
-        return setpointVelocity != 0 && Math.abs(flywheel.getVelocity() - setpointVelocity) < 50.67;
+        return setpointVelocity != 0 && Math.abs(this.getVelocity() - setpointVelocity) < 50.67;
     }
 
     public void stop() {
@@ -118,21 +119,25 @@ public class Shooter extends Mechanism {
             //setvelocity
         if(setpointVelocity == 0){
             if(!coast){
-                flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                flywheelTop.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+                flywheelBottom.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
                 coast = true;
             }
-            flywheel.setPower(0);
+            flywheelTop.setPower(0);
+            flywheelBottom.setPower(0);
         } else {
             if(coast){
-                flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                flywheelTop.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+                flywheelBottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 coast = false;
             }
-            flywheel.setVelocity(setpointVelocity);
+            flywheelTop.setPower(setpointVelocity);
+            flywheelBottom.setPower(setpointVelocity);
         }
     }
 
     public double getVelocity() {
-        return flywheel.getVelocity();
+        return (flywheelTop.getVelocity() + flywheelBottom.getVelocity()) / 2.0;
     }
     public boolean aimReady(){
         return setpointVelocity > 0 && getVelocity() >= setpointVelocity * 0.9;
@@ -147,10 +152,10 @@ public class Shooter extends Mechanism {
             testVelocity -= 5;
         }
         if(g1.cross) {
-            flywheel.setPower(1);
+            flywheelTop.setPower(1);
+            flywheelBottom.setPower(1);
         } else {
-
-        setVelocity(testVelocity);
+            setVelocity(testVelocity);
         }
 
         telemetryM.addLine("Currently using " + (g1.cross ? "MAX POWER" : "Velocity"));

@@ -27,6 +27,8 @@ public class Vision extends Mechanism {
         UPWARDS, // can score
         DOWNWARDS // no score
     }
+    private HiveTipState hiveState = HiveTipState.DOWNWARDS;
+    private int hiveFrames = 0;
     int TAG_PIPELINE = 0;
     public int RED_PIPELINE = 1;
     public int BLUE_PIPELINE = 2;
@@ -52,6 +54,7 @@ public class Vision extends Mechanism {
             limelight.pipelineSwitch(TAG_PIPELINE);
             limelight.start();
         }
+        lbs = LimelightBirdieState.UP;
         displayTelemetry("Connected", () ->(limelight != null && limelight.isConnected()));
         displayTelemetry("Valid result", this::hasResult);
         displayTelemetry("Tags seen", () -> hasResult() ? result.getFiducialResults().size() : 0);
@@ -80,7 +83,11 @@ public class Vision extends Mechanism {
         newFrame = false;
         if(limelight==null) return;
         result = limelight.getLatestResult();
-        if(!hasResult()) return;
+        if(!hasResult()) {
+            hiveFrames = 0;
+            hiveState = HiveTipState.DOWNWARDS;
+            return;
+        } //reset stable frames
 
 
         //fetch latest result
@@ -89,6 +96,7 @@ public class Vision extends Mechanism {
         double curr = result.getTimestamp();
         newFrame = curr != lastFrame;
         lastFrame = curr;
+        updateHiveState(); //loop for UPWARDS notation for auto
 
         //get assigned clusters (cluster ids, listed above)
         int clusterA = Globals.redAlliance ? ClusterGeometry.RED_FAR : ClusterGeometry.BLUE_AUDIENCE;
@@ -115,9 +123,23 @@ public class Vision extends Mechanism {
         centerTx = ClusterGeometry.centerTx(ids, txs, tagsUsed); //calculate centerTx based on given tags (min 2)
 
     }
-    public HiveTipState getHiveState() {
-        // TODO: Evan Aiden Powell this is your job but i just want this function here
-        return HiveTipState.DOWNWARDS;
+    public HiveTipState getHiveState() {return hiveState;}
+    public void updateHiveState(){
+        if(!newFrame) return; //if it's an old frame just skip
+        int tags = 0;
+        int clusterA = Globals.redAlliance ? ClusterGeometry.RED_FAR : ClusterGeometry.BLUE_AUDIENCE;
+        int clusterB = clusterA + 1;
+
+        //for every tag seen, if at least 2 alliance tags of the same cluster are seen, count it as a stable frame
+        for(LLResultTypes.FiducialResult tag : result.getFiducialResults()){
+            int clus = ClusterGeometry.clusterOf(tag.getFiducialId());
+            if(clus == clusterA || clus == clusterB) tags++;
+        }
+        if(tags >= 2) hiveFrames++;
+        else hiveFrames = 0;
+
+        //set hiveState to UPWARDS if five stable frames are observed
+        hiveState = hiveFrames >= 5 ? HiveTipState.UPWARDS : HiveTipState.DOWNWARDS;
     }
     /** Fetches the center angle (tx) value of the currently seen cluster
         @return centerTx

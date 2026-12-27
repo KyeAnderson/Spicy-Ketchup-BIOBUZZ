@@ -109,7 +109,7 @@ public class EinsteinTwoTip extends OpMode {
                 setState(AutoState.MOVE_TO_SCORE);
                 break;
             case MOVE_TO_SCORE:
-                robot.hood().angleClose();
+//                robot.hood().angleClose();
                 robot.shooter().setVelocity(
                         Shooter.TESTING_SHOOTER_VELO
                 );

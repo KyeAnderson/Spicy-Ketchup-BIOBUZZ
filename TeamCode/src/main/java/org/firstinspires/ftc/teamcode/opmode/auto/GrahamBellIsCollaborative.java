@@ -105,7 +105,7 @@ public class GrahamBellIsCollaborative extends OpMode {
     public void fsmRoutine() {
         switch(state) {
             case WAIT_UNTIL_HIVE_AVAILABLE:
-                robot.hood().angleClose();
+//                robot.hood().angleClose();
                 robot.shooter().setVelocity(
                         (double) Shooter.TESTING_SHOOTER_VELO / 2
                 ); // Just rev the fryers and get ready

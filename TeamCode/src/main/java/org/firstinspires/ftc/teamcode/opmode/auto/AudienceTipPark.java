@@ -69,7 +69,7 @@ public class AudienceTipPark extends OpMode {
     public void start() {
         stateTimer.reset();
         waitTimer.reset();
-        robot.hood().angleClose();
+//        robot.hood().angleClose();
     }
 
     public void fsmRoutine() {

@@ -45,7 +45,7 @@ public class Shooter extends Mechanism {
         setpointVelocity = 0;
         initializeMotors(flywheelTop, flywheelBottom);
         flywheelTop.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        flywheelTop.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheelTop.setDirection(DcMotorSimple.Direction.REVERSE);
         flywheelBottom.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("Current (A)", this::current);
@@ -131,8 +131,8 @@ public class Shooter extends Mechanism {
                 flywheelBottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 coast = false;
             }
-            flywheelTop.setPower(setpointVelocity);
-            flywheelBottom.setPower(setpointVelocity);
+            flywheelTop.setVelocity(setpointVelocity);
+            flywheelBottom.setVelocity(setpointVelocity);
         }
     }
 

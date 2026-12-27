@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 public class Vision extends Mechanism {
     public enum LimelightBirdieState { // servo for limelight tilt, colton said 'birdie' for the name 👍
         BASKET(0.405),
-        SEEK(0.75),
+        SEEK(0.7),
         INTERIOR(1);
         final double pos;
         LimelightBirdieState(double pos) {
@@ -51,7 +51,7 @@ public class Vision extends Mechanism {
             limelight.pipelineSwitch(TAG_PIPELINE);
             limelight.start();
         }
-        lbs = LimelightBirdieState.INTERIOR;
+        lbs = LimelightBirdieState.BASKET;
         displayTelemetry("Connected", () ->(limelight != null && limelight.isConnected()));
         displayTelemetry("Valid result", this::hasResult);
         displayTelemetry("Tags seen", () -> hasResult() ? result.getFiducialResults().size() : 0);

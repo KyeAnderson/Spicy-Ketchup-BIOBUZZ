@@ -14,8 +14,8 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Intake extends Mechanism {
     public enum IntakeLift {
-        INTAKE(0),
-        STOP(1);
+        INTAKE(0.05),
+        STOP(0.235);
         final double pos;
         IntakeLift(double p) {
             pos = p;

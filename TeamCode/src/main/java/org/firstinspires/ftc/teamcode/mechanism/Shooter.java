@@ -31,9 +31,11 @@ public class Shooter extends Mechanism {
             {30.1388844686428, 1750.0},
     };
     InterpLUT distanceVelocityLUT;
-
+    double ENCODER_PPR = 28.0; // https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/
+    public double toMotorVelocity(double rpm) {
+        return (rpm*ENCODER_PPR)/60;
+    }
     public double toRPM(double tps) {
-        double ENCODER_PPR = 28.0; // https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/
         return ((tps/ ENCODER_PPR) * 60);
     }
     public Shooter(Robot robot) {
@@ -49,9 +51,8 @@ public class Shooter extends Mechanism {
         flywheelBottom.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("Current (A)", this::current);
-        displayTelemetry("sTPS", this::getVelocity);
-        displayTelemetry("sTarget RPM", ()->toRPM(setpointVelocity * (2.0/3.0)));
-        displayTelemetry("sRPM", ()->toRPM(this.getVelocity() * (2.0/3.0)));
+        displayTelemetry("sTarget RPM", ()->toRPM(setpointVelocity));
+        displayTelemetry("sRPM", ()->toRPM(this.getVelocity()));
     }
 
     public double current() {
@@ -92,8 +93,8 @@ public class Shooter extends Mechanism {
     }
 
     public void setVelocity(double v) {
-        if(setpointVelocity == v * (3.0/2.0)) return;
-        setpointVelocity = v * (3.0/2.0);
+        if(setpointVelocity == v) return;
+        setpointVelocity = v;
     }
     public double getSetpointVelocity(){
         return setpointVelocity; // Geared Down
@@ -142,14 +143,14 @@ public class Shooter extends Mechanism {
     public boolean aimReady(){
         return setpointVelocity > 0 && getVelocity() >= setpointVelocity * 0.9;
     }
-    double testVelocity = 1000;
+    double testVelocity = toMotorVelocity(1000);
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.dpadUpWasPressed()) {
-            testVelocity += 5;
+            testVelocity += toMotorVelocity(5);
         }
         if(g1.dpadDownWasPressed()) {
-            testVelocity -= 5;
+            testVelocity -= toMotorVelocity(5);
         }
         if(g1.cross) {
             flywheelTop.setPower(1);
@@ -160,8 +161,8 @@ public class Shooter extends Mechanism {
 
         telemetryM.addLine("Currently using " + (g1.cross ? "MAX POWER" : "Velocity"));
         telemetryM.addLine("G1 / CROSS (HOLD) : Maximum power (1.0)");
-        telemetryM.addLine("G1 / DPAD UP : add 5 to testVelocity");
-        telemetryM.addLine("G1 / DPAD UP : subtract 5 from testVelocity");
-        telemetryM.addData("testVelocity", testVelocity);
+        telemetryM.addLine("G1 / DPAD UP : add 5RPM to testVelocity");
+        telemetryM.addLine("G1 / DPAD UP : subtract 5RPM from testVelocity");
+        telemetryM.addData("testVelocity", toRPM(testVelocity));
     }
 }

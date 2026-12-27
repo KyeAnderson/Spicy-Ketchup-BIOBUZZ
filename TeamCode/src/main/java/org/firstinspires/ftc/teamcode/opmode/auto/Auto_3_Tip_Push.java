@@ -55,7 +55,7 @@ public class Auto_3_Tip_Push extends OpMode {
                 break;
             case MOVE_TO_SCORE:
           //      robot.hood().angleClose();
-                robot.shooter().setRPM(
+                robot.shooter().setVelocity(
                         robot.shooterVelocityFor(Globals.redBasketAudienceGoal)
                 );
                 if(!robot.follower().isBusy()) {

@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
+import org.firstinspires.ftc.teamcode.mechanism.Transfer;
 
 import java.util.List;
 
@@ -80,9 +81,9 @@ public class SpicyTele extends OpMode {
 //        else if(shouldRetractFlowermabob) robot.flowermabob().retract();
 
         if(staticShoot) {
-            robot.shooter().setRPM(Shooter.TESTING_SHOOTER_VELO);
+            robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
         } else if(reverseShoot) {
-            robot.shooter().setRPM((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
+            robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
         } else {
             robot.shooter().stop();
         }
@@ -97,17 +98,12 @@ public class SpicyTele extends OpMode {
 
         if(shouldIntake) {
             robot.intake().intake();
+            robot.transfer().setVelocity(Transfer.TransferVelocity.SLOW);
         } else if(shouldReverseIntake){
             robot.intake().outtake();
-        } else {
-            robot.intake().stop();
-        }
-
-        if(shouldTransfer) {
-            robot.transfer().transfer();
-        } else if(shouldReverseTransfer) {
             robot.transfer().outtake();
         } else {
+            robot.intake().stop();
             robot.transfer().stop();
         }
 
@@ -125,6 +121,7 @@ public class SpicyTele extends OpMode {
 //            telemetryM.addLine("");
 //        }
   //      telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
+        telemetryM.addData("Test", robot.transfer().cur());
         telemetryM.addLine("G1 OR G2 / RIGHT BUMPER : Intake");
         telemetryM.addLine("G2 / CROSS : Outtake");
         telemetryM.addLine("G1 OR G2 / CIRCLE : Transfer");

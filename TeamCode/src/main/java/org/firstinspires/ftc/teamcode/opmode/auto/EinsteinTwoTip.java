@@ -110,7 +110,7 @@ public class EinsteinTwoTip extends OpMode {
                 break;
             case MOVE_TO_SCORE:
              //   robot.hood().angleClose();
-                robot.shooter().setRPM(
+                robot.shooter().setVelocity(
                         Shooter.TESTING_SHOOTER_VELO
                 );
                 if(!robot.follower().isBusy()) {
@@ -125,7 +125,7 @@ public class EinsteinTwoTip extends OpMode {
                 }
                 if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
                     long cycleTime = (long) shootCycleTimer.get(TimeUnit.MILLISECONDS) % 550;
-                    robot.shooter().setRPM(Shooter.TESTING_SHOOTER_VELO+20);
+                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
                     if (cycleTime <= 500){
                         robot.intake().intake();
                         robot.transfer().transfer();

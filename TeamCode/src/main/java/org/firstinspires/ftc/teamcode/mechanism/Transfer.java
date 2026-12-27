@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Transfer extends Mechanism {
     public enum LollipopState {
-        ISAAC_BINDING(1),
+        ISAAC_BINDING(0.7),
         ISAAC(0);
         final double p;
         LollipopState(double p) {
@@ -23,9 +23,13 @@ public class Transfer extends Mechanism {
             return p;
         }
     }
+    public double cur() {
+        return motor.getCurrent(CurrentUnit.MILLIAMPS);
+    }
     public enum TransferVelocity {
         OFF(0),
         FRONT_ON(5000),
+        SLOW(450),
         OUTTAKE(-5000),
         ON(5000);
         final int motorVelocity;
@@ -106,6 +110,12 @@ public class Transfer extends Mechanism {
         telemetryM.addLine("G1 / Circle: set velocity to TransferVelocity.OFF");
         if(g1.squareWasPressed()) {
             transfer();
+        }
+        if(g1.crossWasPressed()) {
+            block();
+        }
+        if(g1.dpadDownWasPressed()) {
+            unblock();
         }
         if(g1.triangleWasPressed()) {
             runFrontOnly();

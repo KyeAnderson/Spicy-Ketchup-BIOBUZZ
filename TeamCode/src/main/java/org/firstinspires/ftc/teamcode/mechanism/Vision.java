@@ -47,8 +47,8 @@ public class Vision extends Mechanism {
     public Vision(Robot robot){
         super(robot);
         limelight = hardwareMap.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
-        birdieL = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO_L.getId());
-        birdieR = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO_R.getId());
+      //  birdieL = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO_L.getId());
+      //  birdieR = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO_R.getId());
         if(limelight!=null) {
             limelight.setPollRateHz(100);
             limelight.pipelineSwitch(TAG_PIPELINE);
@@ -68,8 +68,8 @@ public class Vision extends Mechanism {
         return lbs;
     }
     public void updateLimelightBirdie() {
-        if(birdieL.getPosition() != lbs.pos) birdieL.setPosition(lbs.pos);
-        if(birdieR.getPosition() != lbs.pos) birdieR.setPosition(lbs.pos);
+    //    if(birdieL.getPosition() != lbs.pos) birdieL.setPosition(lbs.pos);
+   //     if(birdieR.getPosition() != lbs.pos) birdieR.setPosition(lbs.pos);
     }
     public boolean hasResult(){
         return result != null && result.isValid();

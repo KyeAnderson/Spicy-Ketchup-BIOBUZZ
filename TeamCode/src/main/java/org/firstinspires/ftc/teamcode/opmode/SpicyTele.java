@@ -80,9 +80,9 @@ public class SpicyTele extends OpMode {
 //        else if(shouldRetractFlowermabob) robot.flowermabob().retract();
 
         if(staticShoot) {
-            robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
+            robot.shooter().setRPM(Shooter.TESTING_SHOOTER_VELO);
         } else if(reverseShoot) {
-            robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
+            robot.shooter().setRPM((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
         } else {
             robot.shooter().stop();
         }

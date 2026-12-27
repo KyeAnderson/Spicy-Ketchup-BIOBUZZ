@@ -69,14 +69,14 @@ public class AudienceTipPark extends OpMode {
     public void start() {
         stateTimer.reset();
         waitTimer.reset();
-        robot.hood().angleClose();
+     //   robot.hood().angleClose();
     }
 
     public void fsmRoutine() {
         switch(state) {
             case WAIT_TO_SCORE:
                 if(waitTimer.get(TimeUnit.MILLISECONDS) >= delayMs) {
-                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
+                    robot.shooter().setRPM(Shooter.TESTING_SHOOTER_VELO);
                     if(!robot.follower().isBusy()) {
                         cycleTimer.reset();
                         setState(AutoState.BEGIN_SCORING);
@@ -91,7 +91,7 @@ public class AudienceTipPark extends OpMode {
                     }
                     if(scoreTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
                         long cycleTime = (long) cycleTimer.get(TimeUnit.MILLISECONDS) % 550;
-                        robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
+                        robot.shooter().setRPM(Shooter.TESTING_SHOOTER_VELO+20);
 
                         if (cycleTime <= 500) {
                             robot.intake().intake();
@@ -133,7 +133,7 @@ public class AudienceTipPark extends OpMode {
     }
 
     void debugRoutine() {
-        telemetryM.addData("Flywheel current", robot.shooter().current());
+       // telemetryM.addData("Flywheel current", robot.shooter().current());
         telemetryM.addData("State", state.name());
         telemetryM.addData("Time in current state", stateTimer.get(TimeUnit.MILLISECONDS));
         telemetryM.addData("Score Timer", scoreTimer.get(TimeUnit.MILLISECONDS));

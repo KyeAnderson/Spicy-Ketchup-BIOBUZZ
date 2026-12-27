@@ -12,17 +12,17 @@ public enum HardwareConstants {
     TURRET_SERVO_R_ENCODER("turretRE"),
     SHOOTER_FLYWHEEL_MOTOR_1("fly1"),
     SHOOTER_FLYWHEEL_MOTOR_2("fly2"),
-    VISION_LIMELIGHT("limelight"),
+    VISION_LIMELIGHT("limelight");
     /// TODO: DECOMMISSIONED Please delete these.
-    TURRET_MOTOR("tm"),
-    TURRET_ENCODER("te"),
-    FLOWER_SERVO_L("fs1"),
-    BIRDIE_SERVO_L("bsl"),
-    BIRDIE_SERVO_R("bsr"),
-    SHOOTER_FLYWHEEL_MOTOR("fly"),
-    HOOD_ANGLE_SERVO("ang"),
-    LIGHTS_RPM("rpmlight"),
-    LIGHTS_CAPACITY("caplight");
+//    TURRET_MOTOR("tm"),
+//    TURRET_ENCODER("te"),
+//    FLOWER_SERVO_L("fs1"),
+//    BIRDIE_SERVO_L("bsl"),
+//    BIRDIE_SERVO_R("bsr"),
+//  //  SHOOTER_FLYWHEEL_MOTOR("fly"),
+//    HOOD_ANGLE_SERVO("ang"),
+//    LIGHTS_RPM("rpmlight"),
+//    LIGHTS_CAPACITY("caplight");
 
     private final String id;
     HardwareConstants(String id) {

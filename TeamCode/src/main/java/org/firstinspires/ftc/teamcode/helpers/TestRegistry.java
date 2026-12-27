@@ -9,15 +9,15 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.internal.opmode.OpModeMeta;
-import org.firstinspires.ftc.teamcode.mechanism.Flowermabob;
-import org.firstinspires.ftc.teamcode.mechanism.Hood;
+//import org.firstinspires.ftc.teamcode.mechanism.Flowermabob;
+//import org.firstinspires.ftc.teamcode.mechanism.Hood;
 import org.firstinspires.ftc.teamcode.mechanism.Intake;
 import org.firstinspires.ftc.teamcode.mechanism.Mechanism;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 import org.firstinspires.ftc.teamcode.mechanism.ShooterPIDF;
 import org.firstinspires.ftc.teamcode.mechanism.Transfer;
-import org.firstinspires.ftc.teamcode.mechanism.Turret;
+//import org.firstinspires.ftc.teamcode.mechanism.Turret;
 import org.firstinspires.ftc.teamcode.mechanism.Vision;
 
 import java.lang.reflect.InvocationTargetException;
@@ -79,9 +79,9 @@ public class TestRegistry {
                     new GenericTest(Intake.class),
                     new GenericTest(Shooter.class),
                     new GenericTest(Transfer.class),
-                    new GenericTest(Hood.class),
-                    new GenericTest(Turret.class),
-                    new GenericTest(Flowermabob.class),
+            //        new GenericTest(Hood.class),
+            //        new GenericTest(Turret.class),
+            //        new GenericTest(Flowermabob.class),
                     new GenericTest(Vision.class),
                     new GenericTest(ShooterPIDF.class)
             };

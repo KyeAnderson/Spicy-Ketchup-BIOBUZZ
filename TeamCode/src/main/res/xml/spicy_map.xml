@@ -21,6 +21,7 @@
             <goBILDAPinpoint name="pin" port="1" bus="1" />
             <AnalogInput name="turretLE" port="0" /> <!--Absolute Turret Encoder-->
             <AnalogInput name="turretRE" port="1" /> <!--Absolute Turret Encoder-->
+
         </LynxModule>
     </LynxUsbDevice>
 </Robot>

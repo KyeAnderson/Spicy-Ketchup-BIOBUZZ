@@ -4,6 +4,7 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
@@ -26,7 +27,7 @@ public class Transfer extends Mechanism {
         OFF(0),
         FRONT_ON(5000),
         OUTTAKE(-5000),
-        ON(750);
+        ON(5000);
         final int motorVelocity;
         TransferVelocity(int i) {
             motorVelocity = i;

@@ -28,7 +28,7 @@ public class CRServoTurret extends Mechanism {
     private double target;
     private boolean forceAim = false;
     double SUBTRACT_THIS_OFFSET = 66.2597; // TODO tune, deg from turret facing 0
-    private static final double GEAR_RATIO = 2.75 * 1/2; // bc 2 servos ?
+    private static final double GEAR_RATIO = 2.75;
     private static final double SCALED_DEG_PER_REV = 360.0 / GEAR_RATIO;
     enum HiveTarget {
         TAGS,
@@ -54,7 +54,7 @@ public class CRServoTurret extends Mechanism {
 
         displayTelemetry("TUR Target", () -> target);
         displayTelemetry("TUR Current Power", () -> turretPower);
-        displayTelemetry("ENC Voltage", encoder::getVoltage);
+        displayTelemetry("ENC Voltage", encoderL::getVoltage);
         displayTelemetry("ENC Integral Angle (deg)", this::getContinuousDegrees);
         displayTelemetry("ENC Angle (deg)", this::getDegrees);
         displayTelemetry("ENC Delta (deg)", ()->delta);
@@ -205,9 +205,9 @@ public class CRServoTurret extends Mechanism {
         }
         if(g1.circle) {
             // -90deg, -pi/2, etc
-            double LEFT_LIMIT = 260;
+            double LEFT_LIMIT = 90;
             // 90deg, pi/2, etc
-            double RIGHT_LIMIT = -260;
+            double RIGHT_LIMIT = -90;
             setTarget(Globals.map(-g1.right_stick_x, -1, 1, LEFT_LIMIT, RIGHT_LIMIT));
         }
 
@@ -217,13 +217,13 @@ public class CRServoTurret extends Mechanism {
         telemetryM.addLine("G1 / CIRCLE (hold) : Control turret with Right Stick");
         telemetryM.addLine("");
 
-        if(encoder.getVoltage() > VOLT_MAX_MEASURED) {
-            VOLT_MAX_MEASURED = encoder.getVoltage();
+        if(encoderL.getVoltage() > VOLT_MAX_MEASURED) {
+            VOLT_MAX_MEASURED = encoderL.getVoltage();
         }
-        if(encoder.getVoltage() < VOLT_MIN_MEASURED) {
-            VOLT_MIN_MEASURED = encoder.getVoltage();
+        if(encoderL.getVoltage() < VOLT_MIN_MEASURED) {
+            VOLT_MIN_MEASURED = encoderL.getVoltage();
         }
-        double ratio = ((encoder.getVoltage() - VOLT_MIN_MEASURED)  / (VOLT_MAX_MEASURED - VOLT_MIN_MEASURED));
+        double ratio = ((encoderL.getVoltage() - VOLT_MIN_MEASURED)  / (VOLT_MAX_MEASURED - VOLT_MIN_MEASURED));
         ratio = Math.max(0.0, Math.min(1.0, ratio)); // lock to 0.0-1.0 JUST IN CASE
         telemetryM.addLine("--> To tune, turn turret slowly to get full range (~0 -> 3.3v)");
         telemetryM.addData("PWM Volt Max", VOLT_MAX_MEASURED);

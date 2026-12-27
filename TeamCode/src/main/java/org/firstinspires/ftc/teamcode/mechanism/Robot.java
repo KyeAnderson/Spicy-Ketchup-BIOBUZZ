@@ -15,10 +15,10 @@ import org.firstinspires.ftc.teamcode.pedro.Drawing;
 public class Robot extends SelfTelemetryProvider {
     private final Follower follower;
     private final Intake intake;
-    private final Shooter shooter;
+    private final ShooterPIDF shooter;
     private final Transfer transfer;
 //    private final Flowermabob flowermabob;
-    private final Hood hood;
+ //   private final Hood hood;
 //    private final Turret turret;
 //    private final Vision vision;
 //    private final Lights lights = null;
@@ -29,9 +29,9 @@ public class Robot extends SelfTelemetryProvider {
         follower = Constants.create(hm);
 //        vision = new Vision(this);
         intake = new Intake(this);
-        shooter = new Shooter(this);
+        shooter = new ShooterPIDF(this);
         transfer = new Transfer(this);
-        hood = new Hood(this);
+ //       hood = new Hood(this);
 //        turret = new Turret(this);
 //        flowermabob = new Flowermabob(this);
 //        lights = new Lights(this);
@@ -41,7 +41,7 @@ public class Robot extends SelfTelemetryProvider {
         displayTelemetry("Intake", intake);
         displayTelemetry("Shooter", shooter);
         displayTelemetry("Transfer", transfer);
-        displayTelemetry("Hood", hood);
+ //       displayTelemetry("Hood", hood);
 //        displayTelemetry("Turret", turret);
 //        displayTelemetry("Flowermabob", flowermabob);
 //        displayTelemetry("Lights", lights);
@@ -53,9 +53,9 @@ public class Robot extends SelfTelemetryProvider {
     public HardwareMap hardwareMap() {return hm;}
     public Follower follower() {return follower;}
     public Intake intake() {return intake;}
-    public Shooter shooter() {return shooter;}
+    public ShooterPIDF shooter() {return shooter;}
     public Transfer transfer() {return transfer;}
-    public Hood hood() {return hood;}
+ //   public Hood hood() {return hood;}
 //    public Turret turret() {return turret;}
 //    public Flowermabob flowermabob() {return flowermabob;}
 //    public Vision vision() {return vision;}
@@ -84,9 +84,9 @@ public class Robot extends SelfTelemetryProvider {
         follower.update();
 //        vision.loop();
         intake.loop();
-        shooter.loop();
+   //     shooter.loop();
         transfer.loop();
-        hood.loop();
+ //       hood.loop();
 //        turret.loop();
 //        flowermabob.loop();
 //        lights.loop();

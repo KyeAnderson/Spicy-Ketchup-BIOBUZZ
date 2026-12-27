@@ -121,7 +121,6 @@ public class SpicyTele extends OpMode {
 //            telemetryM.addLine("");
 //        }
   //      telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
-        telemetryM.addData("Test", robot.transfer().cur());
         telemetryM.addLine("G1 OR G2 / RIGHT BUMPER : Intake");
         telemetryM.addLine("G2 / CROSS : Outtake");
         telemetryM.addLine("G1 OR G2 / CIRCLE : Transfer");

@@ -28,10 +28,9 @@ public class Transfer extends Mechanism {
     }
     public enum TransferVelocity {
         OFF(0),
-        FRONT_ON(5000),
-        SLOW(450),
-        OUTTAKE(-5000),
-        ON(5000);
+        SLOW(213), // ~99rpm
+        OUTTAKE(-1600), // ~744rpm , max is <733
+        ON(1600); // ~744rpm , max is <733
         final int motorVelocity;
         TransferVelocity(int i) {
             motorVelocity = i;
@@ -46,9 +45,12 @@ public class Transfer extends Mechanism {
     TransferVelocity setpointVelocity;
     DcMotorEx motor;
     Servo lollipop;
-    double toRPM(double tps) {
-        double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder
-        return ((tps / ENCODER_PPR) * 60);
+    double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
+    public double toMotorVelocity(double rpm) {
+        return (rpm*ENCODER_PPR)/60;
+    }
+    public double toRPM(double tps) {
+        return ((tps/ ENCODER_PPR) * 60);
     }
     public Transfer(Robot robot){
         super(robot);
@@ -77,9 +79,6 @@ public class Transfer extends Mechanism {
     }
     public double current() {
         return motor.getCurrent(CurrentUnit.AMPS);
-    }
-    public void runFrontOnly() {
-        setVelocity(TransferVelocity.FRONT_ON);
     }
     public void outtake() {
         setVelocity(TransferVelocity.OUTTAKE);
@@ -116,9 +115,6 @@ public class Transfer extends Mechanism {
         }
         if(g1.dpadDownWasPressed()) {
             unblock();
-        }
-        if(g1.triangleWasPressed()) {
-            runFrontOnly();
         }
         if(g1.circleWasPressed()) {
             stop();

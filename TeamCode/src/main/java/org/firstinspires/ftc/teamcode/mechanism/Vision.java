@@ -6,18 +6,17 @@ import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.helpers.ClusterGeometry;
 import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Vision extends Mechanism {
     public enum LimelightBirdieState { // servo for limelight tilt, colton said 'birdie' for the name 👍
-        UP(0),
-        DOWN(1);
+        BASKET(0.405),
+        SEEK(0.75),
+        INTERIOR(1);
         final double pos;
         LimelightBirdieState(double pos) {
             this.pos = pos;
@@ -33,8 +32,7 @@ public class Vision extends Mechanism {
     public int RED_PIPELINE = 1;
     public int BLUE_PIPELINE = 2;
     private LimelightBirdieState lbs;
-    private Servo birdieL;
-    private Servo birdieR;
+    private Servo birdie;
     private Limelight3A limelight;
     private LLResult result;
     private int targetCluster;
@@ -47,14 +45,13 @@ public class Vision extends Mechanism {
     public Vision(Robot robot){
         super(robot);
         limelight = hardwareMap.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
-      //  birdieL = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO_L.getId());
-      //  birdieR = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO_R.getId());
+        birdie = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO.getId());
         if(limelight!=null) {
             limelight.setPollRateHz(100);
             limelight.pipelineSwitch(TAG_PIPELINE);
             limelight.start();
         }
-        lbs = LimelightBirdieState.UP;
+        lbs = LimelightBirdieState.INTERIOR;
         displayTelemetry("Connected", () ->(limelight != null && limelight.isConnected()));
         displayTelemetry("Valid result", this::hasResult);
         displayTelemetry("Tags seen", () -> hasResult() ? result.getFiducialResults().size() : 0);
@@ -68,8 +65,7 @@ public class Vision extends Mechanism {
         return lbs;
     }
     public void updateLimelightBirdie() {
-    //    if(birdieL.getPosition() != lbs.pos) birdieL.setPosition(lbs.pos);
-   //     if(birdieR.getPosition() != lbs.pos) birdieR.setPosition(lbs.pos);
+        if(birdie.getPosition() != lbs.pos) birdie.setPosition(lbs.pos);
     }
     public boolean hasResult(){
         return result != null && result.isValid();
@@ -165,6 +161,14 @@ public class Vision extends Mechanism {
     }
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
+        if(g1.dpad_up) {
+            setBirdieState(LimelightBirdieState.BASKET);
+        } else if(g1.dpad_down) {
+            setBirdieState(LimelightBirdieState.INTERIOR);
+        } else if(g1.dpad_right) {
+            setBirdieState(LimelightBirdieState.SEEK);
+        }
+
         if(!hasResult() ){
             telemetryM.addLine("No valid result");
             return;

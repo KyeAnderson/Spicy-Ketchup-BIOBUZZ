@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 public class Intake extends Mechanism {
     public enum IntakeLift {
         INTAKE(0.05),
+        OUTTAKE(0.2),
         STOP(0.235);
         final double pos;
         IntakeLift(double p) {
@@ -78,7 +79,7 @@ public class Intake extends Mechanism {
     }
     public void slowIntake() {setLift(IntakeLift.INTAKE); setVelocity(IntakeVelocity.SLOW);}
     public void intake() {setLift(IntakeLift.INTAKE); setVelocity(IntakeVelocity.INTAKE);}
-    public void outtake() {setLift(IntakeLift.INTAKE); setVelocity(IntakeVelocity.OUTTAKE);}
+    public void outtake() {setLift(IntakeLift.OUTTAKE); setVelocity(IntakeVelocity.OUTTAKE);}
     public void stop() {
         setLift(IntakeLift.STOP); setVelocity(IntakeVelocity.OFF);
     }

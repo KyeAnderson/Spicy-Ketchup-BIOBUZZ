@@ -20,14 +20,14 @@ public class Robot extends SelfTelemetryProvider {
 //    private final Flowermabob flowermabob;
  //   private final Hood hood;
 //    private final Turret turret;
-//    private final Vision vision;
+    private final Vision vision;
 //    private final Lights lights = null;
     private final HardwareMap hm;
 
     public Robot(HardwareMap hm) {
         this.hm = hm;
         follower = Constants.create(hm);
-//        vision = new Vision(this);
+        vision = new Vision(this);
         intake = new Intake(this);
         shooter = new Shooter(this);
         transfer = new Transfer(this);
@@ -37,7 +37,7 @@ public class Robot extends SelfTelemetryProvider {
 //        lights = new Lights(this);
         displayTelemetry("Current Pose", follower::pose);
         telemetryNewLine();
-//        displayTelemetry("Vision", vision);
+        displayTelemetry("Vision", vision);
         displayTelemetry("Intake", intake);
         displayTelemetry("Shooter", shooter);
         displayTelemetry("Transfer", transfer);
@@ -58,7 +58,7 @@ public class Robot extends SelfTelemetryProvider {
  //   public Hood hood() {return hood;}
 //    public Turret turret() {return turret;}
 //    public Flowermabob flowermabob() {return flowermabob;}
-//    public Vision vision() {return vision;}
+    public Vision vision() {return vision;}
 //    public Lights lights() {return lights;} // TODO: Re-enable
     public Pose currentPose() {return follower.pose();}
 
@@ -82,9 +82,9 @@ public class Robot extends SelfTelemetryProvider {
         Globals.lastPose = currentPose();
 
         follower.update();
-//        vision.loop();
+        vision.loop();
         intake.loop();
-   //     shooter.loop();
+        shooter.loop();
         transfer.loop();
  //       hood.loop();
 //        turret.loop();

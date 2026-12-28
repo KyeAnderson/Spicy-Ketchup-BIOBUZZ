@@ -61,10 +61,10 @@ public class Intake extends Mechanism {
 
         resetMotor(true, motor);
 
-        displayTelemetry("State", velocity::name);
+        displayTelemetry("State", ()->velocity.name());
         displayTelemetry("Velocity", ()->toRPM(motor.getVelocity(), ENCODER_PPR));
         displayTelemetry("Lift Target", ()->liftState);
-        displayTelemetry("Lift", lift::getPosition);
+        displayTelemetry("Lift Position", lift::getPosition);
     }
     public void setLift(IntakeLift nextLS) {
         if(liftState == nextLS) return;

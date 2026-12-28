@@ -17,7 +17,7 @@ public abstract class SelfTelemetryProvider {
     }
 
     public void displayTelemetry(String identifier, SelfTelemetryProvider linked) {
-        selfTelemetry.put(identifier, () -> "[");
+        selfTelemetry.put(identifier, () -> "");
         for (Map.Entry<String, Supplier<String>> entry : linked.selfTelemetry.entrySet()) {
             selfTelemetry.put(entry.getKey(), () -> entry.getValue().get());
         }
@@ -34,7 +34,7 @@ public abstract class SelfTelemetryProvider {
 
     public List<String> toStrings() {
         List<String> lines = new ArrayList<>(selfTelemetry.size() + 1);
-        lines.add(getClass().getSimpleName() + " >");
+        lines.add(getClass().getSimpleName() + " ⫤");
         for (Map.Entry<String, Supplier<String>> entry : selfTelemetry.entrySet()) {
             if (entry.getKey().startsWith("!!EMPTY")) {
                 lines.add("");
@@ -42,7 +42,7 @@ public abstract class SelfTelemetryProvider {
             }
             Supplier<String> supplier = entry.getValue();
             String value = supplier != null ? supplier.get() : "";
-            lines.add(" ] " + entry.getKey() + ": " + value);
+            lines.add(" | " + entry.getKey() + ": " + value);
         }
         return lines;
     }

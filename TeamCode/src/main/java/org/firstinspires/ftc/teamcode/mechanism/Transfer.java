@@ -59,7 +59,7 @@ public class Transfer extends Mechanism {
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         initializeMotors(motor);
 
-        displayTelemetry("RPM", ()->toRPM(motor.getVelocity(), ENCODER_PPR));
+        displayTelemetry("Current RPM", ()->toRPM(motor.getVelocity(), ENCODER_PPR));
         displayTelemetry("Target RPM", ()-> toRPM(setpointVelocity.getMotorVelocity(), ENCODER_PPR));
         displayTelemetry("Current Lollipos", lollipop::getPosition);
         displayTelemetry("Target Lollipos", lollipopState::getPosition);

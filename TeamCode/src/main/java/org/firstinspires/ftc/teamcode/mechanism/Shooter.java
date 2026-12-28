@@ -48,8 +48,8 @@ public class Shooter extends Mechanism {
         flywheelBottom.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("Current (A)", this::current);
-        displayTelemetry("sTarget RPM", ()->setpointVelocity);
-        displayTelemetry("sRPM", ()->toRPM(this.getVelocity(), ENCODER_PPR));
+        displayTelemetry("Target (RPM)", ()->setpointVelocity);
+        displayTelemetry("Velocity (RPM)", ()->toRPM(this.getVelocity(), ENCODER_PPR));
     }
 
     public double current() {

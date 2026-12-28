@@ -83,6 +83,7 @@ public class SpicyTele extends OpMode {
 
         if(staticShoot) {
             robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
+            if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
         } else if(reverseShoot) {
             robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
         } else {
@@ -99,13 +100,13 @@ public class SpicyTele extends OpMode {
 
         if(shouldIntake) {
             robot.intake().intake();
-            robot.transfer().setVelocity(Transfer.TransferVelocity.SLOW);
+            if(!staticShoot) robot.transfer().setVelocity(Transfer.TransferVelocity.SLOW);
         } else if(shouldReverseIntake){
             robot.intake().outtake();
             robot.transfer().outtake();
         } else {
             robot.intake().stop();
-            robot.transfer().stop();
+            if(!staticShoot) robot.transfer().stop();
         }
 
   //      if(shouldToggleDebug) showDebugInfo = !showDebugInfo;

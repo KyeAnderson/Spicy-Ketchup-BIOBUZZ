@@ -17,10 +17,10 @@ public class Robot extends SelfTelemetryProvider {
     private final Intake intake;
     private final Shooter shooter;
     private final Transfer transfer;
+    private final Vision vision;
 //    private final Flowermabob flowermabob;
  //   private final Hood hood;
 //    private final Turret turret;
-    private final Vision vision;
 //    private final Lights lights = null;
     private final HardwareMap hm;
 
@@ -55,10 +55,10 @@ public class Robot extends SelfTelemetryProvider {
     public Intake intake() {return intake;}
     public Shooter shooter() {return shooter;}
     public Transfer transfer() {return transfer;}
+    public Vision vision() {return vision;}
  //   public Hood hood() {return hood;}
 //    public Turret turret() {return turret;}
 //    public Flowermabob flowermabob() {return flowermabob;}
-    public Vision vision() {return vision;}
 //    public Lights lights() {return lights;} // TODO: Re-enable
     public Pose currentPose() {return follower.pose();}
 

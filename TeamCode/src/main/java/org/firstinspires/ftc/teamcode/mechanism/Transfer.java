@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
+import static org.firstinspires.ftc.teamcode.helpers.Globals.toRPM;
+
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -46,12 +48,6 @@ public class Transfer extends Mechanism {
     DcMotorEx motor;
     Servo lollipop;
     double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
-    public double toMotorVelocity(double rpm) {
-        return (rpm*ENCODER_PPR)/60;
-    }
-    public double toRPM(double tps) {
-        return ((tps/ ENCODER_PPR) * 60);
-    }
     public Transfer(Robot robot){
         super(robot);
         motor = hardwareMap.get(DcMotorEx.class, HardwareConstants.TRANSFER_MOTOR.getId());
@@ -63,8 +59,8 @@ public class Transfer extends Mechanism {
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         initializeMotors(motor);
 
-        displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
-        displayTelemetry("Target RPM", ()-> toRPM(setpointVelocity.getMotorVelocity()));
+        displayTelemetry("RPM", ()->toRPM(motor.getVelocity(), ENCODER_PPR));
+        displayTelemetry("Target RPM", ()-> toRPM(setpointVelocity.getMotorVelocity(), ENCODER_PPR));
         displayTelemetry("Current Lollipos", lollipop::getPosition);
         displayTelemetry("Target Lollipos", lollipopState::getPosition);
     }

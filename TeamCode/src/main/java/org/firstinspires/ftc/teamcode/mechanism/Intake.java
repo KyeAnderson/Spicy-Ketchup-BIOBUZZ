@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
 import static org.firstinspires.ftc.teamcode.helpers.Globals.MAX_VELO;
+import static org.firstinspires.ftc.teamcode.helpers.Globals.toRPM;
 
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
@@ -48,10 +49,7 @@ public class Intake extends Mechanism {
     DcMotorEx motor;
     IntakeVelocity velocity;
     IntakeLift liftState;
-    double toRPM(double tps) {
-        double ENCODER_PPR = 145.1; // https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-5-2-1-ratio-24mm-length-8mm-rex-shaft-1150-rpm-3-3-5v-encoder/
-        return ((tps/ ENCODER_PPR) * 60);
-    }
+    double ENCODER_PPR = 145.1;
     public Intake(Robot robot) {
         super(robot);
         lift = hardwareMap.get(Servo.class, HardwareConstants.INTAKE_LIFT_SERVO.getId());
@@ -64,7 +62,7 @@ public class Intake extends Mechanism {
         resetMotor(true, motor);
 
         displayTelemetry("State", velocity::name);
-        displayTelemetry("Velocity", ()->toRPM(motor.getVelocity()));
+        displayTelemetry("Velocity", ()->toRPM(motor.getVelocity(), ENCODER_PPR));
         displayTelemetry("Lift Target", ()->liftState);
         displayTelemetry("Lift", lift::getPosition);
     }

@@ -74,7 +74,7 @@ public class Turret extends Mechanism {
         lastDeg = current;
     }
 
-    double turretPower = 0;
+    double turretPower =  0;
     @Override
     public void loop() {
         updateEncoder();

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.mechanism;
+package org.firstinspires.ftc.teamcode.opmode.test;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 
 @TeleOp(name="Chassis Test")
-public class Chassis_Test extends LinearOpMode {
+public class TestSimple extends LinearOpMode {
 
     private VoltageSensor myControlHubVoltageSensor;
 DcMotorEx fly1, fly2;

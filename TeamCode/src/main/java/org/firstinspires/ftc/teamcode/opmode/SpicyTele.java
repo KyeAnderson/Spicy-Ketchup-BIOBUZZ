@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Vision;
 
 import java.util.List;
 
-@TeleOp(name="Kai Wood at League Meet 3: They Call Me White Thunder / Woodity / The OpMode With 5 Names")
+@TeleOp(name="The OpMode With 5 Names a.k.a Kai Wood at League Meet 3 a.k.a I Love Men a.k.a They Call Me White Thunder a.k.a Woodity")
 public class SpicyTele extends OpMode {
     protected Robot robot;
   //  private boolean showDebugInfo = true;

@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.mechanism.Vision;
 
 import java.util.List;
 
-@TeleOp(name="Powell at League Meet 2: Hola")
+@TeleOp(name="Kai Wood at League Meet 3: They Call Me White Thunder / Woodity / The OpMode With 5 Names")
 public class SpicyTele extends OpMode {
     protected Robot robot;
   //  private boolean showDebugInfo = true;

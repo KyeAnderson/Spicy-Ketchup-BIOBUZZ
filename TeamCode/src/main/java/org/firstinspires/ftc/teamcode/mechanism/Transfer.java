@@ -30,7 +30,7 @@ public class Transfer extends Mechanism {
         OFF(0),
         SLOW(500), // ~99rpm
         OUTTAKE(-1600), // ~744rpm , max is <733
-        ON(160440); // ~744rpm , max is <733
+        ON(5000); // ~744rpm , max is <733
         final int motorVelocity;
         TransferVelocity(int i) {
             motorVelocity = i;

@@ -17,7 +17,7 @@ import java.util.List;
 @TeleOp(name="The OpMode With 5 Names a.k.a Kai Wood at League Meet 3 a.k.a I Love Men a.k.a They Call Me White Thunder a.k.a Woodity")
 public class SpicyTele extends OpMode {
     protected Robot robot;
-  //  private boolean showDebugInfo = true;
+    private boolean showDebugInfo = true;
     protected TelemetryManager telemetryM;
     List<LynxModule> allHubs;
 
@@ -32,6 +32,7 @@ public class SpicyTele extends OpMode {
             m.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
         }
         telemetryM.update(telemetry);
+        telemetry.setMsTransmissionInterval(250);
     }
 
     @Override
@@ -56,7 +57,7 @@ public class SpicyTele extends OpMode {
         boolean shouldReverseTransfer = gamepad1.left_bumper;
         boolean shouldReverseIntake = gamepad1.left_bumper;
         boolean shouldTransfer = gamepad1.circle || gamepad2.circle;
-      //  boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
+        boolean shouldToggleDebug = gamepad1.optionsWasPressed() || gamepad2.optionsWasPressed();
         boolean shouldRetractFlowermabob = gamepad1.squareWasPressed();
         boolean shouldExtendFlowermabob = gamepad1.crossWasPressed();
 
@@ -81,7 +82,7 @@ public class SpicyTele extends OpMode {
             robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_RPM);
             if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
         } else if(reverseShoot) {
-            robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_RPM) /2.0);
+            robot.shooter().setVelocity(-(Shooter.TESTING_SHOOTER_RPM) /2.0);
         } else {
             robot.shooter().stop();
         }
@@ -105,7 +106,7 @@ public class SpicyTele extends OpMode {
             if(!staticShoot) robot.transfer().stop();
         }
 
-  //      if(shouldToggleDebug) showDebugInfo = !showDebugInfo;
+        if(shouldToggleDebug) showDebugInfo = !showDebugInfo;
 
         // telemetryM / LOOP
 
@@ -113,12 +114,12 @@ public class SpicyTele extends OpMode {
 //            telemetry.speak("They call me lord verity");
 //        }
 
-//        if(showDebugInfo) {
-//            robot.showDebugInfoOn(telemetryM);
-//            telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
-//            telemetryM.addLine("");
-//        }
-  //      telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
+        if(showDebugInfo) {
+            robot.showDebugInfoOn(telemetryM);
+            telemetryM.addData("Goal Distance", robot.currentPose().distance(Globals.redBasketAudienceGoal));
+            telemetryM.addLine("");
+        }
+        telemetryM.addLine("G1 OR G2 / OPTIONS : " + (showDebugInfo ? "Hide" : "Show") + " Debug Information");
         telemetryM.addLine("G1 OR G2 / RIGHT BUMPER : Intake");
         telemetryM.addLine("G2 / CROSS : Outtake");
         telemetryM.addLine("G1 OR G2 / CIRCLE : Transfer");

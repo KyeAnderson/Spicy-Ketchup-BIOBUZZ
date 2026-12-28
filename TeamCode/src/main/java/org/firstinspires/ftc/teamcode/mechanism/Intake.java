@@ -63,9 +63,8 @@ public class Intake extends Mechanism {
 
         resetMotor(true, motor);
 
-        displayTelemetry("TPS", motor::getVelocity);
-        displayTelemetry("Target RPM", ()->toRPM(velocity.getVelocity()));
-        displayTelemetry("RPM", ()->toRPM(motor.getVelocity()));
+        displayTelemetry("State", velocity::name);
+        displayTelemetry("Velocity", ()->toRPM(motor.getVelocity()));
         displayTelemetry("Lift Target", ()->liftState);
         displayTelemetry("Lift", lift::getPosition);
     }

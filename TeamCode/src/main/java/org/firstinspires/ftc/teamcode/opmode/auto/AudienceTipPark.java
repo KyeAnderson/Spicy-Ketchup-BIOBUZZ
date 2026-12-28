@@ -76,7 +76,7 @@ public class AudienceTipPark extends OpMode {
         switch(state) {
             case WAIT_TO_SCORE:
                 if(waitTimer.get(TimeUnit.MILLISECONDS) >= delayMs) {
-                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
+                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_RPM);
                     if(!robot.follower().isBusy()) {
                         cycleTimer.reset();
                         setState(AutoState.BEGIN_SCORING);
@@ -91,7 +91,7 @@ public class AudienceTipPark extends OpMode {
                     }
                     if(scoreTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
                         long cycleTime = (long) cycleTimer.get(TimeUnit.MILLISECONDS) % 550;
-                        robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
+                        robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_RPM +20);
 
                         if (cycleTime <= 500) {
                             robot.intake().intake();

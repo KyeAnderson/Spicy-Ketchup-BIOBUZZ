@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
+import static org.firstinspires.ftc.teamcode.helpers.Globals.MAX_VELO;
+
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -10,6 +12,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Intake extends Mechanism {
@@ -28,8 +31,8 @@ public class Intake extends Mechanism {
     }
     public enum IntakeVelocity {
         OFF(0),
-        INTAKE(5000),
-        OUTTAKE(-5000),
+        INTAKE(MAX_VELO),
+        OUTTAKE(-MAX_VELO),
         SLOW(500);
         final int velocity;
         IntakeVelocity(int i) {

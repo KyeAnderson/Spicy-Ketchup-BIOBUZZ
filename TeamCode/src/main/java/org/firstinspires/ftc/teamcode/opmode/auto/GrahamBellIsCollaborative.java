@@ -107,7 +107,7 @@ public class GrahamBellIsCollaborative extends OpMode {
             case WAIT_UNTIL_HIVE_AVAILABLE:
               //  robot.hood().angleClose();
                 robot.shooter().setVelocity(
-                        (double) Shooter.TESTING_SHOOTER_VELO / 2
+                        (double) Shooter.TESTING_SHOOTER_RPM / 2
                 ); // Just rev the fryers and get ready
                 // Reason I did this is just to be sure we can spin up faster than not,
                 // because our shoot time is still kinda long if we want 4
@@ -134,7 +134,7 @@ public class GrahamBellIsCollaborative extends OpMode {
                 }
                 if(stateTimer.get(TimeUnit.MILLISECONDS) >= 2500) {
                     long cycleTime = (long) shootCycleTimer.get(TimeUnit.MILLISECONDS) % 550;
-                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO+20);
+                    robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_RPM +20);
                     if (cycleTime <= 500){
                         robot.intake().intake();
                         robot.transfer().transfer();

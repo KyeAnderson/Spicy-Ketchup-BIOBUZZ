@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmode;
 
-import com.bylazar.gamepad.Gamepad;
-import com.bylazar.gamepad.GamepadManager;
-import com.bylazar.gamepad.PanelsGamepad;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
@@ -14,7 +11,6 @@ import org.firstinspires.ftc.teamcode.helpers.Globals;
 import org.firstinspires.ftc.teamcode.mechanism.Robot;
 import org.firstinspires.ftc.teamcode.mechanism.Shooter;
 import org.firstinspires.ftc.teamcode.mechanism.Transfer;
-import org.firstinspires.ftc.teamcode.mechanism.Vision;
 
 import java.util.List;
 
@@ -82,10 +78,10 @@ public class SpicyTele extends OpMode {
 //        else if(shouldRetractFlowermabob) robot.flowermabob().retract();
 
         if(staticShoot) {
-            robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_VELO);
+            robot.shooter().setVelocity(Shooter.TESTING_SHOOTER_RPM);
             if(robot.shooter().flywheelAtTargetVelocity()) robot.transfer().transfer();
         } else if(reverseShoot) {
-            robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_VELO) /2.0);
+            robot.shooter().setVelocity((double) -(Shooter.TESTING_SHOOTER_RPM) /2.0);
         } else {
             robot.shooter().stop();
         }

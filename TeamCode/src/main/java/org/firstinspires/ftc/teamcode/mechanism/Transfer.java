@@ -28,7 +28,7 @@ public class Transfer extends Mechanism {
     }
     public enum TransferVelocity {
         OFF(0),
-        SLOW(213), // ~99rpm
+        SLOW(500), // ~99rpm
         OUTTAKE(-1600), // ~744rpm , max is <733
         ON(160440); // ~744rpm , max is <733
         final int motorVelocity;

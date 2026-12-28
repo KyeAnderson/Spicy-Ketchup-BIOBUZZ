@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.mechanism;
 
+import static org.firstinspires.ftc.teamcode.helpers.Globals.toRPM;
+import static org.firstinspires.ftc.teamcode.helpers.Globals.toTPS;
+
 import com.arcrobotics.ftclib.util.InterpLUT;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -14,8 +17,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 public class Shooter extends Mechanism {
-//    public static final int TESTING_SHOOTER_VELO = 845;
-    public static final int TESTING_SHOOTER_VELO = 1845;
+    public static final double ENCODER_PPR = 28.0; // https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/
+    public static final double TESTING_SHOOTER_RPM = 2950;
     DcMotorEx flywheelTop;
     DcMotorEx flywheelBottom;
     double setpointVelocity;
@@ -24,21 +27,14 @@ public class Shooter extends Mechanism {
     // TODO: retune with new shooter
     double[][] distanceVelocityTable = {
             {0, 1650.0},
-            {30.13058603493952, 1700.0},
-            {39.96349192038742, 1650.0},
-            {43.99638393504309, 1800.0},
-            {30.1274409546165, 1700.0},
-            {43.99605856189457, 1750.0},
-            {30.1388844686428, 1750.0},
+            {30.13058603493952, 793},
+            {39.96349192038742, 770},
+            {43.99638393504309, 840},
+            {30.1274409546165, 793},
+            {43.99605856189457, 816},
+            {30.1388844686428, 816},
     };
     InterpLUT distanceVelocityLUT;
-    double ENCODER_PPR = 28.0; // https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/
-    public double toMotorVelocity(double rpm) {
-        return (rpm*ENCODER_PPR)/60;
-    }
-    public double toRPM(double tps) {
-        return ((tps/ ENCODER_PPR) * 60);
-    }
     public Shooter(Robot robot) {
         super(robot);
         setupLUT();
@@ -52,8 +48,8 @@ public class Shooter extends Mechanism {
         flywheelBottom.setDirection(DcMotorSimple.Direction.FORWARD);
 
         displayTelemetry("Current (A)", this::current);
-        displayTelemetry("sTarget RPM", ()->toRPM(setpointVelocity));
-        displayTelemetry("sRPM", ()->toRPM(this.getVelocity()));
+        displayTelemetry("sTarget RPM", ()->setpointVelocity);
+        displayTelemetry("sRPM", ()->toRPM(this.getVelocity(), ENCODER_PPR));
     }
 
     public double current() {
@@ -133,8 +129,8 @@ public class Shooter extends Mechanism {
                 flywheelBottom.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
                 coast = false;
             }
-            flywheelTop.setVelocity(setpointVelocity);
-            flywheelBottom.setVelocity(setpointVelocity);
+            flywheelTop.setVelocity(toTPS(setpointVelocity, ENCODER_PPR));
+            flywheelBottom.setVelocity(toTPS(setpointVelocity, ENCODER_PPR));
         }
     }
 
@@ -144,14 +140,14 @@ public class Shooter extends Mechanism {
     public boolean aimReady(){
         return setpointVelocity > 0 && getVelocity() >= setpointVelocity * 0.9;
     }
-    double testVelocity = toMotorVelocity(1000);
+    double testVelocity = 1000;
     @Override
     public void test(Gamepad g1, Gamepad g2, TelemetryManager telemetryM) {
         if(g1.dpadUpWasPressed()) {
-            testVelocity += toMotorVelocity(5);
+            testVelocity += 5;
         }
         if(g1.dpadDownWasPressed()) {
-            testVelocity -= toMotorVelocity(5);
+            testVelocity -= 5;
         }
         if(g1.cross) {
             flywheelTop.setPower(1);
@@ -164,6 +160,6 @@ public class Shooter extends Mechanism {
         telemetryM.addLine("G1 / CROSS (HOLD) : Maximum power (1.0)");
         telemetryM.addLine("G1 / DPAD UP : add 5RPM to testVelocity");
         telemetryM.addLine("G1 / DPAD UP : subtract 5RPM from testVelocity");
-        telemetryM.addData("testVelocity", toRPM(testVelocity));
+        telemetryM.addData("testVelocity", testVelocity);
     }
 }

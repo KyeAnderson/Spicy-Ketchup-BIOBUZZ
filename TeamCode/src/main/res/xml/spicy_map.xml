@@ -12,6 +12,7 @@
             <Servo name="turretL" port="2" />
             <Servo name="turretR" port="3" />
             <Servo name="birdie" port="4" />
+            <Servo name="under" port="5" />
         </LynxModule>
         <LynxModule name="Control Hub" port="173">
             <goBILDA5202SeriesMotor name="rf" port="0" />

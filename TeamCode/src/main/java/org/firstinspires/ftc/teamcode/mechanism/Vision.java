@@ -34,6 +34,7 @@ public class Vision extends Mechanism {
     private LimelightBirdieState lbs;
     private Servo birdie;
     private Limelight3A limelight;
+    private Servo underLight; // Lights are treated as servos
     private LLResult result;
     private int targetCluster;
     private double centerTx = Double.NaN;
@@ -46,6 +47,8 @@ public class Vision extends Mechanism {
         super(robot);
         limelight = hardwareMap.tryGet(Limelight3A.class, HardwareConstants.VISION_LIMELIGHT.getId());
         birdie = hardwareMap.get(Servo.class, HardwareConstants.BIRDIE_SERVO.getId());
+        underLight = hardwareMap.get(Servo.class, HardwareConstants.UNDER_LIGHT.getId());
+        underLight.setPosition(1);
         if(limelight!=null) {
             limelight.setPollRateHz(100);
             limelight.pipelineSwitch(TAG_PIPELINE);

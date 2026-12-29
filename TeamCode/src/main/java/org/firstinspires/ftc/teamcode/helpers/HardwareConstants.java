@@ -14,6 +14,7 @@ public enum HardwareConstants {
     SHOOTER_FLYWHEEL_MOTOR_2("fly2"),
     BIRDIE_SERVO("birdie"),
     VISION_LIMELIGHT("limelight"),
+    UNDER_LIGHT("under"),
     /// TODO: DECOMMISSIONED Please delete these.
     TURRET_MOTOR("tm"),
     TURRET_ENCODER("te"),

@@ -14,8 +14,8 @@ import org.firstinspires.ftc.teamcode.helpers.HardwareConstants;
 
 public class Transfer extends Mechanism {
     public enum LollipopState {
-        ISAAC_BINDING(0.7),
-        ISAAC(0);
+        ISAAC_BINDING(0.3),
+        ISAAC(.65);
         final double p;
         LollipopState(double p) {
             this.p = p;
